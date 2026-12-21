@@ -2,171 +2,341 @@
   {
     "id_soal": "KARD-0001",
     "sistem_organ": "Kardiologi",
-    "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang laki-laki 58 tahun datang dengan nyeri dada kiri menjalar ke lengan sejak 2 jam lalu disertai keringat dingin. EKG menunjukkan elevasi segmen ST pada sadapan II, III, dan aVF. Pembuluh darah koroner yang paling mungkin mengalami oklusi adalah...",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 26 tahun dibawa ke IGD setelah mengalami luka tusuk di dinding dada kiri. Pasien tampak gelisah dengan tekanan darah 78/50 mmHg, nadi 128 x/menit, distensi vena jugularis, dan suara jantung terdengar menjauh. Trakea berada di tengah serta suara napas vesikuler sama kuat di kedua hemitoraks. Diagnosis dan tindakan penyelamatan darurat yang paling tepat adalah...",
     "opsi": [
-      "Arteri koronaria dekstra (RCA)",
-      "Arteri desenden anterior kiri (LAD)",
-      "Arteri koroner utama kiri (LMCA)",
-      "Cabang marginal obtus",
-      "Cabang septal anterior"
+      "Tension pneumothorax — dekompresi jarum segera",
+      "Tamponade jantung — perikardiosentesis segera",
+      "Hemotoraks masif — torakosentesis kiri",
+      "Syok neurogenik — pemberian vasopresor saja",
+      "Infark miokard akut — fibrinolisis intravena"
     ],
-    "kunci": 0,
-    "pembahasan": "Elevasi segmen ST di sadapan II, III, dan aVF menunjukkan infark miokard dinding inferior. Pada mayoritas individu (dominansi kanan), area ini diperdarahi oleh arteri koronaria dekstra (RCA).",
-    "referensi_klinis": "Contoh uji coba UI — anatomi koroner & EKG dasar",
-    "status": "Draft"
+    "kunci": 1,
+    "pembahasan": "Hipotensi, distensi vena jugularis, dan suara jantung menjauh membentuk Trias Beck yang klasik untuk tamponade jantung. Trakea tetap di tengah dan suara napas bilateral sama menyingkirkan tension pneumothorax. Tata laksana darurat awal adalah dekompresi perikardium (perikardiosentesis).",
+    "referensi_klinis": "Materi dasar kegawatdaruratan trauma toraks (verifikasi pedoman ATLS terbaru saat review)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KARD-0002",
+    "sistem_organ": "Kardiologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 64 tahun datang kontrol rutin tanpa keluhan sinkop maupun nyeri dada. Hasil EKG menunjukkan irama dengan pemanjangan interval PR yang semakin lebar dari satu denyut ke denyut berikutnya hingga akhirnya terdapat satu gelombang P yang tidak diikuti kompleks QRS, lalu pola tersebut kembali berulang. Gambaran EKG tersebut paling sesuai dengan...",
+    "opsi": [
+      "Blok AV derajat I",
+      "Blok AV derajat II tipe II (Mobitz II)",
+      "Blok AV derajat III (total AV block)",
+      "Blok AV derajat II tipe I (Wenckebach)",
+      "Takikardia supraventrikular (SVT)"
+    ],
+    "kunci": 3,
+    "pembahasan": "Pemanjangan interval PR secara progresif yang diakhiri satu gelombang P tanpa kompleks QRS (dropped beat) lalu kembali memendek merupakan ciri khas blok AV derajat II tipe I (Mobitz I / Wenckebach). Pada Mobitz II, interval PR tetap konstan sebelum dropped beat.",
+    "referensi_klinis": "Materi dasar interpretasi EKG aritmia (cek pedoman PERKI terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "RESP-0001",
     "sistem_organ": "Respirasi",
     "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Pasien trauma tumpul dada datang dengan sesak napas berat, hipotensi, vena leher distensi, trakea terdorong ke kiri, perkusi hemitoraks kanan hipersonor, dan suara napas kanan menghilang. Langkah penyelamatan nyawa paling awal adalah...",
+    "vignette_soal": "Seorang laki-laki 42 tahun sedang menjalani pengobatan tuberkulosis paru kategori 1 minggu keenam. Ia mengeluh kedua telapak kaki dan ujung jari tangan terasa kebas serta kesemutan simetris seperti memakai kaus kaki dan sarung tangan. Obat antituberkulosis yang paling mungkin menjadi penyebab dan pencegahan/tatalaksana tambahannya adalah...",
     "opsi": [
-      "Foto toraks PA di ruang radiologi",
-      "Pemberian bronkodilator nebulisasi",
-      "Dekompresi jarum segera",
-      "Pemberian antibiotik intravena",
-      "Pemasangan kateter urin terlebih dahulu"
+      "Rifampisin — hentikan semua obat selamanya",
+      "Etambutol — pemberian vitamin C dosis tinggi",
+      "Isoniazid — pemberian piridoksin (vitamin B6)",
+      "Pirazinamid — pemberian allopurinol rutin",
+      "Streptomisin — pemberian vitamin K oral"
     ],
     "kunci": 2,
-    "pembahasan": "Gambaran klinis mengarah ke tension pneumothorax (syok obstruktif). Diagnosis ditegakkan secara klinis tanpa menunggu pencitraan, dan tata laksana darurat pertama adalah dekompresi jarum segera.",
-    "referensi_klinis": "Contoh uji coba UI — kegawatdaruratan trauma toraks",
-    "status": "Draft"
+    "pembahasan": "Isoniazid dapat menyebabkan defisiensi piridoksin (vitamin B6) sehingga menimbulkan efek samping neuropati perifer simetris (pola stocking-glove). Kondisi ini dicegah dan ditangani dengan suplementasi piridoksin (vitamin B6).",
+    "referensi_klinis": "Materi dasar farmakologi OAT & TB paru (verifikasi pedoman PNPK TB terbaru saat review)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "RESP-0002",
+    "sistem_organ": "Respirasi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 55 tahun mengalami sesak napas mendadak 2 hari pascaoperasi besar abdomen. Pemeriksaan fisik toraks menunjukkan gerak dada kanan tertinggal, fremitus taktil kanan menurun, perkusi hemitoraks kanan redup, suara napas kanan menghilang, serta trakea dan iktus kordis tampak tertarik ke arah kanan. Kondisi yang paling mungkin terjadi adalah...",
+    "opsi": [
+      "Atelektasis paru kanan",
+      "Efusi pleura masif kanan",
+      "Tension pneumothorax kanan",
+      "Emfisema paru bilateral",
+      "Bronkitis akut tanpa komplikasi"
+    ],
+    "kunci": 0,
+    "pembahasan": "Atelektasis (kolaps paru) menyebabkan hilangnya volume hemitoraks sehingga trakea dan mediastinum tertarik ke sisi lesi (ipsilateral). Sebaliknya, efusi pleura masif dan tension pneumothorax mendorong trakea menjauhi sisi lesi (kontralateral).",
+    "referensi_klinis": "Materi dasar pemeriksaan fisik respirasi & radiologi toraks",
+    "status": "Approved"
   },
   {
     "id_soal": "NEUR-0001",
     "sistem_organ": "Neurologi",
-    "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang perempuan 29 tahun bangun tidur dengan wajah asimetris: sudut mulut kiri turun, tidak mampu memejamkan mata kiri rapat, dan dahi kiri tidak bisa dikerutkan. Kekuatan motorik ekstremitas normal. Struktur saraf yang paling mungkin mengalami gangguan adalah...",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang perempuan 38 tahun mengeluh pusing berputar singkat selama sekitar 20 detik setiap kali miring ke kanan di tempat tidur atau menengadah. Tidak ada keluhan telinga berdenging maupun penurunan pendengaran. Pemeriksaan Dix-Hallpike memicu vertigo dan nistagmus torsional-geotropik setelah masa laten beberapa detik. Tatalaksana nonfarmakologis pilihan utama adalah...",
     "opsi": [
-      "Nervus trigeminus (CN V)",
-      "Nervus fasialis (CN VII) perifer",
-      "Nervus okulomotorius (CN III)",
-      "Jaras kortikobulbar unilateral (lesi sentral)",
-      "Nervus hipoglosus (CN XII)"
+      "Pemasangan kolar servikal selama 2 minggu",
+      "Latihan napas dalam tanpa mobilisasi kepala",
+      "Pembatasan cairan ketat dan diuretik oral",
+      "Immobilisasi total kepala dalam posisi telentang",
+      "Manuver reposisi kanalit (manuver Epley)"
     ],
-    "kunci": 1,
-    "pembahasan": "Kelemahan otot ekspresi wajah ipsilateral yang melibatkan dahi (otot frontalis) sekaligus wajah bagian bawah menandakan lesi Lower Motor Neuron (perifer) nervus fasialis (CN VII), klasik pada Bell's palsy.",
-    "referensi_klinis": "Contoh uji coba UI — neurologi saraf kranial",
-    "status": "Draft"
+    "kunci": 4,
+    "pembahasan": "Vertigo posisional singkat (\u003c1 menit) tanpa gejala koklear dengan uji Dix-Hallpike positif sangat khas untuk BPPV kanal posterior. Terapi lini pertama adalah manuver reposisi kanalit seperti manuver Epley untuk mengembalikan otokonia ke utrikulus.",
+    "referensi_klinis": "Materi dasar neurologi klinis / gangguan vestibular (cek pedoman Perdosni terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "GAST-0001",
     "sistem_organ": "Gastroenterologi",
     "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang perempuan 44 tahun mengeluh nyeri perut kanan atas yang menetap beberapa jam setelah makan makanan berlemak, disertai mual dan demam ringan. Pemeriksaan fisik menemukan tanda Murphy positif. Diagnosis paling mungkin adalah...",
+    "vignette_soal": "Seorang laki-laki 46 tahun dengan riwayat konsumsi alkohol berat datang dengan nyeri hebat menetap di epigastrium yang menjalar tembus ke punggung disertai mual dan muntah sejak 8 jam lalu. Nyeri sedikit berkurang saat pasien duduk membungkuk ke depan. Pemeriksaan laboratorium enzim yang paling spesifik untuk mengonfirmasi diagnosis adalah...",
     "opsi": [
-      "Tukak duodenum perforasi",
-      "Apendisitis retrosekal",
-      "Sindrom iritasi usus",
-      "Kolesistitis akut",
-      "Pielonefritis sinistra"
+      "Alkalin fosfatase (ALP) serum",
+      "Lipase serum",
+      "Bilirubin indirek serum",
+      "Gamma-glutamil transferase (GGT) saja",
+      "Kreatin kinase (CK-MB) serum"
     ],
-    "kunci": 3,
-    "pembahasan": "Nyeri kuadran kanan atas pasca makan berlemak, demam ringan, dan terhentinya inspirasi dalam saat palpasi area kandung empedu (tanda Murphy positif) sangat khas untuk kolesistitis akut.",
-    "referensi_klinis": "Contoh uji coba UI — hepatobilier dasar",
-    "status": "Draft"
+    "kunci": 1,
+    "pembahasan": "Nyeri epigastrium menjalar ke punggung yang membaik saat membungkuk ke depan pada peminum alkohol berat sangat mengarah ke pankreatitis akut. Lipase serum memiliki spesifisitas lebih tinggi dan tetap meningkat lebih lama dibanding amilase untuk diagnosis pankreatitis akut.",
+    "referensi_klinis": "Materi dasar gastroenterologi & pankreatobilier",
+    "status": "Approved"
   },
   {
     "id_soal": "ENDO-0001",
     "sistem_organ": "Endokrinologi",
-    "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang perempuan 31 tahun datang dengan keluhan berdebar-debar, tangan gemetar halus, tidak tahan panas, berat badan turun meski nafsu makan meningkat, dan mata tampak menonjol (eksoftalmus). Hasil lab menunjukkan TSH sangat rendah dan FT4 meningkat. Diagnosis paling sesuai adalah...",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 21 tahun dengan riwayat diabetes melitus tipe 1 berhenti menyuntik insulin sejak 3 hari lalu. Ia dibawa ke IGD dalam kondisi lemah dan mengantuk, tekanan darah 90/60 mmHg, nadi 122 x/menit, napas cepat dan dalam (Kussmaul) berbau aseton. Gula darah sewaktu 460 mg/dL dan keton urin positif kuat. Langkah tata laksana awal yang paling prioritas dilakukan segera adalah...",
     "opsi": [
-      "Penyakit Graves",
-      "Tiroiditis Hashimoto fase hipotiroid",
-      "Kretinisme kongenital",
-      "Hipoparatiroidisme primer",
-      "Insufisiensi adrenal primer"
+      "Pemberian bikarbonat intravena bolus rutin",
+      "Pemberian glibenklamid oral dosis penuh",
+      "Resusitasi cairan intravena dengan NaCl 0,9%",
+      "Pemberian dekstrosa 40% intravena segera",
+      "Pemberian insulin kerja cepat tanpa cek kalium maupun cairan"
     ],
-    "kunci": 0,
-    "pembahasan": "Trias hipertiroidisme autoimun (penyakit Graves) ditandai oleh gejala tirotoksikosis, pembesaran tiroid difus, dan oftalmopati (eksoftalmus) dengan profil lab TSH tersupresi dan FT4 meningkat.",
-    "referensi_klinis": "Contoh uji coba UI — gangguan tiroid",
-    "status": "Draft"
+    "kunci": 2,
+    "pembahasan": "Gambaran klinis dan lab menunjukkan ketoasidosis diabetik (KAD). Prioritas pertama saat pasien tiba adalah resusitasi cairan isotonik intravena (NaCl 0,9%) untuk mengoreksi dehidrasi dan hipoperfusi, sembari memeriksa elektrolit (terutama kalium) sebelum memulai terapi insulin.",
+    "referensi_klinis": "Materi dasar kegawatdaruratan endokrinologi (verifikasi protokol KAD/PERKENI terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "NEFR-0001",
     "sistem_organ": "Nefrologi",
     "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang anak laki-laki 6 tahun dibawa karena kelopak mata bengkak saat bangun tidur dan urin tampak berbusa. Lab menunjukkan proteinuria masif, hipoalbuminemia, serta hiperkolesterolemia. Kondisi ini paling sesuai dengan...",
+    "vignette_soal": "Seorang anak laki-laki 8 tahun dibawa dengan keluhan urin berwarna merah seperti air cucian daging dan kelopak mata bengkak saat bangun tidur sejak 2 hari lalu. Dua minggu sebelumnya anak mengalami nyeri tenggorokan disertai demam. Tekanan darah 130/90 mmHg, sedimen urin menunjukkan eritrosit dismorfik dan silinder eritrosit, serta kadar komplemen C3 menurun. Diagnosis paling mungkin adalah...",
     "opsi": [
-      "Infeksi saluran kemih bawah",
-      "Batu ureter distal",
-      "Gagal ginjal akut prerenal",
-      "Hiperplasia prostat jinak",
-      "Sindrom nefrotik"
+      "Glomerulonefritis akut pasca-streptokokus (GNAPS)",
+      "Sindrom nefrotik kelainan minimal",
+      "Nefrolitiasis ureter proksimal",
+      "Sistitis bakterialis tanpa komplikasi",
+      "Sindrom hemolitik-uremik murni"
     ],
-    "kunci": 4,
-    "pembahasan": "Kriteria klasik sindrom nefrotik meliputi proteinuria masif, hipoalbuminemia, edema (sering mulai dari periorbita pada anak), dan hiperlipidemia/hiperkolesterolemia.",
-    "referensi_klinis": "Contoh uji coba UI — nefrologi pediatrik dasar",
-    "status": "Draft"
+    "kunci": 0,
+    "pembahasan": "Trias nefritik (hematuria makroskopis/silinder eritrosit, edema, hipertensi) 1–3 minggu pascainfeksi tenggorokan atau kulit disertai penurunan C3 sangat khas untuk GNAPS. Berbeda dengan sindrom nefrotik yang didominasi proteinuria masif dan hipoalbuminemia.",
+    "referensi_klinis": "Materi dasar nefrologi pediatrik (cek pedoman IDAI terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "INFE-0001",
     "sistem_organ": "Infeksi Tropis",
     "tingkat_kesulitan": "Medium",
-    "vignette_soal": "Seorang remaja mengalami demam mendadak sejak 4 hari lalu, nyeri retro-orbital, trombosit 68.000/µL, dan peningkatan hematokrit lebih dari 20% dari nilai dasar. Mekanisme patofisiologi utama yang membedakan DBD (kebocoran plasma) dari demam dengue biasa adalah...",
+    "vignette_soal": "Seorang laki-laki 30 tahun mengalami demam naik turun disertai menggigil dan berkeringat banyak 10 hari setelah pulang bertugas dari Papua. Hasil pemeriksaan apusan darah tepi menunjukkan eritrosit terinfeksi tidak membesar, tampak beberapa bentuk cincin halus (multiple ring form) dengan kromatin ganda di dalam satu eritrosit, serta ditemukan gametosit berbentuk seperti pisang/sabit. Parasit penyebab paling tepat adalah...",
     "opsi": [
-      "Destruksi mekanis eritrosit oleh parasit",
-      "Produksi eksotoksin bakteri penghancur epitel",
-      "Peningkatan permeabilitas kapiler (kebocoran plasma)",
-      "Obstruksi limfatik kronis ekstremitas",
-      "Defisiensi faktor VIII kongenital"
+      "Plasmodium vivax",
+      "Plasmodium ovale",
+      "Plasmodium malariae",
+      "Plasmodium falciparum",
+      "Toxoplasma gondii"
     ],
-    "kunci": 2,
-    "pembahasan": "Pada Demam Berdarah Dengue (DBD), respons imun memicu peningkatan permeabilitas kapiler sehingga cairan plasma bocor ke ruang ekstravaskular, tampak secara lab sebagai hemokonsentrasi (peningkatan hematokrit).",
-    "referensi_klinis": "Contoh uji coba UI — infeksi dengue",
-    "status": "Draft"
+    "kunci": 3,
+    "pembahasan": "Ciri khas Plasmodium falciparum pada apusan darah tepi meliputi eritrosit tidak membesar, infeksi multipel dengan trofozoit cincin halus (sering double chromatin dot/accole), serta gametosit berbentuk sabit atau pisang (crescent/banana-shaped).",
+    "referensi_klinis": "Materi dasar parasitologi & penyakit tropis (cek pedoman malaria Kemenkes terbaru saat review)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "HEMA-0001",
+    "sistem_organ": "Hematologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 28 tahun datang dengan keluhan mudah lelah, pusing, dan haid yang sangat banyak serta berkepanjangan sejak 6 bulan terakhir. Pemeriksaan fisik tampak konjungtiva pucat dan kuku jari tipis melengkung seperti sendok (koilonikia). Lab menunjukkan Hb 8,2 g/dL, MCV 68 fL, dan MCH 22 pg. Pola profil besi yang paling mendukung diagnosis adalah...",
+    "opsi": [
+      "Feritin tinggi, besi serum tinggi, TIBC rendah",
+      "Feritin normal, besi serum normal, TIBC normal",
+      "Feritin tinggi, besi serum rendah, TIBC rendah",
+      "Feritin rendah, besi serum tinggi, TIBC rendah",
+      "Feritin rendah, besi serum rendah, TIBC meningkat"
+    ],
+    "kunci": 4,
+    "pembahasan": "Anemia mikrositik hipokrom dengan riwayat perdarahan kronis dan koilonikia mengarah ke anemia defisiensi besi (ADB). Profil besi klasik ADB adalah feritin menurun (cadangan besi habis), besi serum menurun, dan TIBC meningkat sebagai kompensasi.",
+    "referensi_klinis": "Materi dasar hematologi klinis / anemia mikrositik",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "REUM-0001",
+    "sistem_organ": "Reumatologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 52 tahun terbangun dini hari akibat nyeri hebat, bengkak, merah, dan rasa hangat pada pangkal ibu jari kaki kanan setelah semalam menyantap jeroan dan minuman beralkohol. Analisis cairan sendi di bawah mikroskop cahaya terpolarisasi menunjukkan kristal berbentuk jarum yang bersifat negatively birefringent. Komposisi utama kristal tersebut adalah...",
+    "opsi": [
+      "Kalsium pirofosfat dihidrat (CPPD)",
+      "Monosodium urat (MSU)",
+      "Kalsium oksalat monohidrat",
+      "Hidroksiapatit kalsium",
+      "Sistin heksagonal"
+    ],
+    "kunci": 1,
+    "pembahasan": "Serangan monoartritis akut pada sendi MTP-1 (podagra) merupakan gambaran klasik artritis gout akut. Mikroskop terpolarisasi menampakkan kristal berbentuk jarum monosodium urat (MSU) yang negatively birefringent (berwarna kuning bila sejajar aksis kompensator).",
+    "referensi_klinis": "Materi dasar reumatologi klinis (cek pedoman IRA terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "OBSG-0001",
     "sistem_organ": "Obstetri",
-    "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Ibu hamil usia kehamilan 32 minggu datang dengan tekanan darah 160/110 mmHg, proteinuria +2, nyeri kepala hebat, dan pandangan kabur. Terapi lini pertama untuk mencegah terjadinya kejang (eklamsia) adalah...",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang ibu hamil usia kehamilan 34 minggu dengan riwayat hipertensi kronis datang karena nyeri perut hebat terus-menerus disertai perdarahan pervaginam sedikit berwarna merah kehitaman. Pemeriksaan menunjukkan uterus tegang keras seperti papan (woody uterus) dan denyut jantung janin 96 x/menit. Diagnosis yang paling mungkin adalah...",
     "opsi": [
-      "Fenitoin oral dosis rumatan",
-      "Magnesium sulfat (MgSO4)",
-      "Karbamazepin oral",
-      "Asam folat dosis tinggi",
-      "Deksametason intramuskular"
+      "Plasenta previa totalis",
+      "Vasa previa tanpa ruptur",
+      "Polihidramnion ringan",
+      "Solusio plasenta (abruptio placentae)",
+      "Servicitis kronis"
     ],
-    "kunci": 1,
-    "pembahasan": "Pasien mengalami preeklamsia dengan gambaran berat. Obat pilihan utama (first-line) untuk profilaksis maupun penghentian kejang pada preeklamsia berat/eklamsia adalah Magnesium sulfat (MgSO4).",
-    "referensi_klinis": "Contoh uji coba UI — hipertensi dalam kehamilan",
-    "status": "Draft"
+    "kunci": 3,
+    "pembahasan": "Perdarahan antepartum berwarna gelap yang disertai nyeri hebat menetap, uterus tegang keras seperti papan, faktor risiko hipertensi, serta tanda gawat janin sangat khas untuk solusio plasenta. Pada plasenta previa, perdarahan umumnya merah segar, tanpa nyeri, dan uterus tetap lunak.",
+    "referensi_klinis": "Materi dasar obstetri / perdarahan antepartum (cek pedoman POGI terbaru saat review)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "OBSG-0002",
+    "sistem_organ": "Obstetri",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 27 tahun datang setelah sempat pingsan akibat nyeri perut kanan bawah mendadak hebat. Pasien terlambat haid 7 minggu. Pemeriksaan menunjukkan TD 80/50 mmHg, nadi 124 x/menit, konjungtiva pucat, tes kehamilan urin positif, serta pemeriksaan dalam menemukan nyeri goyang porsio dan kavum Douglas menonjol. Diagnosis yang paling mungkin adalah...",
+    "opsi": [
+      "Kehamilan ektopik terganggu (KET)",
+      "Abortus insipiens",
+      "Mola hidatidosa komplit",
+      "Mioma uteri subserosa stabil",
+      "Kista fungsional ovarium tanpa ruptur"
+    ],
+    "kunci": 0,
+    "pembahasan": "Trias amenore, nyeri perut mendadak, dan tanda perdarahan intraabdomen/syok hipovolemik disertai tes kehamilan positif, nyeri goyang porsio (cervical motion tenderness), serta kavum Douglas menonjol sangat klasik untuk kehamilan ektopik terganggu (KET).",
+    "referensi_klinis": "Materi dasar kegawatdaruratan obstetri & ginekologi",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "ANAK-0001",
+    "sistem_organ": "Pediatri",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang anak laki-laki 2 tahun dibawa karena batuk keras seperti suara anjing menggonggong (barking cough), suara serak, dan bunyi napas kasar saat menarik napas sejak semalam. Dua hari sebelumnya anak mengalami pilek dan demam ringan. Foto polos leher proyeksi AP menunjukkan gambaran penyempitan subglotik seperti menara (steeple sign). Diagnosis yang paling tepat adalah...",
+    "opsi": [
+      "Epiglotitis bakterial akut",
+      "Bronkiolitis viral",
+      "Croup (laringotrakeobronkitis akut)",
+      "Pertusis fase konvalesens",
+      "Asma persisten berat"
+    ],
+    "kunci": 2,
+    "pembahasan": "Didahului gejala ISPA ringan, diikuti batuk menggonggong, suara serak, stridor inspiratoir, dan steeple sign pada radiografi leher AP merupakan temuan khas croup (laringotrakeobronkitis viral). Berbeda dengan epiglotitis akut yang biasanya demam tinggi mendadak, meneteskan air liur (drooling), dan tampak thumbprint sign.",
+    "referensi_klinis": "Materi dasar pediatri / respirasi anak (cek pedoman IDAI terbaru saat review)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "ANAK-0002",
+    "sistem_organ": "Pediatri",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang anak perempuan 18 bulan mengalami kejang kelojotan seluruh tubuh saat suhu badan 39,2°C. Kejang berlangsung sekitar 4 menit lalu berhenti sendiri. Setelah kejang, anak menangis dan sadar penuh tanpa kelemahan anggota gerak. Kejadian ini adalah kejang pertama dan tidak berulang dalam 24 jam ke depan. Klasifikasi yang paling tepat adalah...",
+    "opsi": [
+      "Status epileptikus febris",
+      "Kejang demam kompleks",
+      "Epilepsi fokal idiopatik",
+      "Meningitis tuberkulosis",
+      "Kejang demam sederhana"
+    ],
+    "kunci": 4,
+    "pembahasan": "Kejang demam sederhana ditandai oleh kejang umum (generalized), durasi kurang dari 15 menit, dan tidak berulang dalam 24 jam tanpa defisit neurologis fokal. Bila fokal, berlangsung >=15 menit, atau berulang dalam 24 jam maka disebut kejang demam kompleks.",
+    "referensi_klinis": "Materi dasar neurologi pediatrik (cek konsensus kejang demam IDAI terbaru saat review)",
+    "status": "Approved"
   },
   {
     "id_soal": "PSIK-0001",
     "sistem_organ": "Psikiatri",
-    "tingkat_kesulitan": "Easy",
-    "vignette_soal": "Seorang mahasiswa 22 tahun merasa sedih hampir setiap hari, kehilangan minat pada aktivitas yang dulu disukai, mudah lelah, sulit tidur, dan merasa tidak berharga selama 3 minggu berturut-turut tanpa riwayat episode mania atau hipomania. Diagnosis yang paling tepat adalah...",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 24 tahun dibawa keluarganya karena sejak 8 bulan terakhir sering berbicara sendiri, meyakini bahwa pikirannya disiarkan melalui radio sehingga orang lain mengetahuinya (thought broadcasting), serta mendengar suara yang terus mengomentari tindakannya. Ia telah berhenti bekerja karena gejala tersebut. Tidak ada riwayat gangguan mood dominan maupun penggunaan zat. Diagnosis yang paling sesuai adalah...",
     "opsi": [
-      "Episode depresif mayor",
-      "Gangguan bipolar tipe I",
-      "Fobia sosial spesifik",
-      "Skizofrenia paranoid",
-      "Gangguan panik murni"
+      "Gangguan psikotik akut dan sementara",
+      "Skizofrenia",
+      "Gangguan skizofreniform",
+      "Gangguan waham menetap murni",
+      "Gangguan kepribadian skizoid"
     ],
-    "kunci": 0,
-    "pembahasan": "Gejala inti berupa suasana hati depresif, anhedonia, dan penurunan energi disertai gejala penyerta yang berlangsung minimal 2 minggu tanpa riwayat mania/hipomania memenuhi kriteria episode depresif mayor.",
-    "referensi_klinis": "Contoh uji coba UI — psikiatri gangguan mood",
-    "status": "Draft"
+    "kunci": 1,
+    "pembahasan": "Adanya gejala psikotik khas (halusinasi auditorik komentator, thought broadcasting) disertai disfungsi sosial/pekerjaan yang berlangsung minimal 6 bulan (DSM-5; pedoman lokal PPDGJ/ICD memakai >=1 bulan gejala aktif) mengarah ke skizofrenia. Bandingkan dengan gangguan skizofreniform (1–6 bulan) dan psikotik akut (\u003c1 bulan).",
+    "referensi_klinis": "Materi dasar psikiatri klinis (catatan reviewer: sesuaikan penjelasan durasi PPDGJ-III vs DSM-5)",
+    "status": "Approved"
   },
   {
     "id_soal": "MATA-0001",
     "sistem_organ": "Oftalmologi",
-    "tingkat_kesulitan": "Medium",
-    "vignette_soal": "Laki-laki 60 tahun datang dengan mata kanan merah, nyeri hebat, penglihatan kabur dengan melihat lingkaran pelangi (halo) di sekitar lampu, serta mual muntah. Pemeriksaan tampak bilik mata depan dangkal, pupil mid-dilatasi non-reaktif, dan tekanan intraokular sangat meningkat. Diagnosis paling mungkin adalah...",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 56 tahun dengan riwayat miopia tinggi mengeluh mendadak melihat kilatan cahaya (fotopsia) yang diikuti kemunculan banyak bintik hitam melayang (floaters) di mata kanan. Sehari kemudian pasien merasa seperti ada tirai gelap yang menutup sebagian lapang pandang dari sisi perifer. Mata tidak tampak merah dan tidak terasa nyeri. Diagnosis paling mungkin adalah...",
     "opsi": [
-      "Konjungtivitis alergi musiman",
-      "Hordeolum eksterna",
-      "Katarak senilis matur tanpa komplikasi",
       "Glaukoma sudut tertutup akut",
-      "Pterigium derajat II"
+      "Uveitis anterior akut",
+      "Konjungtivitis viral hemoragik",
+      "Ablasio retina",
+      "Hordeolum interna"
     ],
     "kunci": 3,
-    "pembahasan": "Nyeri mata berat, halo di sekitar cahaya, mual muntah, COA dangkal, pupil mid-dilatasi menetap, dan lonjakan tekanan intraokular adalah tanda klasik kegawatdaruratan glaukoma sudut tertutup akut.",
-    "referensi_klinis": "Contoh uji coba UI — kegawatdaruratan oftalmologi",
-    "status": "Draft"
+    "pembahasan": "Fotopsia, peningkatan floaters mendadak, dan defek lapang pandang menyerupai tirai gelap tanpa nyeri maupun mata merah pada pasien miopia tinggi sangat klasik untuk ablasio retina (rhegmatogenous retinal detachment). Ini merupakan kegawatdaruratan oftalmologi yang memerlukan rujukan segera.",
+    "referensi_klinis": "Materi dasar oftalmologi klinis / retina",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "THTK-0001",
+    "sistem_organ": "THT-KL",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 20 tahun mengeluh nyeri hebat pada telinga kanan disertai rasa penuh 2 hari setelah berenang. Pada pemeriksaan fisik ditemukan nyeri hebat saat daun telinga ditarik ke arah posterosuperior serta nyeri tekan tragus positif. Liang telinga tampak edema dan hiperemis sehingga membran timpani sulit divisualisasi. Diagnosis yang paling sesuai adalah...",
+    "opsi": [
+      "Otitis eksterna akut difusa",
+      "Otitis media akut stadium supurasi",
+      "Otitis media efusi kronis",
+      "Mastoiditis akut koalesen",
+      "Barotrauma telinga dalam"
+    ],
+    "kunci": 0,
+    "pembahasan": "Riwayat berenang (kelembapan liang telinga), nyeri tarik aurikula, nyeri tekan tragus positif, serta edema/hiperemia kanalis akustikus eksternus sangat khas untuk otitis eksterna akut difusa (swimmer’s ear). Pada otitis media akut, nyeri tekan tragus umumnya negatif.",
+    "referensi_klinis": "Materi dasar THT-KL / kelainan telinga luar",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KULI-0001",
+    "sistem_organ": "Dermatovenereologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang santri laki-laki 12 tahun datang dengan keluhan gatal hebat terutama pada malam hari di sela jari tangan, pergelangan tangan, dan lipat paha sejak 2 minggu lalu. Beberapa teman sekamar di asrama juga mengalami keluhan serupa. Status dermatologis menunjukkan papul eritematosa multipel, ekskoriasi, serta garis terowongan tipis keabu-abuan (kunikulus). Penyebab kondisi ini adalah...",
+    "opsi": [
+      "Trichophyton rubrum",
+      "Pediculus humanus capitis",
+      "Sarcoptes scabiei",
+      "Malassezia furfur",
+      "Staphylococcus aureus"
+    ],
+    "kunci": 2,
+    "pembahasan": "Pruritus nokturna, menyerang kelompok tinggal bersama (asrama), predileksi di kulit tipis (sela jari, pergelangan tangan, genitalia/lipat paha), dan adanya terowongan kulit (kunikulus) merupakan tanda kardinal skabies yang disebabkan tungau Sarcoptes scabiei.",
+    "referensi_klinis": "Materi dasar dermatovenereologi / infestasi parasit kulit",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "IKMF-0001",
+    "sistem_organ": "IKM & Forensik",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang dokter perusahaan ingin meneliti hubungan antara riwayat paparan debu silika di lantai produksi dan kejadian penyakit silikosis. Ia memilih 100 pekerja yang telah terdiagnosis silikosis serta 200 pekerja sehat di perusahaan yang sama, lalu menelusuri catatan paparan debu silika masing-masing kelompok pada masa lalu. Desain penelitian dan ukuran asosiasi utama yang paling tepat adalah...",
+    "opsi": [
+      "Kohort prospektif — Relative Risk (RR)",
+      "Potong lintang (cross-sectional) — Prevalence Ratio (PR)",
+      "Uji klinis acak tersamar ganda — Number Needed to Treat (NNT)",
+      "Laporan serial kasus — Insidens kumulatif",
+      "Kasus-kontrol (case-control) — Odds Ratio (OR)"
+    ],
+    "kunci": 4,
+    "pembahasan": "Penelitian dimulai dari status penyakit/luaran (kasus silikosis vs kontrol sehat) kemudian menelusuri riwayat paparan ke belakang (retrospektif). Ini merupakan desain kasus-kontrol (case-control), sehingga ukuran asosiasi utama yang dihitung adalah Odds Ratio (OR).",
+    "referensi_klinis": "Materi dasar biostatistik & epidemiologi kedokteran",
+    "status": "Approved"
   }
 ]
