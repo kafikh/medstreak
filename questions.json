@@ -1358,5 +1358,345 @@
     "pembahasan": "Tepi luka tidak rata, sudut tumpul, keberadaan jembatan jaringan (serabut jaringan ikat/pembuluh darah yang belum terputus sempurna), serta memar atau lecet di sekitar luka merupakan karakteristik khas luka robek (vulnus laceratum) akibat trauma tumpul. Pada luka iris atau tusuk akibat benda tajam, tepi luka rata dan tidak dijumpai jembatan jaringan.",
     "referensi_klinis": "Materi dasar kedokteran forensik / traumatologi medikolegal",
     "status": "Approved"
+  },
+  {
+    "id_soal": "KARD-0006",
+    "sistem_organ": "Kardiologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 66 tahun datang ke IGD dengan keluhan jantung berdebar sejak 8 jam lalu tanpa nyeri dada hebat maupun sesak napas berat. Pemeriksaan menunjukkan TD 128/80 mmHg, nadi 132 x/menit ireguler dengan defisit nadi positif, SpO2 97%, dan akral hangat. EKG menampilkan irama ireguler-ireguler, kompleks QRS sempit, serta tidak tampak gelombang P yang jelas. Tata laksana awal utama pada pasien yang stabil ini adalah...",
+    "opsi": [
+      "Kontrol laju ventrikel dengan beta-bloker atau CCB non-dihidropiridin IV",
+      "Defibrilasi asinkron segera dengan energi 200 joule bifasik",
+      "Pemberian adenosin bolus intravena cepat 6 mg melalui vena proksimal",
+      "Pemberian atropin sulfat intravena untuk memperlambat nodus AV",
+      "Kardioversi listrik sinkron darurat sebagai satu-satunya pilihan awal"
+    ],
+    "kunci": 0,
+    "pembahasan": "Gambaran irama ireguler-ireguler tanpa gelombang P jelas dengan kompleks QRS sempit merupakan ciri klasik fibrilasi atrium (AF). Karena hemodinamik pasien stabil (tidak syok, tidak ada iskemia akut maupun gagal jantung dekompensata) dan tanpa kecurigaan pre-eksitasi WPW, strategi awal yang tepat adalah kontrol laju ventrikel (rate control) menggunakan beta-bloker (misalnya metoprolol) atau antagonis kalsium non-dihidropiridin (misalnya diltiazem), disertai penilaian risiko tromboemboli (skor CHA2DS2-VASc) untuk antikoagulasi. Kardioversi listrik darurat diindikasikan bila hemodinamik tidak stabil, sedangkan adenosin digunakan untuk SVT reguler.",
+    "referensi_klinis": "Pedoman Tata Laksana Fibrilasi Atrium (PERKI / ESC)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KARD-0007",
+    "sistem_organ": "Kardiologi",
+    "tingkat_kesulitan": "Hard",
+    "vignette_soal": "Seorang laki-laki 61 tahun dibawa ke IGD dengan keluhan nyeri dada substernal seperti ditekan sejak 2 jam lalu disertai keringat dingin. Pemeriksaan menunjukkan TD 82/54 mmHg, nadi 58 x/menit, distensi vena jugularis bilateral, suara jantung S1-S2 reguler jelas tidak menjauh, serta auskultasi kedua paru bersih tanpa ronki. EKG memperlihatkan elevasi segmen ST ≥ 2 mm di sadapan II, III, dan aVF yang disertai elevasi segmen ST pada sadapan kanan V4R. Komplikasi dan tindakan awal paling tepat adalah...",
+    "opsi": [
+      "Infark miokard anterior — pemberian nitrat sublingual dan furosemid IV",
+      "Tamponade jantung traumatik — perikardiosentesis subxifoid segera",
+      "Edema paru kardiogenik — pemberian beta-bloker intravena dosis penuh",
+      "Infark ventrikel kanan — resusitasi kristaloid IV dan hindari nitrat",
+      "Perikarditis akut idiopatik — observasi rawat jalan dengan analgesik oral"
+    ],
+    "kunci": 3,
+    "pembahasan": "Elevasi segmen ST di sadapan II, III, dan aVF menunjukkan STEMI dinding inferior, sedangkan elevasi ST di sadapan kanan V4R menegaskan keterlibatan infark ventrikel kanan. Trias klinis infark ventrikel kanan adalah hipotensi, distensi vena jugularis, dan lapangan paru bersih tanpa ronki (berbeda dari tamponade jantung yang suara jantungnya menjauh serta tidak disertai elevasi ST khas terlokalisasi). Ventrikel kanan yang mengalami infark sangat bergantung pada preload, sehingga tata laksana awal mencakup pemberian cairan kristaloid IV serta menghindari obat penurun preload seperti nitrat dan diuretik (di samping reperfusi segera).",
+    "referensi_klinis": "Pedoman Tata Laksana Sindrom Koroner Akut (PERKI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "RESP-0006",
+    "sistem_organ": "Respirasi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 24 tahun datang dengan keluhan batuk dan napas berbunyi mengi yang sering muncul pada malam hari atau saat udara dingin sejak 6 bulan terakhir. Pasien memiliki riwayat dermatitis atopik saat kecil. Pada pemeriksaan spirometri didapatkan rasio FEV1/FVC awal 0,68; setelah pemberian bronkodilator salbutamol inhalasi, nilai FEV1 meningkat sebesar 16% dan bertambah 280 mL dibanding nilai dasar. Diagnosis yang paling sesuai adalah...",
+    "opsi": [
+      "Bronkitis kronis akibat PPOK",
+      "Bronkiektasis sakular bilateral",
+      "Asma bronkial",
+      "Fibrosis paru idiopatik",
+      "Efusi pleura transudatif bilateral"
+    ],
+    "kunci": 2,
+    "pembahasan": "Gejala respiratorik yang bervariasi menurut waktu/pemicu (malam hari, udara dingin) disertai riwayat atopi dan bukti obstruksi jalan napas yang reversibel penuh/signifikan pasca-bronkodilator (peningkatan FEV1 > 12% dan > 200 mL dari nilai dasar) memenuhi kriteria diagnostik asma bronkial. Sebaliknya, PPOK umumnya muncul pada usia lebih tua dengan riwayat pajanan rokok/polutan dan keterbatasan aliran udara yang tidak sepenuhnya reversibel.",
+    "referensi_klinis": "Pedoman Diagnosis dan Penatalaksanaan Asma (PDPI / GINA)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "RESP-0007",
+    "sistem_organ": "Respirasi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang perempuan 35 tahun yang sedang menjalani perawatan hari ke-5 pascaoperasi ortopedi fraktur femur tiba-tiba mengeluh sesak napas, nyeri dada kanan yang memberat saat menarik napas dalam, dan batuk disertai sedikit bercak darah. Pemeriksaan menunjukkan TD 116/74 mmHg, nadi 118 x/menit, frekuensi napas 28 x/menit, SpO2 90% udara ruang, serta betis kiri tampak bengkak, kemerahan, dan nyeri tekan. Berdasarkan probabilitas klinis tinggi, pemeriksaan pencitraan konfirmasi pilihan utama adalah...",
+    "opsi": [
+      "Foto toraks posisi lateral kanan sebagai satu-satunya uji pasti",
+      "Uji spirometri paksa dengan bronkodilator inhalasi",
+      "Bronkoskopi serat optik dengan bilasan bronkoalveolar",
+      "Elektrokardiografi serial tanpa pemeriksaan tambahan lain",
+      "CT pulmonary angiography (CTPA)"
+    ],
+    "kunci": 4,
+    "pembahasan": "Faktor risiko tromboemboli (pascaoperasi ortopedi, imobilisasi), tanda trombosis vena dalam (DVT betis unilateral), sesak napas akut, nyeri dada pleuritik, hemoptisis, dan takikardia menghasilkan skor Wells yang tinggi untuk kecurigaan emboli paru akut. Pada pasien dengan probabilitas klinis tinggi dan hemodinamik stabil, pemeriksaan konfirmasi lini pertama adalah CT pulmonary angiography (CTPA) tanpa menunggu uji D-dimer tunggal.",
+    "referensi_klinis": "Pedoman Diagnosis dan Tata Laksana Emboli Paru (ESC / PDPI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "NEUR-0006",
+    "sistem_organ": "Neurologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 31 tahun bangun pagi 18 jam lalu dan menyadari sudut mulut kanannya jatuh, air liur menetes saat berkumur, dahi kanan tidak dapat dikerutkan, serta mata kanan tidak dapat menutup rapat (lagoftalmus). Tidak ada kelemahan lengan maupun tungkai, bicara tidak pelo, dan pemeriksaan telinga luar serta membran timpani kanan normal tanpa vesikel. Tata laksana farmakologis lini pertama yang paling tepat adalah...",
+    "opsi": [
+      "Alteplase intravena dosis trombolitik segera",
+      "Asam valproat oral dosis rumatan jangka panjang",
+      "Asiklovir oral tunggal tanpa kortikosteroid",
+      "Kortikosteroid oral disertai proteksi mata",
+      "Dekompresi bedah saraf fasialis segera di hari pertama"
+    ],
+    "kunci": 3,
+    "pembahasan": "Kelemahan otot wajah sesisi yang melibatkan dahi (pola lesi lower motor neuron nervus fasialis) tanpa defisit neurologis fokal lain maupun vesikel telinga (menyingkirkan sindrom Ramsay Hunt) sangat khas untuk Bell's palsy. Karena onset \u003c 72 jam, terapi lini pertama adalah kortikosteroid oral (misalnya prednison) untuk mempercepat pemulihan fungsi saraf, disertai proteksi kornea seperti air mata buatan dan penutup mata saat tidur guna mencegah keratitis eksposur.",
+    "referensi_klinis": "Panduan Praktik Klinis Neurologi (Perdosni / AAN)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "NEUR-0007",
+    "sistem_organ": "Neurologi",
+    "tingkat_kesulitan": "Hard",
+    "vignette_soal": "Seorang perempuan 28 tahun datang dengan keluhan kelopak mata tampak turun (ptosis) dan penglihatan ganda (diplopia) yang memberat pada sore hari setelah bekerja dan membaik setelah beristirahat. Ia juga mengeluh rahang mudah lelah saat mengunyah lama dan suara menjadi sengau. Pemeriksaan sensorik dan refleks tendon dalam batas normal. Mekanisme patofisiologi utama yang mendasari kelainan ini adalah...",
+    "opsi": [
+      "Autoantibodi terhadap reseptor asetilkolin pascasinaps di taut neuromuskular",
+      "Autoantibodi terhadap kanal kalsium bergerbang voltase pada terminal prasinaps",
+      "Demielinisasi saraf perifer akut akibat autoantibodi antigangliosida",
+      "Degenerasi progresif neuron dopaminergik pada substansia nigra",
+      "Pembentukan plak demielinisasi multipel yang tersebar di sistem saraf pusat"
+    ],
+    "kunci": 0,
+    "pembahasan": "Kelemahan otot yang fluktuatif dan mudah lelah (fatigable weakness), keterlibatan otot okular (ptosis, diplopia) serta bulbar (sulit mengunyah, suara sengau) dengan sensorik dan refleks normal sangat khas untuk miastenia gravis. Penyebab terseringnya adalah autoantibodi terhadap reseptor asetilkolin nikotinik pascasinaps di taut neuromuskular (neuromuscular junction). Sebagai pembeda, autoantibodi kanal kalsium prasinaps terjadi pada sindrom miastenik Lambert-Eaton yang kekuatannya justru membaik sementara setelah kontraksi berulang.",
+    "referensi_klinis": "Materi dasar neurologi klinis / gangguan taut neuromuskular",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "GAST-0005",
+    "sistem_organ": "Gastroenterologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 34 tahun datang ke poli dengan keluhan rasa panas terbakar di belakang tulang dada (heartburn) dan cairan asam naik ke tenggorokan sejak 2 bulan terakhir, terutama setelah makan porsi besar atau langsung berbaring. Tidak didapatkan muntah darah, buang air besar hitam, nyeri menelan, penurunan berat badan, maupun anemia. Terapi empiris lini pertama yang paling tepat diberikan adalah...",
+    "opsi": [
+      "Antibiotik triple therapy selama 14 hari tanpa pemeriksaan",
+      "Penghambat pompa proton (PPI) oral",
+      "Laktulosa sirup per oral setiap malam",
+      "Sulfasalazin oral dosis pemeliharaan",
+      "Ondansetron intravena setiap 8 jam"
+    ],
+    "kunci": 1,
+    "pembahasan": "Gejala khas heartburn dan regurgitasi asam yang dipicu posisi berbaring/pasca makan tanpa adanya tanda bahaya (alarm symptoms) sangat sesuai dengan penyakit refluks gastroesofageal (GERD). Tata laksana awal pada pasien tanpa tanda bahaya meliputi modifikasi gaya hidup dan terapi empiris penghambat pompa proton (PPI) oral (seperti omeprazol atau lansoprazol) yang lebih efektif dibanding antasida maupun antagonis reseptor H2.",
+    "referensi_klinis": "Konsensus Nasional Penatalaksanaan GERD di Indonesia (PGI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "GAST-0006",
+    "sistem_organ": "Gastroenterologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang perempuan 45 tahun dengan IMT 29 kg/m² datang ke IGD karena nyeri hebat menetap di perut kanan atas sejak 10 jam lalu setelah menyantap makanan bersantan berlemak, disertai mual, muntah, dan demam 38,4°C. Pada palpasi dalam subkostal kanan, pasien tiba-tiba menghentikan napas akibat nyeri saat diminta menarik napas dalam (tanda Murphy positif). Laboratorium menunjukkan leukosit 13.800/µL. Diagnosis dan pencitraan awal pilihan utama adalah...",
+    "opsi": [
+      "Kolik bilier sederhana — kolonoskopi diagnostik",
+      "Tukak duodenum perforasi — barium meal kontras",
+      "Pankreatitis akut ringan — foto polos abdomen tegak",
+      "Hepatitis virus akut — endoskopi saluran cerna atas",
+      "Kolesistitis akut — ultrasonografi (USG) abdomen"
+    ],
+    "kunci": 4,
+    "pembahasan": "Nyeri kuadran kanan atas menetap > 6 jam pascamakan berlemak yang disertai tanda inflamasi sistemik (demam, leukositosis) dan tanda Murphy positif membedakan kolesistitis akut dari kolik bilier sederhana (biasanya \u003c 6 jam tanpa demam atau leukositosis). Pencitraan lini pertama dengan sensitivitas dan aksesibilitas terbaik adalah ultrasonografi (USG) abdomen untuk menilai batu empedu, penebalan dinding kandung empedu, cairan perikolesistik, dan sonographic Murphy sign.",
+    "referensi_klinis": "Pedoman Tokyo Guidelines & Gastroenterologi Klinis (PGI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "GAST-0007",
+    "sistem_organ": "Gastroenterologi",
+    "tingkat_kesulitan": "Hard",
+    "vignette_soal": "Seorang laki-laki 57 tahun dengan riwayat sirosis hepatis dekompensata dirawat karena demam 38,6°C, nyeri perut difus, dan tampak mengantuk sejak 2 hari terakhir. Pemeriksaan abdomen menunjukkan asites masif dengan nyeri tekan menyeluruh. Analisis cairan asites dari parasentesis diagnostik mendapatkan jumlah leukosit 680/µL dengan hitung sel polimorfonuklear (PMN) 420/µL tanpa tanda perforasi organ maupun sumber infeksi intraabdomen sekunder. Diagnosis dan terapi antibiotik empiris lini pertama yang tepat adalah...",
+    "opsi": [
+      "Asites keganasan — kemoterapi intraperitoneal segera",
+      "Tuberkulosis peritoneal — pirazinamid tunggal selama 2 minggu",
+      "Peritonitis bakterial spontan — sefotaksim atau seftriakson IV",
+      "Sirosis terkompensasi — restriksi garam dan observasi saja",
+      "Kolesistitis akalkulus — metronidazol oral dosis rendah"
+    ],
+    "kunci": 2,
+    "pembahasan": "Pada pasien sirosis hepatis dengan asites, temuan hitung sel PMN cairan asites ≥ 250/µL tanpa sumber infeksi intraabdomen yang dapat dioperasi merupakan kriteria diagnostik peritonitis bakterial spontan (SBP), meski tanpa menunggu hasil kultur. Patogen tersering berasal dari translokasi bakteri usus (seperti E. coli). Terapi empiris lini pertama adalah sefalosporin generasi ketiga intravena (sefotaksim atau seftriakson IV), umumnya ditambah infus albumin intravena sesuai indikasi untuk menurunkan risiko sindrom hepatorenal.",
+    "referensi_klinis": "Pedoman Pengelolaan Asites dan SBP pada Sirosis (PPHI / AASLD / EASL)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KULI-0005",
+    "sistem_organ": "Dermatovenereologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 29 tahun mengeluh bercak merah gatal yang semakin melebar di lengan bawah kanan sejak 2 minggu terakhir, terutama terasa gatal saat berkeringat. Status dermatologis menunjukkan plak eritematosa berbentuk anular berbatas tegas dengan tepi aktif meninggi berskuama dan bagian tengah tampak lebih tenang (central healing). Temuan khas yang diharapkan pada pemeriksaan kerokan kulit dengan larutan KOH 10–20% adalah...",
+    "opsi": [
+      "Spora bulat berkelompok disertai hifa pendek melengkung",
+      "Pseudohifa dan blastospora bertunas",
+      "Tungau dewasa, nimfa, dan telur di dalam terowongan kulit",
+      "Hifa panjang bersepta dan bercabang disertai artrospora",
+      "Sel raksasa berinti banyak (multinucleated giant cell)"
+    ],
+    "kunci": 3,
+    "pembahasan": "Plak eritematosa anular berbatas tegas dengan tepi aktif dan central healing merupakan gambaran klasik tinea korporis akibat infeksi jamur dermatofita. Pada pemeriksaan mikroskopis kerokan tepi lesi dengan KOH 10–20%, tampak hifa panjang bersepta dan bercabang disertai artrospora. Sebagai pembeda, gambaran spora bulat dan hifa pendek (spaghetti and meatballs) ditemukan pada pitiriasis versikolor, sedangkan pseudohifa/blastospora khas untuk kandidiasis.",
+    "referensi_klinis": "Panduan Praktik Klinis Dermatovenereologi (PERDOSKI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KULI-0006",
+    "sistem_organ": "Dermatovenereologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 60 tahun mengeluh nyeri tajam seperti terbakar di dada kanan sejak 3 hari lalu yang diikuti munculnya lepuhan kecil berisi cairan sejak 36 jam terakhir. Status dermatologis memperlihatkan vesikel berkelompok di atas dasar eritematosa tersusun mengikuti pita satu dermatom torakal kanan (T4) dan berhenti tegas di garis tengah tubuh. Terapi antivirus oral pilihan utama untuk kondisi ini adalah...",
+    "opsi": [
+      "Asiklovir atau valasiklovir oral",
+      "Kotrimoksazol oral dosis ganda",
+      "Itrakonazol oral selama 14 hari",
+      "Permetrin krim 5% seluruh tubuh",
+      "Kortikosteroid topikal potensi sangat kuat tunggal"
+    ],
+    "kunci": 0,
+    "pembahasan": "Vesikel berkelompok di atas dasar eritematosa dengan distribusi unilateral sesuai satu dermatom yang tidak melewati garis tengah tubuh, didahului nyeri neurogenik prodromal, merupakan tanda klasik herpes zoster akibat reaktivasi virus varisela-zoster (VZV). Karena onset ruam masih \u003c 72 jam dan usia pasien lanjut, pemberian antivirus oral (asiklovir 5 × 800 mg atau valasiklovir 3 × 1000 mg selama 7 hari) sangat dianjurkan untuk mempercepat penyembuhan dan menekan risiko neuralgia pascaherpes.",
+    "referensi_klinis": "Panduan Praktik Klinis Herpes Zoster (PERDOSKI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "KULI-0007",
+    "sistem_organ": "Dermatovenereologi",
+    "tingkat_kesulitan": "Hard",
+    "vignette_soal": "Seorang laki-laki 33 tahun dibawa ke IGD karena demam, mata merah berair, nyeri menelan, dan luka berkerak kehitaman pada bibir serta mukosa mulut. Keluhan muncul 12 hari setelah pasien mulai rutin meminum allopurinol. Pada kulit dada dan punggung tampak makula eritematosa keunguan, lesi target atipikal, dan bula flaksid dengan tanda Nikolsky positif. Luas epidermis yang terkelupas diperkirakan sekitar 6% dari luas permukaan tubuh. Klasifikasi diagnosis yang paling tepat adalah...",
+    "opsi": [
+      "Nekrolisis epidermal toksik (TEN)",
+      "Sindrom Stevens-Johnson (SJS)",
+      "Tumpang tindih (overlap) SJS/TEN",
+      "Urtikaria akut akibat reaksi alergi tipe I",
+      "Psoriasis gutata eksaserbasi akut"
+    ],
+    "kunci": 1,
+    "pembahasan": "Erupsi kulit berat yang diinduksi obat (seperti allopurinol, antikonvulsan, sulfonamid) dengan keterlibatan ≥ 2 mukosa, tanda Nikolsky positif, dan lepuh epidermis diklasifikasikan berdasarkan persentase luas permukaan tubuh (BSA) yang mengalami pengelupasan. SJS ditetapkan bila pengelupasan epidermis \u003c 10% BSA, overlap SJS/TEN bila 10–30% BSA, dan nekrolisis epidermal toksik (TEN) bila > 30% BSA. Pada pasien ini dengan BSA 6%, diagnosis yang tepat adalah SJS; langkah pertama wajib adalah menghentikan segera obat pencetus dan melakukan perawatan suportif intensif.",
+    "referensi_klinis": "Panduan Praktik Klinis Erupsi Obat Berat SJS/TEN (PERDOSKI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "ANAK-0007",
+    "sistem_organ": "Pediatri",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang bayi laki-laki berusia 5 bulan dibawa orang tuanya karena sesak napas dan napas cepat sejak 2 hari terakhir, didahului pilek dan batuk ringan selama 3 hari. Pemeriksaan fisik menunjukkan frekuensi napas 58 x/menit, tarikan dinding dada bagian bawah, ekspirium memanjang, mengi bilateral, dan ronki basah halus difus di kedua lapangan paru. Foto toraks menunjukkan hiperinflasi paru bilateral. Ini adalah episode mengi pertama pasien. Agen penyebab tersering dari kondisi ini adalah...",
+    "opsi": [
+      "Streptococcus pyogenes grup A",
+      "Bordetella pertussis",
+      "Respiratory Syncytial Virus (RSV)",
+      "Mycoplasma pneumoniae",
+      "Corynebacterium diphtheriae"
+    ],
+    "kunci": 2,
+    "pembahasan": "Episode pertama mengi akut pada bayi (\u003c 1–2 tahun) yang didahului gejala ISPA atas, disertai takipnea, retraksi dinding dada, ekspirium memanjang, mengi bilateral/ronki halus, dan hiperinflasi toraks merupakan gambaran khas bronkiolitis akut. Etiologi viral tersering adalah Respiratory Syncytial Virus (RSV). Tata laksana utamanya bersifat suportif berupa pemberian oksigen bila hipoksemia, hidrasi adekuat, dan pembersihan sekret hidung.",
+    "referensi_klinis": "Pedoman Pelayanan Medis Bronkiolitis Akut (IDAI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "ANAK-0008",
+    "sistem_organ": "Pediatri",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang bayi laki-laki berusia 8 bulan dibawa ke IGD karena sering menangis keras kesakitan secara tiba-tiba setiap 15 menit sambil menekuk kedua lutut ke arah perut, diikuti tampak lemas di antara serangan. Pasien juga muntah dan sempat buang air besar bercampur darah serta lendir menyerupai selai kismis (currant jelly stool). Palpasi abdomen menemukan massa lonjong seperti sosis di kuadran kanan atas, sedangkan USG abdomen memperlihatkan gambaran target sign. Diagnosis yang paling sesuai adalah...",
+    "opsi": [
+      "Stenosis pilorus hipertrofik kongenital",
+      "Penyakit Hirschsprung neonatal",
+      "Atresia esofagus dengan fistula trakeoesofageal",
+      "Divertikulum Meckel tanpa komplikasi",
+      "Intususepsi (invaginasi) usus"
+    ],
+    "kunci": 4,
+    "pembahasan": "Trias klasik nyeri perut kolik periodik (menangis sambil menarik lutut), massa abdomen teraba seperti sosis (sausage-shaped mass), dan feses lendir darah seperti selai kismis (currant jelly stool) pada bayi usia 3–12 bulan sangat khas untuk intususepsi (invaginasi) usus. USG abdomen memiliki akurasi tinggi dengan gambaran khas target sign (doughnut sign). Tata laksana non-operatif lini pertama pada pasien stabil tanpa tanda peritonitis adalah reduksi enema udara atau cairan di bawah panduan pencitraan.",
+    "referensi_klinis": "Materi dasar bedah anak & kegawatdaruratan pediatri (IDAI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "ENDO-0006",
+    "sistem_organ": "Endokrinologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang perempuan 36 tahun datang dengan keluhan berat badan naik 10 kg dalam 6 bulan terakhir terutama pada wajah dan perut, muncul guratan ungu lebar (striae violasea) di dinding perut, kulit mudah memar, menstruasi tidak teratur, dan paha terasa lemah saat bangkit dari posisi jongkok. Pasien menyangkal konsumsi obat kortikosteroid maupun jamu. TD 154/96 mmHg dan GDS 186 mg/dL. Pemeriksaan skrining awal yang tepat untuk membuktikan hiperkortisolisme endogen adalah...",
+    "opsi": [
+      "Pengukuran kadar T3 dan T4 total serum",
+      "Tes supresi deksametason dosis rendah 1 mg semalam",
+      "Pemeriksaan kadar prolaktin serum pagi hari",
+      "CT scan kepala tanpa kontras sebelum pemeriksaan lab",
+      "Uji toleransi glukosa oral 75 gram sebagai uji tunggal"
+    ],
+    "kunci": 1,
+    "pembahasan": "Gambaran klinis obesitas sentral, moon face, striae violasea lebar (> 1 cm), miopati proksimal, hipertensi, gangguan haid, dan hiperglikemia tanpa riwayat steroid eksogen mengarah kuat ke sindrom Cushing endogen. Setelah menyingkirkan steroid eksogen, pemeriksaan skrining awal yang direkomendasikan adalah salah satu dari: tes supresi deksametason dosis rendah 1 mg semalam (overnight 1-mg DST), kortisol bebas urin 24 jam, atau kortisol saliva larut malam. Pencitraan hipofisis/adrenal baru dilakukan setelah hiperkortisolisme biokimiawi terbukti dan ACTH diukur.",
+    "referensi_klinis": "Pedoman Diagnosis Sindrom Cushing (Endocrine Society / PERKENI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "NEFR-0006",
+    "sistem_organ": "Nefrologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 25 tahun datang dengan keluhan bengkak seluruh tubuh terutama pada kelopak mata di pagi hari dan kedua tungkai sejak 2 minggu lalu disertai urin tampak berbusa. Pemeriksaan menunjukkan TD 122/78 mmHg dan pitting edema bilateral. Laboratorium menunjukkan protein urin 24 jam 5,4 g/24 jam, albumin serum 2,1 g/dL, kolesterol total 310 mg/dL, serta sedimen urin menampilkan oval fat bodies tanpa eritrosit dismorfik bermakna. Diagnosis sindrom klinis yang paling tepat adalah...",
+    "opsi": [
+      "Sindrom nefrotik",
+      "Sindrom nefritik akut",
+      "Pielonefritis kronis",
+      "Sistitis interstisial kronis",
+      "Nefrolitiasis staghorn bilateral"
+    ],
+    "kunci": 0,
+    "pembahasan": "Proteinuria masif (≥ 3,5 g/24 jam pada dewasa), hipoalbuminemia (\u003c 3,0 g/dL atau \u003c 2,5 g/dL), edema anasarka, dan hiperkolesterolemia (serta lipiduria/oval fat bodies) merupakan kriteria klasik sindrom nefrotik. Sebaliknya, sindrom nefritik ditandai dominasi hematuria (silinder eritrosit/eritrosit dismorfik), hipertensi, dan proteinuria yang umumnya ringan-sedang (\u003c 3,5 g/24 jam).",
+    "referensi_klinis": "Materi dasar nefrologi klinis / penyakit glomerulus (PERNEFRI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "INFE-0006",
+    "sistem_organ": "Infeksi Tropis",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang laki-laki 42 tahun datang ke IGD karena sulit membuka mulut (trismus), kekakuan otot leher dan punggung melengkung (opistotonus), serta ekspresi wajah seperti menyeringai (risus sardonicus). Sepuluh hari sebelumnya telapak kaki pasien tertusuk paku berkarat dan ia tidak pernah mendapat vaksin booster tetanus dalam 15 tahun terakhir. Saat dirangsang suara keras terjadi spasme otot menyeluruh sementara kesadaran tetap jernih. Agen spesifik untuk menetralisasi toksin bebas yang belum terikat pada saraf adalah...",
+    "opsi": [
+      "Vaksin toksoid tetanus (TT) saja tanpa imunoglobulin",
+      "Sefadroksil oral dosis rumatan 7 hari",
+      "Human Tetanus Immunoglobulin (HTIG)",
+      "Asiklovir intravena dosis tinggi",
+      "Imunoglobulin anti-rabies (SAR) intramuskular"
+    ],
+    "kunci": 2,
+    "pembahasan": "Trismus, risus sardonicus, opistotonus, dan kejang spasme refleks dengan kesadaran tetap jernih pascatrauma luka kotor merupakan gambaran klasik tetanus akibat toksin tetanospasmin Clostridium tetani. Pemberian Human Tetanus Immunoglobulin (HTIG) bertujuan segera menetralisasi toksin bebas yang masih bersirkulasi dan belum terikat di jaringan saraf. Tata laksana lain meliputi eradikasi kuman dengan metronidazol IV, debridemen luka, pengendalian spasme (diazepam) di ruang tenang/gelap, serta imunisasi aktif toksoid tetanus di lokasi suntikan berbeda.",
+    "referensi_klinis": "Panduan Praktik Klinis Tetanus (Kemenkes RI / Perdosni)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "OBSG-0007",
+    "sistem_organ": "Obstetri",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang ibu hamil G2P1A0 usia kehamilan 33 minggu datang dengan keluhan nyeri kepala hebat, pandangan kabur, dan nyeri ulu hati (epigastrium) sejak 4 jam lalu. Pemeriksaan menunjukkan TD 172/114 mmHg, nadi 94 x/menit, edema tungkai, serta proteinuria dipstik 3+. Tidak ada riwayat kejang. Selain pemberian antihipertensi dan perencanaan terminasi sesuai kondisi ibu-janin, obat pilihan utama untuk mencegah terjadinya kejang eklamsia adalah...",
+    "opsi": [
+      "Diazepam oral dosis tunggal saat nyeri kepala",
+      "Magnesium sulfat (MgSO4) intravena",
+      "Fenitoin oral sebagai profilaksis utama jangka panjang",
+      "Furosemid intravena bolus setiap 4 jam",
+      "Kalsium glukonas intravena sebagai profilaksis kejang"
+    ],
+    "kunci": 1,
+    "pembahasan": "Kehamilan ≥ 20 minggu dengan hipertensi berat (TD ≥ 160/110 mmHg), proteinuria, dan gejala organ target (nyeri kepala berat, gangguan penglihatan, nyeri epigastrium) menunjukkan preeklamsia dengan gambaran berat. Magnesium sulfat (MgSO4) merupakan obat pilihan lini pertama untuk mencegah dan mengatasi kejang eklamsia. Kalsium glukonas digunakan sebagai antidotum apabila terjadi toksisitas MgSO4 (depresi napas, hilangnya refleks patela, oliguria).",
+    "referensi_klinis": "PNPK Diagnosis dan Tata Laksana Preeklamsia (POGI)",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "PSIK-0006",
+    "sistem_organ": "Psikiatri",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 26 tahun datang ke poli karena sejak 8 bulan terakhir merasa sangat tersiksa oleh pikiran berulang yang intrusif bahwa tangannya selalu terkontaminasi kuman berbahaya, meskipun ia menyadari bahwa pikiran tersebut berlebihan dan berasal dari dirinya sendiri. Untuk meredakan kecemasan, ia mencuci tangan hingga 30 kali sehari sampai kulit tangannya lecet, sehingga menghabiskan waktu lebih dari 2 jam setiap hari dan mengganggu pekerjaannya. Diagnosis yang paling sesuai adalah...",
+    "opsi": [
+      "Gangguan kepribadian anankastik (OCPD)",
+      "Gangguan waham menetap",
+      "Fobia sosial (gangguan cemas sosial)",
+      "Gangguan somatisasi kronis",
+      "Gangguan obsesif-kompulsif (OCD)"
+    ],
+    "kunci": 4,
+    "pembahasan": "Adanya pikiran berulang yang tidak diinginkan, diakui berasal dari pikiran sendiri namun menimbulkan distres (obsesi/egodistonik), serta perilaku berulang yang dilakukan untuk meredakan kecemasan akibat obsesi tersebut (kompulsi mencuci tangan) dan menyita waktu (> 1 jam/hari) dengan hendaya fungsi memenuhi kriteria diagnosis gangguan obsesif-kompulsif (OCD). Berbeda dengan OCPD yang bersifat egosintonik (dianggap wajar/perfeksionis) dan waham yang keyakinannya tidak bisa digoyahkan.",
+    "referensi_klinis": "PPDGJ-III / DSM-5 Psikiatri Klinis",
+    "status": "Approved"
+  },
+  {
+    "id_soal": "IKMF-0006",
+    "sistem_organ": "IKM & Forensik",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Dalam suatu uji klinis acak terkontrol selama 5 tahun yang membandingkan obat antihipertensi baru terhadap plasebo untuk pencegahan stroke, terdapat 200 pasien pada kelompok obat baru dan 200 pasien pada kelompok plasebo. Di akhir penelitian, kejadian stroke dialami oleh 20 pasien pada kelompok obat baru dan 40 pasien pada kelompok plasebo. Berapakah nilai Number Needed to Treat (NNT) untuk mencegah 1 kasus stroke pada penelitian tersebut?",
+    "opsi": [
+      "2 pasien",
+      "5 pasien",
+      "8 pasien",
+      "10 pasien",
+      "50 pasien"
+    ],
+    "kunci": 3,
+    "pembahasan": "Angka kejadian kelompok eksperimen (EER) = 20/200 = 0,10 (10%), sedangkan angka kejadian kelompok kontrol/plasebo (CER) = 40/200 = 0,20 (20%). Penurunan risiko absolut (ARR) = CER − EER = 0,20 − 0,10 = 0,10 (10%). Nilai Number Needed to Treat (NNT) dihitung dengan rumus NNT = 1 / ARR = 1 / 0,10 = 10 pasien. Artinya, dibutuhkan 10 pasien yang diobati selama 5 tahun untuk mencegah 1 tambahan kasus stroke.",
+    "referensi_klinis": "Materi dasar biostatistik & evidence-based medicine (EBM)",
+    "status": "Approved"
   }
 ]
