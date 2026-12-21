@@ -22,7 +22,6 @@
       --text: #eef2ff;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
       --fire: #f97316;
       --ok: #22c55e;
       --ok-bg: rgba(34, 197, 94, 0.14);
@@ -51,7 +50,6 @@
 
     .hidden { display: none !important; }
 
-    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -69,24 +67,10 @@
       gap: 8px;
     }
 
-    .brand-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: block;
-      object-fit: cover;
-    }
-
-    .brand-text { color: var(--text); }
+    .brand-logo { width: 28px; height: 28px; border-radius: 7px; display: block; object-fit: cover; }
     .brand-text strong { color: var(--fire); font-weight: 800; }
 
-    .status-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
+    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .pill {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -96,11 +80,9 @@
       font-weight: 600;
       white-space: nowrap;
     }
-
     .pill-fire { color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
     .pill-ice { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
 
-    /* Offline notice */
     .offline-banner {
       font-size: 0.78rem;
       font-weight: 700;
@@ -113,7 +95,6 @@
       text-align: center;
     }
 
-    /* Cards & Layout */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -144,7 +125,6 @@
     h3 { margin: 0 0 6px; font-size: 0.95rem; }
     p.muted { color: var(--muted); margin: 4px 0 0; font-size: 0.86rem; }
 
-    /* Buttons */
     .btn {
       width: 100%;
       border: none;
@@ -155,213 +135,68 @@
       cursor: pointer;
       transition: transform 0.08s ease, opacity 0.15s ease;
     }
-
     .btn:active { transform: scale(0.985); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-    }
-
-    .btn-fire {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-fire { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; }
 
     .stack { display: flex; flex-direction: column; gap: 8px; }
     .row { display: flex; gap: 8px; align-items: center; }
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
-    /* Inputs */
-    input[type="text"] {
+    input[type="text"], select {
       width: 100%;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.9rem;
       outline: none;
     }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
 
-    input[type="text"]:focus { border-color: var(--accent); }
-
-    /* Stats & Progress */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
     .stat-val { font-size: 1.15rem; font-weight: 800; }
     .stat-lbl { font-size: 0.72rem; color: var(--muted); }
 
-    .bar-wrap {
-      background: var(--bg);
-      border-radius: 999px;
-      height: 8px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
+    .bar-wrap { background: var(--bg); border-radius: 999px; height: 8px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { background: linear-gradient(90deg, var(--accent), #22c55e); height: 100%; transition: width 0.3s ease; }
 
-    .bar-fill {
-      background: linear-gradient(90deg, var(--accent), #22c55e);
-      height: 100%;
-      transition: width 0.3s ease;
-    }
-
-    /* Quiz */
-    .meta-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-    }
-
+    .meta-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border); }
     .tag-id { color: var(--accent); }
 
-    .vignette {
-      font-size: 0.96rem;
-      margin: 0 0 14px;
-      color: #f8fafc;
-    }
-
+    .vignette { font-size: 0.96rem; margin: 0 0 14px; color: #f8fafc; }
     .opt-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      width: 100%; text-align: left; background: var(--surface-2); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      font-size: 0.9rem; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
     }
+    .opt-key { min-width: 24px; height: 24px; border-radius: 7px; background: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; color: var(--muted); }
+    .opt-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+    .opt-btn.selected .opt-key { background: var(--accent); color: #082f49; }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #052e16; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); }
+    .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
 
-    .opt-key {
-      min-width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--bg);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .conf-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .conf-btn { background: var(--bg); color: var(--muted); border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .conf-btn.selected { color: var(--text); border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
 
-    .opt-btn.selected {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .opt-btn.selected .opt-key {
-      background: var(--accent);
-      color: #082f49;
-    }
-
-    .opt-btn.correct {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
-
-    .opt-btn.correct .opt-key {
-      background: var(--ok);
-      color: #052e16;
-    }
-
-    .opt-btn.wrong {
-      border-color: var(--bad);
-      background: var(--bad-bg);
-    }
-
-    .opt-btn.wrong .opt-key {
-      background: var(--bad);
-      color: #fff;
-    }
-
-    .conf-wrap {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .conf-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .conf-btn {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .conf-btn.selected {
-      color: var(--text);
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.16);
-    }
-
-    .feedback {
-      margin-top: 12px;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.88rem;
-      border: 1px solid var(--border);
-    }
-
+    .feedback { margin-top: 12px; border-radius: 12px; padding: 12px; font-size: 0.88rem; border: 1px solid var(--border); }
     .badge-ok { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
     .badge-warn { background: var(--warn-bg); border-color: rgba(234, 179, 8, 0.45); color: #fef08a; }
     .badge-bad { background: var(--bad-bg); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
-
     .feedback p { margin: 6px 0 0; color: var(--text); }
     .ref-line { font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
 
-    /* Share Card */
     .share-card {
       background: linear-gradient(145deg, #172554, #0f172a 55%, #431407);
       border: 1px solid rgba(249, 115, 22, 0.4);
@@ -369,105 +204,32 @@
       padding: 18px;
       margin-bottom: 12px;
     }
+    .share-score { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 6px 0; }
 
-    .share-score {
-      font-size: 2.3rem;
-      font-weight: 900;
-      line-height: 1.1;
-      margin: 6px 0;
-    }
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+    .chip { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .chip.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
 
-    /* Lists & Tabs */
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 10px;
-      padding-bottom: 2px;
-    }
-
-    .chip {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
-    }
-
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      gap: 10px;
-    }
-
+    .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 8px; gap: 10px; }
     .lb-row.me { border-color: var(--accent); }
     .lb-rank { font-weight: 900; width: 26px; text-align: center; color: var(--fire); }
 
-    /* Bottom Nav */
     .nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(11, 15, 25, 0.94);
-      backdrop-filter: blur(10px);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-      gap: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); gap: 6px;
     }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--text);
-      background: var(--surface-2);
-    }
+    .nav-btn { background: transparent; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; padding: 8px 4px; border-radius: 10px; cursor: pointer; }
+    .nav-btn.active { color: var(--text); background: var(--surface-2); }
 
     .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      z-index: 99;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; border: 1px solid var(--accent);
+      padding: 9px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.45); max-width: 90vw; text-align: center;
     }
   </style>
 </head>
@@ -475,7 +237,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <div class="app">
-    <!-- Top Header -->
     <div class="topbar">
       <div class="brand">
         <img src="./icon-192.png" alt="" width="28" height="28" class="brand-logo" />
@@ -492,13 +253,11 @@
       Mode offline — memakai bank soal tersimpan di perangkat.
     </div>
 
-    <!-- Loading -->
     <section id="viewLoading" class="card">
       <h2>Memuat MedStreak...</h2>
       <p class="muted">Mengambil bank soal dari <code>questions.json</code>.</p>
     </section>
 
-    <!-- Error -->
     <section id="viewError" class="card hidden">
       <h2>Bank soal gagal dimuat</h2>
       <p class="muted" id="errorMsg"></p>
@@ -507,7 +266,6 @@
       </div>
     </section>
 
-    <!-- Onboarding / Name Setup -->
     <section id="viewOnboard" class="card hidden">
       <h2>Selamat datang di MedStreak</h2>
       <p class="muted">Masukkan nama panggilanmu untuk menyimpan Api, jadwal review, dan peringkat lokal di perangkat ini.</p>
@@ -517,7 +275,6 @@
       </div>
     </section>
 
-    <!-- View: Home -->
     <section id="viewHome" class="hidden">
       <div id="installCard" class="install-card hidden">
         <div class="row-between">
@@ -534,7 +291,7 @@
       </div>
 
       <div class="disclaimer">
-        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis. Soal bawaan tahap ini adalah <em>contoh uji coba</em> sebelum review dua arah klinis.
+        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis.
       </div>
 
       <div class="card">
@@ -549,18 +306,9 @@
         <div id="streakBanner" class="feedback badge-warn" style="margin-top:12px;"></div>
 
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="statAnswered">0</div>
-            <div class="stat-lbl">Total Jawab</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statAcc">0%</div>
-            <div class="stat-lbl">Akurasi</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statDue">0</div>
-            <div class="stat-lbl">Perlu Ulang</div>
-          </div>
+          <div class="stat-box"><div class="stat-val" id="statAnswered">0</div><div class="stat-lbl">Total Jawab</div></div>
+          <div class="stat-box"><div class="stat-val" id="statAcc">0%</div><div class="stat-lbl">Akurasi</div></div>
+          <div class="stat-box"><div class="stat-val" id="statDue">0</div><div class="stat-lbl">Perlu Ulang</div></div>
         </div>
 
         <div class="row-between" style="font-size:0.78rem; color:var(--muted);">
@@ -573,12 +321,19 @@
       <div class="card stack">
         <button id="btnStartDaily" class="btn btn-fire">🔥 Mulai Sesi 10 Soal</button>
         <button id="btnStartReview" class="btn btn-secondary">Ulang Jawaban Salah (0)</button>
+
+        <div style="padding-top:6px; border-top:1px solid var(--border); margin-top:4px;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:6px;">Latihan per Sistem Organ</div>
+          <div class="row">
+            <select id="selectSystem"></select>
+            <button id="btnStartTopic" class="btn btn-primary btn-sm" style="white-space:nowrap;">Gas 10</button>
+          </div>
+        </div>
+
         <p class="muted" id="bankInfo" style="text-align:center;"></p>
-        <p class="muted" style="text-align:center;">Aturan Api: selesaikan 1 sesi (10 soal) per hari. Bonus <strong>+1 Freeze 🧊</strong> setiap kelipatan 7 hari Api.</p>
       </div>
     </section>
 
-    <!-- View: Quiz -->
     <section id="viewQuiz" class="hidden">
       <div class="row-between" style="margin-bottom:10px;">
         <button id="btnQuitQuiz" class="btn btn-secondary btn-sm">← Keluar</button>
@@ -588,9 +343,9 @@
 
       <div class="card">
         <div class="meta-tags">
-          <span class="tag tag-id" id="qId">KARD-0001</span>
-          <span class="tag" id="qSystem">Kardiologi</span>
-          <span class="tag" id="qDiff">Easy</span>
+          <span class="tag tag-id" id="qId">-</span>
+          <span class="tag" id="qSystem">-</span>
+          <span class="tag" id="qDiff">-</span>
         </div>
 
         <p class="vignette" id="qText"></p>
@@ -614,11 +369,10 @@
       </div>
     </section>
 
-    <!-- View: Result -->
     <section id="viewResult" class="hidden">
       <div class="share-card">
         <div class="row-between">
-          <span style="font-size:0.78rem; font-weight:800; letter-spacing:0.06em; color:#fdba74;">MEDSTREAK • UKMPPD</span>
+          <span style="font-size:0.78rem; font-weight:800; letter-spacing:0.06em; color:#fdba74;" id="resBadge">MEDSTREAK • UKMPPD</span>
           <span style="font-size:0.78rem; color:#cbd5e1;" id="resDate"></span>
         </div>
         <div style="margin-top:10px; font-size:0.95rem; font-weight:700;" id="resName">-</div>
@@ -635,7 +389,11 @@
       <div id="resNote" class="feedback badge-ok hidden" style="margin-bottom:12px;"></div>
 
       <div class="stack" style="margin-bottom:12px;">
-        <button id="btnCopyShare" class="btn btn-fire">📋 Salin Teks Hasil ke WA</button>
+        <div class="grid-2">
+          <button id="btnCopyShare" class="btn btn-fire">📋 Salin Teks WA</button>
+          <button id="btnDownloadPng" class="btn btn-secondary">🖼️ Simpan PNG</button>
+        </div>
+        <button id="btnCopyChallenge" class="btn btn-secondary">⚔️ Salin Link Tantangan Paket Ini</button>
         <button id="btnBackHome" class="btn btn-primary">Kembali ke Beranda</button>
       </div>
 
@@ -645,20 +403,18 @@
       </div>
     </section>
 
-    <!-- View: Leaderboard -->
     <section id="viewLeaderboard" class="hidden">
       <div class="card">
         <h2>Peringkat Lokal</h2>
-        <p class="muted" style="margin-bottom:12px;">Tersimpan di perangkat ini (<code>localStorage</code>). Untuk ranking global lintas HP nanti pindah ke Supabase di MVP 2.</p>
+        <p class="muted" style="margin-bottom:12px;">Tersimpan di perangkat ini (<code>localStorage</code>).</p>
         <div id="lbList"></div>
       </div>
     </section>
 
-    <!-- View: Review -->
     <section id="viewReview" class="hidden">
       <div class="card">
         <h2>Antrean Review & Miskonsepsi</h2>
-        <p class="muted">Fokus nomor satu: soal <strong>Salah + Yakin</strong> (bahaya miskonsepsi klinis).</p>
+        <p class="muted">Fokus nomor satu: soal <strong>Salah + Yakin</strong>.</p>
       </div>
       <div class="filter-row">
         <button class="chip active" data-filter="all">Semua Salah</button>
@@ -669,7 +425,6 @@
     </section>
   </div>
 
-  <!-- Bottom Nav -->
   <nav id="bottomNav" class="nav hidden">
     <button class="nav-btn active" data-tab="home">Beranda</button>
     <button class="nav-btn" data-tab="review">Review Salah</button>
@@ -688,8 +443,8 @@
     let reviewFilter = "all";
     let session = null;
     let deferredInstallPrompt = null;
+    let pendingChallengeIds = null;
 
-    // Helpers
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -700,16 +455,11 @@
       const d = new Date();
       d.setHours(0, 0, 0, 0);
       d.setDate(d.getDate() + offsetDays);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function diffDays(aStr, bStr) {
-      const a = new Date(aStr + "T00:00:00");
-      const b = new Date(bStr + "T00:00:00");
-      return Math.round((b - a) / 86400000);
+      return Math.round((new Date(bStr + "T00:00:00") - new Date(aStr + "T00:00:00")) / 86400000);
     }
 
     function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; }
@@ -723,73 +473,47 @@
     }
 
     function isStandalone() {
-      return (
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true
-      );
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
     function isIosSafari() {
       const ua = navigator.userAgent || "";
       const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-      return isIos && isSafari;
+      return isIos && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
     }
 
-    function updateOnlineUI() {
-      document.getElementById("offlineBanner").classList.toggle("hidden", navigator.onLine);
-    }
-
+    function updateOnlineUI() { document.getElementById("offlineBanner").classList.toggle("hidden", navigator.onLine); }
     function updateInstallUI() {
       const installed = isStandalone();
       document.getElementById("installCard").classList.toggle("hidden", installed || !deferredInstallPrompt);
       document.getElementById("iosInstallTip").classList.toggle("hidden", installed || !isIosSafari());
     }
 
-    // Store
     function loadStore() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
+      try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
       return { activeUser: "", users: {} };
     }
 
     function saveStore() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(store));
-      } catch (e) {
-        showToast("Gagal menyimpan data ke browser.");
-      }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { showToast("Gagal menyimpan data."); }
     }
 
     function getUser() {
       if (!store.activeUser) return null;
       if (!store.users[store.activeUser]) {
         store.users[store.activeUser] = {
-          name: store.activeUser,
-          streak: 0,
-          bestStreak: 0,
-          freezes: 0,
-          lastPlayedDate: null,
-          totalAnswered: 0,
-          totalCorrect: 0,
-          sessions: 0,
-          srMap: {}
+          name: store.activeUser, streak: 0, bestStreak: 0, freezes: 0,
+          lastPlayedDate: null, totalAnswered: 0, totalCorrect: 0, sessions: 0, srMap: {}
         };
       }
       return store.users[store.activeUser];
     }
 
-    // Questions loader (fetch ./questions.json + localStorage fallback)
     function isValidQuestion(q) {
-      return (
-        q &&
-        typeof q.id_soal === "string" && q.id_soal.trim() !== "" &&
+      return q && typeof q.id_soal === "string" && q.id_soal.trim() !== "" &&
         typeof q.vignette_soal === "string" && q.vignette_soal.trim() !== "" &&
         Array.isArray(q.opsi) && q.opsi.length === 5 &&
-        Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4
-      );
+        Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4;
     }
 
     async function loadQuestions() {
@@ -797,21 +521,19 @@
         const res = await fetch("./questions.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Format questions.json harus berupa array [ ... ].");
+        if (!Array.isArray(data)) throw new Error("Format questions.json harus berupa array.");
         const valid = data.filter(isValidQuestion);
-        if (!valid.length) throw new Error("Tidak ada soal valid di questions.json.");
+        if (!valid.length) throw new Error("Tidak ada soal valid.");
         QUESTIONS = valid;
         questionsSource = "live";
-        try {
-          localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid));
-        } catch (e) {}
+        try { localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid)); } catch (e) {}
         return { ok: true, count: valid.length, skipped: data.length - valid.length };
       } catch (err) {
         try {
           const cached = JSON.parse(localStorage.getItem(QUESTIONS_CACHE_KEY) || "null");
-          if (Array.isArray(cached) && cached.length > 0) {
+          if (Array.isArray(cached) && cached.length) {
             const validCached = cached.filter(isValidQuestion);
-            if (validCached.length > 0) {
+            if (validCached.length) {
               QUESTIONS = validCached;
               questionsSource = "cache";
               return { ok: true, count: validCached.length, offlineFallback: true };
@@ -822,43 +544,46 @@
       }
     }
 
+    function parseChallengeParam() {
+      const params = new URLSearchParams(location.search);
+      const raw = params.get("paket");
+      if (!raw) return null;
+      const ids = raw.split(",").map(s => s.trim()).filter(Boolean).slice(0, 20);
+      return ids.length ? ids : null;
+    }
+
     function calcLevel(totalCorrect) {
-      const level = Math.floor(totalCorrect / 10) + 1;
-      const prog = totalCorrect % 10;
-      return { level, prog };
+      return { level: Math.floor(totalCorrect / 10) + 1, prog: totalCorrect % 10 };
     }
 
     function getStreakState(u) {
       const today = getDateStr(0);
-      if (!u.lastPlayedDate) {
-        return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini untuk menyalakan Api 🔥" };
-      }
+      if (!u.lastPlayedDate) return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini untuk menyalakan Api 🔥" };
       const gap = diffDays(u.lastPlayedDate, today);
-      if (gap === 0) {
-        return { displayStreak: u.streak, status: "done", msg: `Api hari ini sudah aman! 🔥 (${u.streak} hari beruntun)` };
-      }
-      if (gap === 1) {
-        return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) hari ini agar Api ${u.streak} harimu terus menyala!` };
-      }
-      if (gap === 2 && u.freezes > 0) {
-        return { displayStreak: u.streak, status: "freeze", msg: `Kamu terlewat 1 hari, tapi 1 Streak Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu saat selesai sesi ini.` };
-      }
+      if (gap === 0) return { displayStreak: u.streak, status: "done", msg: `Api hari ini sudah aman! 🔥 (${u.streak} hari beruntun)` };
+      if (gap === 1) return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) hari ini agar Api ${u.streak} harimu terus menyala!` };
+      if (gap === 2 && u.freezes > 0) return { displayStreak: u.streak, status: "freeze", msg: `1 Streak Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu saat selesai sesi ini.` };
       return { displayStreak: 0, status: "broken", msg: `Api sebelumnya padam karena jeda ${gap} hari. Selesaikan 1 sesi hari ini untuk mulai lagi dari 1.` };
     }
 
     function getDueItems(u) {
       const today = getDateStr(0);
-      return QUESTIONS.filter(q => {
-        const rec = u.srMap[q.id_soal];
-        return rec && rec.nextDueDate <= today;
-      });
+      return QUESTIONS.filter(q => u.srMap[q.id_soal] && u.srMap[q.id_soal].nextDueDate <= today);
     }
 
     function getWrongItems(u) {
-      return QUESTIONS.filter(q => {
-        const rec = u.srMap[q.id_soal];
-        return rec && !rec.lastCorrect;
+      return QUESTIONS.filter(q => u.srMap[q.id_soal] && !u.srMap[q.id_soal].lastCorrect);
+    }
+
+    function populateSystemSelect() {
+      const sel = document.getElementById("selectSystem");
+      const counts = {};
+      QUESTIONS.forEach(q => {
+        const s = q.sistem_organ || "Umum";
+        counts[s] = (counts[s] || 0) + 1;
       });
+      const systems = Object.keys(counts).sort();
+      sel.innerHTML = systems.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join("");
     }
 
     function updateHeader() {
@@ -881,9 +606,7 @@
 
     function setNavVisible(visible) {
       document.getElementById("bottomNav").classList.toggle("hidden", !visible);
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === activeTab);
-      });
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeTab));
     }
 
     function renderHome() {
@@ -902,6 +625,7 @@
       setNavVisible(true);
       updateHeader();
       updateInstallUI();
+      populateSystemSelect();
 
       document.getElementById("homeName").textContent = u.name;
       const st = getStreakState(u);
@@ -925,6 +649,7 @@
       const revBtn = document.getElementById("btnStartReview");
       revBtn.textContent = `Ulang Jawaban Salah (${wrongs.length})`;
       revBtn.disabled = wrongs.length === 0;
+      document.getElementById("btnStartTopic").disabled = QUESTIONS.length === 0;
 
       const srcLabel = questionsSource === "cache" ? " (cache offline)" : "";
       document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal${srcLabel}`;
@@ -949,19 +674,39 @@
       return scored.slice(0, 10).map(x => x.q);
     }
 
-    function startSession(mode) {
+    function startSession(mode, opts = {}) {
       const u = getUser();
-      const queue = mode === "review" ? getWrongItems(u) : buildDailyQueue(u);
+      let queue = [];
+      let label = "HARIAN";
+
+      if (mode === "challenge" && Array.isArray(opts.ids)) {
+        const map = Object.fromEntries(QUESTIONS.map(q => [q.id_soal, q]));
+        queue = opts.ids.map(id => map[id]).filter(Boolean);
+        label = "TANTANGAN";
+        if (!queue.length) {
+          showToast("Paket tantangan tidak cocok dengan bank soal saat ini.");
+          queue = buildDailyQueue(u);
+          mode = "daily";
+          label = "HARIAN";
+        }
+      } else if (mode === "topic" && opts.system) {
+        const pool = QUESTIONS.filter(q => (q.sistem_organ || "Umum") === opts.system).slice();
+        pool.sort(() => Math.random() - 0.5);
+        queue = pool.slice(0, 10);
+        label = opts.system.toUpperCase();
+      } else if (mode === "review") {
+        queue = getWrongItems(u);
+        label = "REVIEW SALAH";
+      } else {
+        queue = buildDailyQueue(u);
+        label = "HARIAN";
+      }
+
       if (!queue.length) return;
       session = {
-        mode,
-        queue,
-        index: 0,
-        selectedOpt: null,
-        selectedConf: null,
-        answered: false,
-        answers: [],
-        shareText: ""
+        mode, label, queue, index: 0,
+        selectedOpt: null, selectedConf: null, answered: false,
+        answers: [], shareText: "", shareMeta: null
       };
       hideAllViews();
       document.getElementById("viewQuiz").classList.remove("hidden");
@@ -994,20 +739,11 @@
         optWrap.appendChild(btn);
       });
 
-      document.querySelectorAll(".conf-btn").forEach(btn => {
-        btn.classList.remove("selected");
-        btn.disabled = false;
-      });
+      document.querySelectorAll(".conf-btn").forEach(btn => { btn.classList.remove("selected"); btn.disabled = false; });
       document.getElementById("confWrap").classList.remove("hidden");
-
-      const fb = document.getElementById("qFeedback");
-      fb.classList.add("hidden");
-      fb.innerHTML = "";
-
-      const subBtn = document.getElementById("btnSubmitAnswer");
-      subBtn.classList.remove("hidden");
-      subBtn.disabled = true;
-
+      document.getElementById("qFeedback").classList.add("hidden");
+      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
+      document.getElementById("btnSubmitAnswer").disabled = true;
       const nextBtn = document.getElementById("btnNextQuestion");
       nextBtn.classList.add("hidden");
       nextBtn.textContent = session.index + 1 === total ? "Lihat Hasil →" : "Lanjut →";
@@ -1026,19 +762,10 @@
       const conf = session.selectedConf;
 
       let outcome, days, label, cls;
-      if (isCorrect && conf === "yakin") {
-        outcome = "right_confident"; days = 7;
-        label = "✅ Benar & Yakin — dijadwalkan ulang H+7"; cls = "badge-ok";
-      } else if (isCorrect) {
-        outcome = "right_unsure"; days = 2;
-        label = `🟡 Benar tapi ${cap(conf)} — diulang lebih cepat (H+2)`; cls = "badge-warn";
-      } else if (conf === "yakin") {
-        outcome = "wrong_confident"; days = 1;
-        label = "⚠️ Miskonsepsi (Salah & Yakin) — prioritas wajib H+1"; cls = "badge-bad";
-      } else {
-        outcome = "wrong_unsure"; days = 1;
-        label = `❌ Salah & ${cap(conf)} — masuk antrean review H+1`; cls = "badge-bad";
-      }
+      if (isCorrect && conf === "yakin") { outcome = "right_confident"; days = 7; label = "✅ Benar & Yakin — dijadwalkan ulang H+7"; cls = "badge-ok"; }
+      else if (isCorrect) { outcome = "right_unsure"; days = 2; label = `🟡 Benar tapi ${cap(conf)} — diulang lebih cepat (H+2)`; cls = "badge-warn"; }
+      else if (conf === "yakin") { outcome = "wrong_confident"; days = 1; label = "⚠️ Miskonsepsi (Salah & Yakin) — prioritas wajib H+1"; cls = "badge-bad"; }
+      else { outcome = "wrong_unsure"; days = 1; label = `❌ Salah & ${cap(conf)} — masuk antrean review H+1`; cls = "badge-bad"; }
 
       document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
         if (i === q.kunci) el.classList.add("correct");
@@ -1048,12 +775,8 @@
 
       const prev = u.srMap[q.id_soal] || { wrongCount: 0, rightCount: 0 };
       u.srMap[q.id_soal] = {
-        nextDueDate: getDateStr(days),
-        lastOutcome: outcome,
-        confidence: conf,
-        lastCorrect: isCorrect,
-        wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
-        rightCount: prev.rightCount + (isCorrect ? 1 : 0)
+        nextDueDate: getDateStr(days), lastOutcome: outcome, confidence: conf, lastCorrect: isCorrect,
+        wrongCount: prev.wrongCount + (isCorrect ? 0 : 1), rightCount: prev.rightCount + (isCorrect ? 1 : 0)
       };
       u.totalAnswered += 1;
       if (isCorrect) u.totalCorrect += 1;
@@ -1064,11 +787,7 @@
 
       const fb = document.getElementById("qFeedback");
       fb.className = `feedback ${cls}`;
-      fb.innerHTML = `
-        <strong>${escapeHtml(label)}</strong>
-        <p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p>
-        <div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis || "-")}</div>
-      `;
+      fb.innerHTML = `<strong>${escapeHtml(label)}</strong><p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p><div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis || "-")}</div>`;
       fb.classList.remove("hidden");
 
       document.getElementById("btnSubmitAnswer").classList.add("hidden");
@@ -1083,41 +802,21 @@
       if (session.mode === "daily") {
         u.sessions += 1;
         let incremented = false;
-        if (!u.lastPlayedDate) {
-          u.streak = 1;
-          u.lastPlayedDate = today;
-          incremented = true;
-          streakNote = "🔥 Api hari ke-1 resmi menyala!";
-        } else {
+        if (!u.lastPlayedDate) { u.streak = 1; u.lastPlayedDate = today; incremented = true; streakNote = "🔥 Api hari ke-1 resmi menyala!"; }
+        else {
           const gap = diffDays(u.lastPlayedDate, today);
-          if (gap === 0) {
-            streakNote = "Sesi tambahan selesai! Api hari ini sudah tercatat.";
-          } else if (gap === 1) {
-            u.streak += 1;
-            u.lastPlayedDate = today;
-            incremented = true;
-            streakNote = `🔥 Mantap! Api lanjut ke ${u.streak} hari beruntun.`;
-          } else if (gap === 2 && u.freezes > 0) {
-            u.freezes -= 1;
-            u.streak += 1;
-            u.lastPlayedDate = today;
-            incremented = true;
-            streakNote = `🧊 1 Streak Freeze dipakai! Api ${u.streak} harimu terselamatkan.`;
-          } else {
-            u.streak = 1;
-            u.lastPlayedDate = today;
-            incremented = true;
-            streakNote = "Api dimulai ulang dari hari ke-1. Gas konsisten lagi!";
-          }
+          if (gap === 0) streakNote = "Sesi tambahan selesai! Api hari ini sudah tercatat.";
+          else if (gap === 1) { u.streak += 1; u.lastPlayedDate = today; incremented = true; streakNote = `🔥 Mantap! Api lanjut ke ${u.streak} hari beruntun.`; }
+          else if (gap === 2 && u.freezes > 0) { u.freezes -= 1; u.streak += 1; u.lastPlayedDate = today; incremented = true; streakNote = `🧊 1 Streak Freeze dipakai! Api ${u.streak} harimu terselamatkan.`; }
+          else { u.streak = 1; u.lastPlayedDate = today; incremented = true; streakNote = "Api dimulai ulang dari hari ke-1."; }
         }
-        if (incremented && u.streak % 7 === 0) {
-          u.freezes += 1;
-          streakNote += " Bonus +1 Streak Freeze 🧊 tercapai!";
-        }
+        if (incremented && u.streak % 7 === 0) { u.freezes += 1; streakNote += " Bonus +1 Streak Freeze 🧊!"; }
         if (u.streak > u.bestStreak) u.bestStreak = u.streak;
         saveStore();
+      } else if (session.mode === "challenge") {
+        streakNote = "Sesi tantangan selesai! Api harian tidak berubah.";
       } else {
-        streakNote = "Sesi ulang jawaban salah selesai! Jadwal review sudah diperbarui.";
+        streakNote = "Sesi selesai! Jadwal review sudah diperbarui.";
       }
 
       updateHeader();
@@ -1144,7 +843,7 @@
       topicArr.sort((a, b) => b.pct - a.pct || b.ok - a.ok);
       const strongest = topicArr[0] ? `${topicArr[0].name} (${topicArr[0].ok}/${topicArr[0].n})` : "-";
       const weakCandidates = topicArr.filter(t => t.pct < 1);
-      const weakest = weakCandidates.length ? weakCandidates[weakCandidates.length - 1].name : "Tidak ada (bersih!)";
+      const weakest = weakCandidates.length ? weakCandidates[weakCandidates.length - 1].name : "Bersih!";
 
       const qCount = { rc: 0, ru: 0, wc: 0, wu: 0 };
       session.answers.forEach(a => {
@@ -1154,14 +853,16 @@
         else qCount.wu++;
       });
 
-      document.getElementById("resDate").textContent = getDateStr(0);
+      const dateStr = getDateStr(0);
+      document.getElementById("resBadge").textContent = `MEDSTREAK • ${session.label}`;
+      document.getElementById("resDate").textContent = dateStr;
       document.getElementById("resName").textContent = u.name;
       document.getElementById("resScore").textContent = `${correct}/${total}`;
       document.getElementById("resStreak").textContent = `🔥 ${u.streak} hari`;
       document.getElementById("resLevel").textContent = `Lv ${lv.level}`;
       document.getElementById("resFreeze").textContent = `🧊 ${u.freezes} freeze`;
       document.getElementById("resTopics").innerHTML = `Kuat: <strong>${escapeHtml(strongest)}</strong> • Review: <strong>${escapeHtml(weakest)}</strong>`;
-      document.getElementById("resQuad").textContent = `Benar Yakin: ${qCount.rc} | Benar Ragu/Nebak: ${qCount.ru} | Miskonsepsi: ${qCount.wc} | Salah Biasa: ${qCount.wu}`;
+      document.getElementById("resQuad").textContent = `Yakin Benar: ${qCount.rc} | Ragu/Nebak Benar: ${qCount.ru} | Miskonsepsi: ${qCount.wc} | Salah Biasa: ${qCount.wu}`;
 
       const noteEl = document.getElementById("resNote");
       noteEl.textContent = streakNote;
@@ -1184,14 +885,81 @@
         wrongWrap.innerHTML = "";
       }
 
+      session.shareMeta = { dateStr, label: session.label, name: u.name, correct, total, streak: u.streak, level: lv.level, freezes: u.freezes, strongest, weakest, wc: qCount.wc };
       session.shareText = [
-        `MedStreak • ${getDateStr(0)}`,
+        `MedStreak (${session.label}) • ${dateStr}`,
         `Nama: ${u.name}`,
         `Skor: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari`,
-        `Kuat: ${strongest}`,
-        `Perlu Review: ${weakest}`,
-        qCount.wc > 0 ? `Miskonsepsi (Salah+Yakin): ${qCount.wc} soal` : `Miskonsepsi: 0`
+        `Kuat: ${strongest} | Review: ${weakest}`,
+        `Miskonsepsi: ${qCount.wc}`
       ].join("\n");
+    }
+
+    function downloadResultPng() {
+      const m = session && session.shareMeta;
+      if (!m) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, "#172554");
+      grad.addColorStop(0.55, "#0b0f19");
+      grad.addColorStop(1, "#431407");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = "rgba(249, 115, 22, 0.5)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, 984, 1254);
+
+      ctx.fillStyle = "#fdba74";
+      ctx.font = "800 32px sans-serif";
+      ctx.fillText(`MEDSTREAK • ${m.label}`, 96, 140);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 30px sans-serif";
+      ctx.fillText(m.dateStr, 800, 140);
+
+      ctx.fillStyle = "#eef2ff";
+      ctx.font = "700 54px sans-serif";
+      ctx.fillText(m.name, 96, 260);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 180px sans-serif";
+      ctx.fillText(`${m.correct}/${m.total}`, 96, 480);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 38px sans-serif";
+      ctx.fillText(`Streak: ${m.streak} hari   •   Level ${m.level}   •   Freeze: ${m.freezes}`, 96, 610);
+
+      ctx.font = "600 34px sans-serif";
+      ctx.fillText(`Terkuat: ${m.strongest}`, 96, 760);
+      ctx.fillText(`Perlu Review: ${m.weakest}`, 96, 830);
+      ctx.fillText(`Miskonsepsi (Salah + Yakin): ${m.wc}`, 96, 900);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 28px sans-serif";
+      ctx.fillText("kafikh.github.io/medstreak", 96, 1220);
+
+      canvas.toBlob(blob => {
+        if (!blob) { showToast("Gagal membuat PNG."); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `medstreak-${m.dateStr}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Kartu hasil PNG diunduh!");
+      }, "image/png");
+    }
+
+    function copyChallengeLink() {
+      if (!session || !session.queue.length) return;
+      const ids = session.queue.map(q => q.id_soal).join(",");
+      const url = `${location.origin}${location.pathname}?paket=${encodeURIComponent(ids)}`;
+      copyText(url, "Link tantangan disalin! Kirim ke circle.");
     }
 
     function renderLeaderboard() {
@@ -1204,29 +972,11 @@
       const me = store.activeUser;
       const list = Object.values(store.users).sort((a, b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
       const wrap = document.getElementById("lbList");
-      if (!list.length) {
-        wrap.innerHTML = `<p class="muted">Belum ada pemain.</p>`;
-        return;
-      }
-      wrap.innerHTML = list.map((u, i) => {
+      wrap.innerHTML = list.length ? list.map((u, i) => {
         const lv = calcLevel(u.totalCorrect);
         const st = getStreakState(u);
-        return `
-          <div class="lb-row ${u.name === me ? "me" : ""}">
-            <div class="row">
-              <div class="lb-rank">#${i + 1}</div>
-              <div>
-                <div style="font-weight:800;">${escapeHtml(u.name)} ${u.name === me ? "<span style='color:var(--accent);font-size:0.75rem;'>(Kamu)</span>" : ""}</div>
-                <div style="font-size:0.76rem; color:var(--muted);">Lv ${lv.level} • ${u.sessions} sesi • Best ${u.bestStreak}🔥</div>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-weight:800;">${u.totalCorrect} benar</div>
-              <div style="font-size:0.76rem; color:#fdba74;">🔥 ${st.displayStreak}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+        return `<div class="lb-row ${u.name === me ? "me" : ""}"><div class="row"><div class="lb-rank">#${i + 1}</div><div><div style="font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:0.76rem; color:var(--muted);">Lv ${lv.level} • ${u.sessions} sesi • Best ${u.bestStreak}🔥</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${u.totalCorrect} benar</div><div style="font-size:0.76rem; color:#fdba74;">🔥 ${st.displayStreak}</div></div></div>`;
+      }).join("") : `<p class="muted">Belum ada pemain.</p>`;
     }
 
     function renderReview() {
@@ -1249,34 +999,16 @@
       });
 
       const wrap = document.getElementById("reviewList");
-      if (!items.length) {
-        wrap.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Belum ada soal di kategori ini. Gas kerjakan sesi dulu!</p></div>`;
-        return;
-      }
-
-      wrap.innerHTML = items.map(q => {
+      wrap.innerHTML = items.length ? items.map(q => {
         const rec = u.srMap[q.id_soal];
-        const tag = rec.lastOutcome === "wrong_confident" ? "MISKONSEPSI (Salah & Yakin)" : rec.lastCorrect ? "Jadwal Ulang" : `Salah & ${cap(rec.confidence)}`;
-        const cls = rec.lastOutcome === "wrong_confident" ? "badge-bad" : rec.lastCorrect ? "badge-warn" : "badge-bad";
-        return `
-          <div class="card">
-            <div class="meta-tags">
-              <span class="tag tag-id">${escapeHtml(q.id_soal)}</span>
-              <span class="tag">${escapeHtml(q.sistem_organ || "Umum")}</span>
-              <span class="tag ${cls}">${escapeHtml(tag)}</span>
-            </div>
-            <p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p>
-            <div style="font-size:0.86rem; color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div>
-            <p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan || "-")}</p>
-            <div class="ref-line">Jadwal ulang berikutnya: ${escapeHtml(rec.nextDueDate)}</div>
-          </div>
-        `;
-      }).join("");
+        const tag = rec.lastOutcome === "wrong_confident" ? "MISKONSEPSI" : rec.lastCorrect ? "Jadwal Ulang" : `Salah & ${cap(rec.confidence)}`;
+        return `<div class="card"><div class="meta-tags"><span class="tag tag-id">${escapeHtml(q.id_soal)}</span><span class="tag">${escapeHtml(q.sistem_organ || "Umum")}</span><span class="tag badge-bad">${escapeHtml(tag)}</span></div><p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p><div style="font-size:0.86rem; color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div><p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan || "-")}</p><div class="ref-line">Jadwal ulang: ${escapeHtml(rec.nextDueDate)}</div></div>`;
+      }).join("") : `<div class="card"><p class="muted" style="text-align:center;">Belum ada soal di kategori ini.</p></div>`;
     }
 
-    function copyText(text) {
+    function copyText(text, okMsg = "Teks hasil disalin!") {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast("Teks hasil disalin! Siap paste ke WA."));
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg));
         return;
       }
       const ta = document.createElement("textarea");
@@ -1285,12 +1017,7 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Teks hasil disalin! Siap paste ke WA.");
-      } catch (e) {
-        showToast("Gagal menyalin otomatis. Screenshot kartu di atas ya.");
-      }
+      try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("Gagal menyalin."); }
       document.body.removeChild(ta);
     }
 
@@ -1303,26 +1030,23 @@
       const res = await loadQuestions();
       if (!res.ok) {
         hideAllViews();
-        const isFile = location.protocol === "file:";
-        document.getElementById("errorMsg").textContent = isFile
-          ? "File dibuka langsung lewat file:// sehingga browser memblokir pembacaan questions.json. Buka lewat link online https://kafikh.github.io/medstreak/ ya."
-          : `Tidak bisa membaca questions.json (${res.error}). Pastikan file questions.json sudah ada di repository dan format JSON-nya valid.`;
+        document.getElementById("errorMsg").textContent = `Tidak bisa membaca questions.json (${res.error}).`;
         document.getElementById("viewError").classList.remove("hidden");
         return;
       }
 
-      if (res.skipped > 0) {
-        showToast(`${res.skipped} soal dilewati karena formatnya belum lengkap.`);
-      } else if (res.offlineFallback) {
-        showToast("Memakai bank soal tersimpan (mode offline).");
-      }
-
       renderHome();
+
+      if (pendingChallengeIds && getUser()) {
+        const ids = pendingChallengeIds;
+        pendingChallengeIds = null;
+        startSession("challenge", { ids });
+      }
     }
 
-    // Events
-    document.getElementById("btnRetryLoad").addEventListener("click", bootstrapApp);
+    pendingChallengeIds = parseChallengeParam();
 
+    document.getElementById("btnRetryLoad").addEventListener("click", bootstrapApp);
     document.getElementById("btnSaveName").addEventListener("click", () => {
       const val = document.getElementById("inputName").value.trim();
       if (!val) { showToast("Isi nama panggilan dulu ya."); return; }
@@ -1331,108 +1055,63 @@
       saveStore();
       document.getElementById("inputName").value = "";
       renderHome();
-    });
-
-    document.getElementById("inputName").addEventListener("keydown", e => {
-      if (e.key === "Enter") document.getElementById("btnSaveName").click();
-    });
-
-    document.getElementById("btnSwitchUser").addEventListener("click", () => {
-      hideAllViews();
-      document.getElementById("viewOnboard").classList.remove("hidden");
-      setNavVisible(false);
-    });
-
-    document.getElementById("btnStartDaily").addEventListener("click", () => startSession("daily"));
-    document.getElementById("btnStartReview").addEventListener("click", () => startSession("review"));
-
-    document.getElementById("btnQuitQuiz").addEventListener("click", () => {
-      if (confirm("Keluar dari sesi? Progres soal yang sudah dijawab tetap tersimpan.")) renderHome();
-    });
-
-    document.querySelectorAll(".conf-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (!session || session.answered) return;
-        session.selectedConf = btn.dataset.conf;
-        document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("selected", b === btn));
-        syncSubmitBtn();
-      });
-    });
-
-    document.getElementById("btnSubmitAnswer").addEventListener("click", submitAnswer);
-
-    document.getElementById("btnNextQuestion").addEventListener("click", () => {
-      if (session.index + 1 >= session.queue.length) {
-        finishSession();
-      } else {
-        session.index += 1;
-        session.selectedOpt = null;
-        session.selectedConf = null;
-        session.answered = false;
-        renderQuestion();
+      if (pendingChallengeIds) {
+        const ids = pendingChallengeIds;
+        pendingChallengeIds = null;
+        startSession("challenge", { ids });
       }
     });
+    document.getElementById("inputName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnSaveName").click(); });
+    document.getElementById("btnSwitchUser").addEventListener("click", () => { hideAllViews(); document.getElementById("viewOnboard").classList.remove("hidden"); setNavVisible(false); });
+    document.getElementById("btnStartDaily").addEventListener("click", () => startSession("daily"));
+    document.getElementById("btnStartReview").addEventListener("click", () => startSession("review"));
+    document.getElementById("btnStartTopic").addEventListener("click", () => startSession("topic", { system: document.getElementById("selectSystem").value }));
+    document.getElementById("btnQuitQuiz").addEventListener("click", () => { if (confirm("Keluar dari sesi?")) renderHome(); });
 
-    document.getElementById("btnCopyShare").addEventListener("click", () => {
-      if (session && session.shareText) copyText(session.shareText);
+    document.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => {
+      if (!session || session.answered) return;
+      session.selectedConf = btn.dataset.conf;
+      document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("selected", b === btn));
+      syncSubmitBtn();
+    }));
+
+    document.getElementById("btnSubmitAnswer").addEventListener("click", submitAnswer);
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (session.index + 1 >= session.queue.length) finishSession();
+      else { session.index += 1; session.selectedOpt = null; session.selectedConf = null; session.answered = false; renderQuestion(); }
     });
 
+    document.getElementById("btnCopyShare").addEventListener("click", () => { if (session && session.shareText) copyText(session.shareText, "Teks hasil disalin!"); });
+    document.getElementById("btnDownloadPng").addEventListener("click", downloadResultPng);
+    document.getElementById("btnCopyChallenge").addEventListener("click", copyChallengeLink);
     document.getElementById("btnBackHome").addEventListener("click", renderHome);
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        if (tab === "home") renderHome();
-        else if (tab === "review") renderReview();
-        else if (tab === "leaderboard") renderLeaderboard();
-      });
-    });
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      if (tab === "home") renderHome();
+      else if (tab === "review") renderReview();
+      else if (tab === "leaderboard") renderLeaderboard();
+    }));
 
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        reviewFilter = chip.dataset.filter;
-        renderReview();
-      });
-    });
+    document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => { reviewFilter = chip.dataset.filter; renderReview(); }));
 
     document.getElementById("btnInstallPwa").addEventListener("click", async () => {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
-      try {
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") showToast("MedStreak sedang dipasang!");
-      } catch (e) {}
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
       deferredInstallPrompt = null;
       updateInstallUI();
     });
 
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      updateInstallUI();
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      updateInstallUI();
-      showToast("Berhasil dipasang ke layar utama! 🎉");
-    });
-
-    window.addEventListener("online", () => {
-      updateOnlineUI();
-      showToast("Kembali online!");
-    });
-
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallUI(); });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallUI(); showToast("Berhasil dipasang!"); });
+    window.addEventListener("online", () => { updateOnlineUI(); showToast("Kembali online!"); });
     window.addEventListener("offline", updateOnlineUI);
 
-    // Register Service Worker
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
-      });
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {}));
     }
 
-    // Init
     bootstrapApp();
   </script>
 </body>
