@@ -2,8 +2,17 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedStreak — MVP 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MedStreak</title>
+  <meta name="description" content="Latihan harian & streak UKMPPD dengan confidence rating dan spaced repetition." />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MedStreak" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -37,7 +46,7 @@
     .app {
       max-width: 480px;
       margin: 0 auto;
-      padding: 16px 14px 92px;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
     }
 
     .hidden { display: none !important; }
@@ -57,10 +66,19 @@
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 0;
+      gap: 8px;
     }
 
-    .brand span { color: var(--fire); }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-text { color: var(--text); }
+    .brand-text strong { color: var(--fire); font-weight: 800; }
 
     .status-pills {
       display: flex;
@@ -82,12 +100,33 @@
     .pill-fire { color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
     .pill-ice { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
 
+    /* Offline notice */
+    .offline-banner {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
     /* Cards & Layout */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .install-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 12px 14px;
       margin-bottom: 12px;
     }
 
@@ -415,7 +454,7 @@
 
     .toast {
       position: fixed;
-      top: 14px;
+      top: calc(14px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
@@ -427,6 +466,8 @@
       font-weight: 700;
       z-index: 99;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      max-width: 90vw;
+      text-align: center;
     }
   </style>
 </head>
@@ -436,7 +477,10 @@
   <div class="app">
     <!-- Top Header -->
     <div class="topbar">
-      <div class="brand">Med<span>Streak</span></div>
+      <div class="brand">
+        <img src="./icon-192.png" alt="" width="28" height="28" class="brand-logo" />
+        <span class="brand-text">Med<strong>Streak</strong></span>
+      </div>
       <div id="headerPills" class="status-pills hidden">
         <div class="pill pill-fire" id="pillStreak">🔥 0</div>
         <div class="pill pill-ice" id="pillFreeze">🧊 0</div>
@@ -444,9 +488,28 @@
       </div>
     </div>
 
+    <div id="offlineBanner" class="offline-banner hidden">
+      Mode offline — memakai bank soal tersimpan di perangkat.
+    </div>
+
+    <!-- Loading -->
+    <section id="viewLoading" class="card">
+      <h2>Memuat MedStreak...</h2>
+      <p class="muted">Mengambil bank soal dari <code>questions.json</code>.</p>
+    </section>
+
+    <!-- Error -->
+    <section id="viewError" class="card hidden">
+      <h2>Bank soal gagal dimuat</h2>
+      <p class="muted" id="errorMsg"></p>
+      <div class="stack" style="margin-top: 12px;">
+        <button id="btnRetryLoad" class="btn btn-primary">Coba Lagi</button>
+      </div>
+    </section>
+
     <!-- Onboarding / Name Setup -->
     <section id="viewOnboard" class="card hidden">
-      <h2>Selamat datang di MedStreak (MVP 1)</h2>
+      <h2>Selamat datang di MedStreak</h2>
       <p class="muted">Masukkan nama panggilanmu untuk menyimpan Api, jadwal review, dan peringkat lokal di perangkat ini.</p>
       <div class="stack" style="margin-top: 12px;">
         <input id="inputName" type="text" maxlength="24" placeholder="Contoh: Kafi" />
@@ -456,8 +519,22 @@
 
     <!-- View: Home -->
     <section id="viewHome" class="hidden">
+      <div id="installCard" class="install-card hidden">
+        <div class="row-between">
+          <div>
+            <div style="font-size:0.86rem; font-weight:800;">Pasang MedStreak di HP</div>
+            <div style="font-size:0.75rem; color:#cbd5e1;">Buka langsung dari layar utama & bisa dipakai offline.</div>
+          </div>
+          <button id="btnInstallPwa" class="btn btn-primary btn-sm">Pasang</button>
+        </div>
+      </div>
+
+      <div id="iosInstallTip" class="disclaimer hidden" style="border-style:solid; border-color:rgba(56,189,248,0.35); color:#bae6fd;">
+        📱 <strong>iPhone:</strong> ketuk ikon <strong>Bagikan (Share)</strong> di Safari → <strong>Tambahkan ke Layar Utama</strong> agar jadi ikon aplikasi.
+      </div>
+
       <div class="disclaimer">
-        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis. 10 soal di MVP 1 adalah <em>contoh uji coba UI</em> yang belum melalui review dua arah klinis.
+        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis. Soal bawaan tahap ini adalah <em>contoh uji coba</em> sebelum review dua arah klinis.
       </div>
 
       <div class="card">
@@ -496,6 +573,7 @@
       <div class="card stack">
         <button id="btnStartDaily" class="btn btn-fire">🔥 Mulai Sesi 10 Soal</button>
         <button id="btnStartReview" class="btn btn-secondary">Ulang Jawaban Salah (0)</button>
+        <p class="muted" id="bankInfo" style="text-align:center;"></p>
         <p class="muted" style="text-align:center;">Aturan Api: selesaikan 1 sesi (10 soal) per hari. Bonus <strong>+1 Freeze 🧊</strong> setiap kelipatan 7 hari Api.</p>
       </div>
     </section>
@@ -571,7 +649,7 @@
     <section id="viewLeaderboard" class="hidden">
       <div class="card">
         <h2>Peringkat Lokal</h2>
-        <p class="muted" style="margin-bottom:12px;">Tersimpan di browser perangkat ini (<code>localStorage</code>). Untuk ranking global lintas HP nanti pindah ke Supabase di MVP 2.</p>
+        <p class="muted" style="margin-bottom:12px;">Tersimpan di perangkat ini (<code>localStorage</code>). Untuk ranking global lintas HP nanti pindah ke Supabase di MVP 2.</p>
         <div id="lbList"></div>
       </div>
     </section>
@@ -599,188 +677,17 @@
   </nav>
 
   <script>
-    // Skema data identik dengan kolom Google Sheets masa depan:
-    // id_soal, sistem_organ, tingkat_kesulitan, vignette_soal, opsi, kunci (0-4), pembahasan, referensi_klinis, status
-    const QUESTIONS = [
-      {
-        id_soal: "KARD-0001",
-        sistem_organ: "Kardiologi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang laki-laki 58 tahun datang dengan nyeri dada kiri menjalar ke lengan sejak 2 jam lalu disertai keringat dingin. EKG menunjukkan elevasi segmen ST pada sadapan II, III, dan aVF. Pembuluh darah koroner yang paling mungkin mengalami oklusi adalah...",
-        opsi: [
-          "Arteri koronaria dekstra (RCA)",
-          "Arteri desenden anterior kiri (LAD)",
-          "Arteri koroner utama kiri (LMCA)",
-          "Cabang marginal obtus",
-          "Cabang septal anterior"
-        ],
-        kunci: 0,
-        pembahasan: "Elevasi segmen ST di sadapan II, III, dan aVF menunjukkan infark miokard dinding inferior. Pada mayoritas individu (dominansi kanan), area ini diperdarahi oleh arteri koronaria dekstra (RCA).",
-        referensi_klinis: "Contoh uji coba UI — anatomi koroner & EKG dasar",
-        status: "Draft"
-      },
-      {
-        id_soal: "RESP-0001",
-        sistem_organ: "Respirasi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Pasien trauma tumpul dada datang dengan sesak napas berat, hipotensi, vena leher distensi, trakea terdorong ke kiri, perkusi hemitoraks kanan hipersonor, dan suara napas kanan menghilang. Langkah penyelamatan nyawa paling awal adalah...",
-        opsi: [
-          "Foto toraks PA di ruang radiologi",
-          "Pemberian bronkodilator nebulisasi",
-          "Dekompresi jarum segera",
-          "Pemberian antibiotik intravena",
-          "Pemasangan kateter urin terlebih dahulu"
-        ],
-        kunci: 2,
-        pembahasan: "Gambaran klinis mengarah ke tension pneumothorax (syok obstruktif). Diagnosis ditegakkan secara klinis tanpa menunggu pencitraan, dan tata laksana darurat pertama adalah dekompresi jarum segera.",
-        referensi_klinis: "Contoh uji coba UI — kegawatdaruratan trauma toraks",
-        status: "Draft"
-      },
-      {
-        id_soal: "NEUR-0001",
-        sistem_organ: "Neurologi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang perempuan 29 tahun bangun tidur dengan wajah asimetris: sudut mulut kiri turun, tidak mampu memejamkan mata kiri rapat, dan dahi kiri tidak bisa dikerutkan. Kekuatan motorik ekstremitas normal. Struktur saraf yang paling mungkin mengalami gangguan adalah...",
-        opsi: [
-          "Nervus trigeminus (CN V)",
-          "Nervus fasialis (CN VII) perifer",
-          "Nervus okulomotorius (CN III)",
-          "Jaras kortikobulbar unilateral (lesi sentral)",
-          "Nervus hipoglosus (CN XII)"
-        ],
-        kunci: 1,
-        pembahasan: "Kelemahan otot ekspresi wajah ipsilateral yang melibatkan dahi (otot frontalis) sekaligus wajah bagian bawah menandakan lesi Lower Motor Neuron (perifer) nervus fasialis (CN VII), klasik pada Bell's palsy.",
-        referensi_klinis: "Contoh uji coba UI — neurologi saraf kranial",
-        status: "Draft"
-      },
-      {
-        id_soal: "GAST-0001",
-        sistem_organ: "Gastroenterologi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang perempuan 44 tahun mengeluh nyeri perut kanan atas yang menetap beberapa jam setelah makan makanan berlemak, disertai mual dan demam ringan. Pemeriksaan fisik menemukan tanda Murphy positif. Diagnosis paling mungkin adalah...",
-        opsi: [
-          "Tukak duodenum perforasi",
-          "Apendisitis retrosekal",
-          "Sindrom iritasi usus",
-          "Kolesistitis akut",
-          "Pielonefritis sinistra"
-        ],
-        kunci: 3,
-        pembahasan: "Nyeri kuadran kanan atas pasca makan berlemak, demam ringan, dan terhentinya inspirasi dalam saat palpasi area kandung empedu (tanda Murphy positif) sangat khas untuk kolesistitis akut.",
-        referensi_klinis: "Contoh uji coba UI — hepatobilier dasar",
-        status: "Draft"
-      },
-      {
-        id_soal: "ENDO-0001",
-        sistem_organ: "Endokrinologi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang perempuan 31 tahun datang dengan keluhan berdebar-debar, tangan gemetar halus, tidak tahan panas, berat badan turun meski nafsu makan meningkat, dan mata tampak menonjol (eksoftalmus). Hasil lab menunjukkan TSH sangat rendah dan FT4 meningkat. Diagnosis paling sesuai adalah...",
-        opsi: [
-          "Penyakit Graves",
-          "Tiroiditis Hashimoto fase hipotiroid",
-          "Kretinisme kongenital",
-          "Hipoparatiroidisme primer",
-          "Insufisiensi adrenal primer"
-        ],
-        kunci: 0,
-        pembahasan: "Trias hipertiroidisme autoimun (penyakit Graves) ditandai oleh gejala tirotoksikosis, pembesaran tiroid difus, dan oftalmopati (eksoftalmus) dengan profil lab TSH tersupresi dan FT4 meningkat.",
-        referensi_klinis: "Contoh uji coba UI — gangguan tiroid",
-        status: "Draft"
-      },
-      {
-        id_soal: "NEFR-0001",
-        sistem_organ: "Nefrologi",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang anak laki-laki 6 tahun dibawa karena kelopak mata bengkak saat bangun tidur dan urin tampak berbusa. Lab menunjukkan proteinuria masif, hipoalbuminemia, serta hiperkolesterolemia. Kondisi ini paling sesuai dengan...",
-        opsi: [
-          "Infeksi saluran kemih bawah",
-          "Batu ureter distal",
-          "Gagal ginjal akut prerenal",
-          "Hiperplasia prostat jinak",
-          "Sindrom nefrotik"
-        ],
-        kunci: 4,
-        pembahasan: "Kriteria klasik sindrom nefrotik meliputi proteinuria masif, hipoalbuminemia, edema (sering mulai dari periorbita pada anak), dan hiperlipidemia/hiperkolesterolemia.",
-        referensi_klinis: "Contoh uji coba UI — nefrologi pediatrik dasar",
-        status: "Draft"
-      },
-      {
-        id_soal: "INFE-0001",
-        sistem_organ: "Infeksi Tropis",
-        tingkat_kesulitan: "Medium",
-        vignette_soal: "Seorang remaja mengalami demam mendadak sejak 4 hari lalu, nyeri retro-orbital, trombosit 68.000/µL, dan peningkatan hematokrit lebih dari 20% dari nilai dasar. Mekanisme patofisiologi utama yang membedakan DBD (kebocoran plasma) dari demam dengue biasa adalah...",
-        opsi: [
-          "Destruksi mekanis eritrosit oleh parasit",
-          "Produksi eksotoksin bakteri penghancur epitel",
-          "Peningkatan permeabilitas kapiler (kebocoran plasma)",
-          "Obstruksi limfatik kronis ekstremitas",
-          "Defisiensi faktor VIII kongenital"
-        ],
-        kunci: 2,
-        pembahasan: "Pada Demam Berdarah Dengue (DBD), respons imun memicu peningkatan permeabilitas kapiler sehingga cairan plasma bocor ke ruang ekstravaskular, tampak secara lab sebagai hemokonsentrasi (peningkatan hematokrit).",
-        referensi_klinis: "Contoh uji coba UI — infeksi dengue",
-        status: "Draft"
-      },
-      {
-        id_soal: "OBSG-0001",
-        sistem_organ: "Obstetri",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Ibu hamil usia kehamilan 32 minggu datang dengan tekanan darah 160/110 mmHg, proteinuria +2, nyeri kepala hebat, dan pandangan kabur. Terapi lini pertama untuk mencegah terjadinya kejang (eklamsia) adalah...",
-        opsi: [
-          "Fenitoin oral dosis rumatan",
-          "Magnesium sulfat (MgSO4)",
-          "Karbamazepin oral",
-          "Asam folat dosis tinggi",
-          "Deksametason intramuskular"
-        ],
-        kunci: 1,
-        pembahasan: "Pasien mengalami preeklamsia dengan gambaran berat. Obat pilihan utama (first-line) untuk profilaksis maupun penghentian kejang pada preeklamsia berat/eklamsia adalah Magnesium sulfat (MgSO4).",
-        referensi_klinis: "Contoh uji coba UI — hipertensi dalam kehamilan",
-        status: "Draft"
-      },
-      {
-        id_soal: "PSIK-0001",
-        sistem_organ: "Psikiatri",
-        tingkat_kesulitan: "Easy",
-        vignette_soal: "Seorang mahasiswa 22 tahun merasa sedih hampir setiap hari, kehilangan minat pada aktivitas yang dulu disukai, mudah lelah, sulit tidur, dan merasa tidak berharga selama 3 minggu berturut-turut tanpa riwayat episode mania atau hipomania. Diagnosis yang paling tepat adalah...",
-        opsi: [
-          "Episode depresif mayor",
-          "Gangguan bipolar tipe I",
-          "Fobia sosial spesifik",
-          "Skizofrenia paranoid",
-          "Gangguan panik murni"
-        ],
-        kunci: 0,
-        pembahasan: "Gejala inti berupa suasana hati depresif, anhedonia, dan penurunan energi disertai gejala penyerta yang berlangsung minimal 2 minggu tanpa riwayat mania/hipomania memenuhi kriteria episode depresif mayor.",
-        referensi_klinis: "Contoh uji coba UI — psikiatri gangguan mood",
-        status: "Draft"
-      },
-      {
-        id_soal: "MATA-0001",
-        sistem_organ: "Oftalmologi",
-        tingkat_kesulitan: "Medium",
-        vignette_soal: "Laki-laki 60 tahun datang dengan mata kanan merah, nyeri hebat, penglihatan kabur dengan melihat lingkaran pelangi (halo) di sekitar lampu, serta mual muntah. Pemeriksaan tampak bilik mata depan dangkal, pupil mid-dilatasi non-reaktif, dan tekanan intraokular sangat meningkat. Diagnosis paling mungkin adalah...",
-        opsi: [
-          "Konjungtivitis alergi musiman",
-          "Hordeolum eksterna",
-          "Katarak senilis matur tanpa komplikasi",
-          "Glaukoma sudut tertutup akut",
-          "Pterigium derajat II"
-        ],
-        kunci: 3,
-        pembahasan: "Nyeri mata berat, halo di sekitar cahaya, mual muntah, COA dangkal, pupil mid-dilatasi menetap, dan lonjakan tekanan intraokular adalah tanda klasik kegawatdaruratan glaukoma sudut tertutup akut.",
-        referensi_klinis: "Contoh uji coba UI — kegawatdaruratan oftalmologi",
-        status: "Draft"
-      }
-    ];
-
     const STORE_KEY = "medstreak_mvp1_v1";
+    const QUESTIONS_CACHE_KEY = "medstreak_questions_cache_v1";
     const KEYS = ["A", "B", "C", "D", "E"];
 
+    let QUESTIONS = [];
+    let questionsSource = "";
     let store = loadStore();
     let activeTab = "home";
     let reviewFilter = "all";
     let session = null;
+    let deferredInstallPrompt = null;
 
     // Helpers
     function escapeHtml(str) {
@@ -805,16 +712,41 @@
       return Math.round((b - a) / 86400000);
     }
 
-    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
+    function isStandalone() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function isIosSafari() {
+      const ua = navigator.userAgent || "";
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+      return isIos && isSafari;
+    }
+
+    function updateOnlineUI() {
+      document.getElementById("offlineBanner").classList.toggle("hidden", navigator.onLine);
+    }
+
+    function updateInstallUI() {
+      const installed = isStandalone();
+      document.getElementById("installCard").classList.toggle("hidden", installed || !deferredInstallPrompt);
+      document.getElementById("iosInstallTip").classList.toggle("hidden", installed || !isIosSafari());
+    }
+
+    // Store
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
@@ -847,6 +779,47 @@
         };
       }
       return store.users[store.activeUser];
+    }
+
+    // Questions loader (fetch ./questions.json + localStorage fallback)
+    function isValidQuestion(q) {
+      return (
+        q &&
+        typeof q.id_soal === "string" && q.id_soal.trim() !== "" &&
+        typeof q.vignette_soal === "string" && q.vignette_soal.trim() !== "" &&
+        Array.isArray(q.opsi) && q.opsi.length === 5 &&
+        Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4
+      );
+    }
+
+    async function loadQuestions() {
+      try {
+        const res = await fetch("./questions.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Format questions.json harus berupa array [ ... ].");
+        const valid = data.filter(isValidQuestion);
+        if (!valid.length) throw new Error("Tidak ada soal valid di questions.json.");
+        QUESTIONS = valid;
+        questionsSource = "live";
+        try {
+          localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid));
+        } catch (e) {}
+        return { ok: true, count: valid.length, skipped: data.length - valid.length };
+      } catch (err) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(QUESTIONS_CACHE_KEY) || "null");
+          if (Array.isArray(cached) && cached.length > 0) {
+            const validCached = cached.filter(isValidQuestion);
+            if (validCached.length > 0) {
+              QUESTIONS = validCached;
+              questionsSource = "cache";
+              return { ok: true, count: validCached.length, offlineFallback: true };
+            }
+          }
+        } catch (e) {}
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      }
     }
 
     function calcLevel(totalCorrect) {
@@ -901,7 +874,7 @@
     }
 
     function hideAllViews() {
-      ["viewOnboard", "viewHome", "viewQuiz", "viewResult", "viewLeaderboard", "viewReview"].forEach(id => {
+      ["viewLoading", "viewError", "viewOnboard", "viewHome", "viewQuiz", "viewResult", "viewLeaderboard", "viewReview"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
     }
@@ -928,6 +901,7 @@
       document.getElementById("viewHome").classList.remove("hidden");
       setNavVisible(true);
       updateHeader();
+      updateInstallUI();
 
       document.getElementById("homeName").textContent = u.name;
       const st = getStreakState(u);
@@ -947,19 +921,23 @@
       document.getElementById("levelProgText").textContent = `${lv.prog} / 10 benar ke Lv ${lv.level + 1}`;
       document.getElementById("levelBar").style.width = `${lv.prog * 10}%`;
 
+      document.getElementById("btnStartDaily").disabled = QUESTIONS.length === 0;
       const revBtn = document.getElementById("btnStartReview");
       revBtn.textContent = `Ulang Jawaban Salah (${wrongs.length})`;
       revBtn.disabled = wrongs.length === 0;
+
+      const srcLabel = questionsSource === "cache" ? " (cache offline)" : "";
+      document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal${srcLabel}`;
     }
 
     function buildDailyQueue(u) {
       const today = getDateStr(0);
       const scored = QUESTIONS.map((q, idx) => {
         const rec = u.srMap[q.id_soal];
-        let priority = 3; // never attempted
+        let priority = 3;
         if (rec) {
           const isDue = rec.nextDueDate <= today;
-          if (isDue && rec.lastOutcome === "wrong_confident") priority = 0; // miskonsepsi
+          if (isDue && rec.lastOutcome === "wrong_confident") priority = 0;
           else if (isDue && !rec.lastCorrect) priority = 1;
           else if (isDue && rec.lastOutcome === "right_unsure") priority = 2;
           else if (isDue) priority = 4;
@@ -974,7 +952,7 @@
     function startSession(mode) {
       const u = getUser();
       const queue = mode === "review" ? getWrongItems(u) : buildDailyQueue(u);
-      if (queue.length === 0) return;
+      if (!queue.length) return;
       session = {
         mode,
         queue,
@@ -983,7 +961,7 @@
         selectedConf: null,
         answered: false,
         answers: [],
-        streakMsg: ""
+        shareText: ""
       };
       hideAllViews();
       document.getElementById("viewQuiz").classList.remove("hidden");
@@ -997,8 +975,8 @@
       document.getElementById("quizProgress").textContent = `${session.index + 1} / ${total}`;
       document.getElementById("quizBar").style.width = `${((session.index + 1) / total) * 100}%`;
       document.getElementById("qId").textContent = q.id_soal;
-      document.getElementById("qSystem").textContent = q.sistem_organ;
-      document.getElementById("qDiff").textContent = q.tingkat_kesulitan;
+      document.getElementById("qSystem").textContent = q.sistem_organ || "Umum";
+      document.getElementById("qDiff").textContent = q.tingkat_kesulitan || "Medium";
       document.getElementById("qText").textContent = q.vignette_soal;
 
       const optWrap = document.getElementById("qOptions");
@@ -1036,8 +1014,7 @@
     }
 
     function syncSubmitBtn() {
-      const btn = document.getElementById("btnSubmitAnswer");
-      btn.disabled = !(session.selectedOpt !== null && session.selectedConf !== null);
+      document.getElementById("btnSubmitAnswer").disabled = !(session.selectedOpt !== null && session.selectedConf !== null);
     }
 
     function submitAnswer() {
@@ -1063,14 +1040,12 @@
         label = `❌ Salah & ${cap(conf)} — masuk antrean review H+1`; cls = "badge-bad";
       }
 
-      // Highlight options
       document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
         if (i === q.kunci) el.classList.add("correct");
         else if (i === session.selectedOpt && !isCorrect) el.classList.add("wrong");
       });
       document.querySelectorAll(".conf-btn").forEach(b => b.disabled = true);
 
-      // Update SR & stats
       const prev = u.srMap[q.id_soal] || { wrongCount: 0, rightCount: 0 };
       u.srMap[q.id_soal] = {
         nextDueDate: getDateStr(days),
@@ -1091,8 +1066,8 @@
       fb.className = `feedback ${cls}`;
       fb.innerHTML = `
         <strong>${escapeHtml(label)}</strong>
-        <p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan)}</p>
-        <div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis)}</div>
+        <p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p>
+        <div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis || "-")}</div>
       `;
       fb.classList.remove("hidden");
 
@@ -1137,7 +1112,7 @@
         }
         if (incremented && u.streak % 7 === 0) {
           u.freezes += 1;
-          streakNote += ` Bonus +1 Streak Freeze 🧊 tercapai!`;
+          streakNote += " Bonus +1 Streak Freeze 🧊 tercapai!";
         }
         if (u.streak > u.bestStreak) u.bestStreak = u.streak;
         saveStore();
@@ -1158,10 +1133,9 @@
       const correct = session.answers.filter(a => a.isCorrect).length;
       const lv = calcLevel(u.totalCorrect);
 
-      // Topic breakdown
       const byTopic = {};
       session.answers.forEach(a => {
-        const t = a.q.sistem_organ;
+        const t = a.q.sistem_organ || "Umum";
         if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 };
         byTopic[t].n += 1;
         if (a.isCorrect) byTopic[t].ok += 1;
@@ -1200,9 +1174,9 @@
         wrongCard.classList.remove("hidden");
         wrongWrap.innerHTML = wrongList.map(a => `
           <div class="feedback badge-bad" style="margin:0;">
-            <div style="font-size:0.75rem; font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ)} ${a.outcome === "wrong_confident" ? "• MISKONSEPSI" : ""}</div>
+            <div style="font-size:0.75rem; font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ || "Umum")} ${a.outcome === "wrong_confident" ? "• MISKONSEPSI" : ""}</div>
             <p>${escapeHtml(a.q.vignette_soal)}</p>
-            <p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan)}</p>
+            <p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan || "-")}</p>
           </div>
         `).join("");
       } else {
@@ -1288,12 +1262,12 @@
           <div class="card">
             <div class="meta-tags">
               <span class="tag tag-id">${escapeHtml(q.id_soal)}</span>
-              <span class="tag">${escapeHtml(q.sistem_organ)}</span>
+              <span class="tag">${escapeHtml(q.sistem_organ || "Umum")}</span>
               <span class="tag ${cls}">${escapeHtml(tag)}</span>
             </div>
             <p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p>
             <div style="font-size:0.86rem; color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div>
-            <p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan)}</p>
+            <p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan || "-")}</p>
             <div class="ref-line">Jadwal ulang berikutnya: ${escapeHtml(rec.nextDueDate)}</div>
           </div>
         `;
@@ -1320,7 +1294,35 @@
       document.body.removeChild(ta);
     }
 
+    async function bootstrapApp() {
+      hideAllViews();
+      document.getElementById("viewLoading").classList.remove("hidden");
+      setNavVisible(false);
+      updateOnlineUI();
+
+      const res = await loadQuestions();
+      if (!res.ok) {
+        hideAllViews();
+        const isFile = location.protocol === "file:";
+        document.getElementById("errorMsg").textContent = isFile
+          ? "File dibuka langsung lewat file:// sehingga browser memblokir pembacaan questions.json. Buka lewat link online https://kafikh.github.io/medstreak/ ya."
+          : `Tidak bisa membaca questions.json (${res.error}). Pastikan file questions.json sudah ada di repository dan format JSON-nya valid.`;
+        document.getElementById("viewError").classList.remove("hidden");
+        return;
+      }
+
+      if (res.skipped > 0) {
+        showToast(`${res.skipped} soal dilewati karena formatnya belum lengkap.`);
+      } else if (res.offlineFallback) {
+        showToast("Memakai bank soal tersimpan (mode offline).");
+      }
+
+      renderHome();
+    }
+
     // Events
+    document.getElementById("btnRetryLoad").addEventListener("click", bootstrapApp);
+
     document.getElementById("btnSaveName").addEventListener("click", () => {
       const val = document.getElementById("inputName").value.trim();
       if (!val) { showToast("Isi nama panggilan dulu ya."); return; }
@@ -1393,8 +1395,45 @@
       });
     });
 
+    document.getElementById("btnInstallPwa").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") showToast("MedStreak sedang dipasang!");
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      updateInstallUI();
+    });
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallUI();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallUI();
+      showToast("Berhasil dipasang ke layar utama! 🎉");
+    });
+
+    window.addEventListener("online", () => {
+      updateOnlineUI();
+      showToast("Kembali online!");
+    });
+
+    window.addEventListener("offline", updateOnlineUI);
+
+    // Register Service Worker
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+
     // Init
-    renderHome();
+    bootstrapApp();
   </script>
 </body>
 </html>
