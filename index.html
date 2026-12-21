@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MedStreak</title>
-  <meta name="description" content="Latihan harian & streak UKMPPD dengan confidence rating, spaced repetition, dan simulasi CBT." />
+  <meta name="description" content="Latihan harian & streak UKMPPD dengan confidence rating, spaced repetition, CBT, dan leaderboard circle." />
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -13,6 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -58,6 +59,10 @@
     .pill-fire { color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
     .pill-ice { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
 
+    .mode-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-left: 6px; vertical-align: middle; }
+    .mode-cloud { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .mode-local { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid var(--border); }
+
     .offline-banner {
       font-size: 0.78rem; font-weight: 700; color: #fde68a;
       background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(234, 179, 8, 0.4);
@@ -72,7 +77,8 @@
     h3 { margin: 0 0 6px; font-size: 0.95rem; }
     p.muted { color: var(--muted); margin: 4px 0 0; font-size: 0.86rem; }
 
-    .btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s ease; }
+    .btn:active { transform: scale(0.985); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
     .btn-fire { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
@@ -84,10 +90,15 @@
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
-    input[type="text"], select {
+    input[type="text"], input[type="email"], input[type="password"], select {
       width: 100%; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; outline: none;
     }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .auth-tab { border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.85rem; padding: 8px; border-radius: 8px; cursor: pointer; }
+    .auth-tab.active { background: var(--surface-2); color: var(--text); }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
     .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
@@ -111,7 +122,9 @@
     .opt-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
     .opt-btn.selected .opt-key { background: var(--accent); color: #082f49; }
     .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #052e16; }
     .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); }
+    .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
 
     .conf-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
     .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
@@ -119,6 +132,8 @@
     .conf-btn.selected { color: var(--text); border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
 
     .feedback { margin-top: 12px; border-radius: 12px; padding: 12px; font-size: 0.88rem; border: 1px solid var(--border); }
+    .feedback p { margin: 6px 0 0; color: var(--text); }
+    .ref-line { font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
     .badge-ok { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
     .badge-warn { background: var(--warn-bg); border-color: rgba(234, 179, 8, 0.45); color: #fef08a; }
     .badge-bad { background: var(--bad-bg); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
@@ -161,7 +176,7 @@
     .toast {
       position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
       background: #1e293b; color: #fff; border: 1px solid var(--accent);
-      padding: 9px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 99; max-width: 90vw; text-align: center;
+      padding: 9px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 99; max-width: 90vw; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
   </style>
 </head>
@@ -183,34 +198,68 @@
 
     <div id="offlineBanner" class="offline-banner hidden">Mode offline — memakai bank soal tersimpan di perangkat.</div>
 
-    <section id="viewLoading" class="card"><h2>Memuat MedStreak...</h2></section>
-    <section id="viewError" class="card hidden"><h2>Gagal memuat soal</h2><p class="muted" id="errorMsg"></p><button id="btnRetryLoad" class="btn btn-primary" style="margin-top:12px;">Coba Lagi</button></section>
+    <section id="viewLoading" class="card">
+      <h2>Memuat MedStreak...</h2>
+      <p class="muted" id="loadingMsg">Menghubungkan ke server & bank soal.</p>
+    </section>
+
+    <section id="viewError" class="card hidden">
+      <h2>Gagal memuat soal</h2>
+      <p class="muted" id="errorMsg"></p>
+      <div class="stack" style="margin-top:12px;">
+        <button id="btnRetryLoad" class="btn btn-primary">Coba Lagi</button>
+      </div>
+    </section>
 
     <section id="viewOnboard" class="card hidden">
-      <h2>Selamat datang di MedStreak</h2>
-      <p class="muted">Masukkan nama panggilanmu.</p>
-      <div class="stack" style="margin-top:12px;">
-        <input id="inputName" type="text" maxlength="24" placeholder="Contoh: Kafi" />
-        <button id="btnSaveName" class="btn btn-primary">Mulai Belajar</button>
+      <h2>Masuk ke MedStreak</h2>
+      <p class="muted" style="margin-bottom:12px;">Pakai akun Circle agar Api, riwayat review, dan <strong>Peringkat</strong> sinkron lintas HP.</p>
+
+      <div id="cloudAuthWrap">
+        <div class="auth-tabs">
+          <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
+          <button id="tabSignup" class="auth-tab" type="button">Daftar Baru</button>
+        </div>
+        <div class="stack">
+          <input id="authName" type="text" maxlength="24" placeholder="Nama panggilan (tampil di leaderboard)" class="hidden" />
+          <input id="authEmail" type="email" autocomplete="email" placeholder="Email (contoh: kafi@mail.com)" />
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (min. 6 karakter)" />
+          <button id="btnAuthSubmit" class="btn btn-primary">Masuk Akun Circle</button>
+        </div>
+        <div id="authErr" class="feedback badge-bad hidden" style="margin-top:10px; font-size:0.82rem;"></div>
+      </div>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Atau latihan cepat tanpa akun (tersimpan di HP ini saja):</div>
+        <div class="row">
+          <input id="inputName" type="text" maxlength="24" placeholder="Nama panggilan lokal" />
+          <button id="btnSaveName" class="btn btn-secondary btn-sm" style="white-space:nowrap;">Main Lokal</button>
+        </div>
       </div>
     </section>
 
     <section id="viewHome" class="hidden">
       <div id="installCard" class="install-card hidden">
         <div class="row-between">
-          <div><div style="font-size:0.86rem;font-weight:800;">Pasang MedStreak di HP</div><div style="font-size:0.75rem;color:#cbd5e1;">Buka dari layar utama & offline.</div></div>
+          <div>
+            <div style="font-size:0.86rem;font-weight:800;">Pasang MedStreak di HP</div>
+            <div style="font-size:0.75rem;color:#cbd5e1;">Buka dari layar utama & bisa dipakai offline.</div>
+          </div>
           <button id="btnInstallPwa" class="btn btn-primary btn-sm">Pasang</button>
         </div>
       </div>
       <div id="iosInstallTip" class="disclaimer hidden" style="border-style:solid;border-color:rgba(56,189,248,0.35);color:#bae6fd;">
-        📱 <strong>iPhone:</strong> Bagikan (Share) → <strong>Tambahkan ke Layar Utama</strong>.
+        📱 <strong>iPhone:</strong> ketuk ikon <strong>Bagikan (Share)</strong> di Safari → <strong>Tambahkan ke Layar Utama</strong>.
       </div>
-      <div class="disclaimer">⚠️ Latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis.</div>
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis.</div>
 
       <div class="card">
         <div class="row-between">
-          <div><div style="font-size:0.78rem;color:var(--muted);">Pemain aktif</div><h2 id="homeName" style="margin:0;">-</h2></div>
-          <button id="btnSwitchUser" class="btn btn-secondary btn-sm">Ganti</button>
+          <div>
+            <div style="font-size:0.78rem;color:var(--muted);">Pemain aktif <span id="modeBadge" class="mode-badge mode-cloud">Cloud</span></div>
+            <h2 id="homeName" style="margin:0;">-</h2>
+          </div>
+          <button id="btnSwitchUser" class="btn btn-secondary btn-sm">Keluar</button>
         </div>
         <div id="streakBanner" class="feedback badge-warn" style="margin-top:12px;"></div>
         <div class="stats-grid">
@@ -243,7 +292,7 @@
 
       <div class="card">
         <h3>Analitik Sistem Organ</h3>
-        <p class="muted" style="margin-bottom:10px;">Akurasi kumulatif dari jawaban yang sudah tercatat.</p>
+        <p class="muted" style="margin-bottom:10px;">Akurasi kumulatif dari jawaban yang tercatat.</p>
         <div id="topicAnalytics"></div>
       </div>
     </section>
@@ -322,14 +371,20 @@
 
     <section id="viewLeaderboard" class="hidden">
       <div class="card">
-        <h2>Peringkat Lokal</h2>
-        <p class="muted" style="margin-bottom:12px;">Tersimpan di perangkat ini (<code>localStorage</code>).</p>
+        <div class="row-between" style="margin-bottom:6px;">
+          <h2 id="lbTitle" style="margin:0;">Peringkat Circle</h2>
+          <button id="btnRefreshLb" class="btn btn-secondary btn-sm">↻ Segarkan</button>
+        </div>
+        <p class="muted" id="lbSub" style="margin-bottom:12px;">Sinkron lintas HP via Supabase.</p>
         <div id="lbList"></div>
       </div>
     </section>
 
     <section id="viewReview" class="hidden">
-      <div class="card"><h2>Antrean Review & Miskonsepsi</h2><p class="muted">Fokus: <strong>Salah + Yakin</strong>.</p></div>
+      <div class="card">
+        <h2>Antrean Review & Miskonsepsi</h2>
+        <p class="muted">Fokus nomor satu: soal <strong>Salah + Yakin</strong>.</p>
+      </div>
       <div class="filter-row">
         <button class="chip active" data-filter="all">Semua Salah</button>
         <button class="chip" data-filter="miskonsepsi">Miskonsepsi</button>
@@ -346,26 +401,58 @@
   </nav>
 
   <script>
+    const SUPABASE_URL = "https://pwdakkbqsbzbesnwoskw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9P0-Ph6718DwAte7rLnwmg_U0uO6AFo";
+    const GRADE_FN_URL = SUPABASE_URL + "/functions/v1/grade-answer";
+
     const STORE_KEY = "medstreak_mvp1_v1";
     const QUESTIONS_CACHE_KEY = "medstreak_questions_cache_v1";
+    const PUB_CACHE_KEY = "medstreak_pub_questions_cache_v1";
+    const EXPL_CACHE_KEY = "medstreak_expl_cache_v1";
     const KEYS = ["A", "B", "C", "D", "E"];
 
-    let QUESTIONS = [], questionsSource = "", store = loadStore(), activeTab = "home", reviewFilter = "all";
-    let session = null, deferredInstallPrompt = null, pendingChallengeIds = null, cbtTimerId = null;
+    const isSupabaseConfigured =
+      /^https:\/\/.+/.test(SUPABASE_URL) &&
+      SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+      !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 
-    const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const sb = (isSupabaseConfigured && window.supabase && typeof window.supabase.createClient === "function")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    let mode = "local";
+    let authTab = "login";
+    let authUser = null;
+    let authSession = null;
+    let cloudProfile = null;
+    let cloudSrMap = {};
+    let explCache = loadExplCache();
+
+    let QUESTIONS = [];
+    let questionsSource = "";
+    let store = loadStore();
+    let activeTab = "home";
+    let reviewFilter = "all";
+    let session = null;
+    let deferredInstallPrompt = null;
+    let pendingChallengeIds = null;
+    let cbtTimerId = null;
+
+    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 
     function getDateStr(offsetDays = 0) {
-      const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + offsetDays);
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      const now = new Date();
+      const wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+      wib.setUTCDate(wib.getUTCDate() + offsetDays);
+      return wib.toISOString().slice(0, 10);
     }
-    const diffDays = (a, b) => Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00")) / 86400000);
+    const diffDays = (a, b) => Math.round((new Date(b+"T00:00:00Z") - new Date(a+"T00:00:00Z")) / 86400000);
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.remove("hidden");
-      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2800);
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 3000);
     }
 
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -383,38 +470,179 @@
     }
 
     function loadStore() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { activeUser: "", users: {} }; } catch(e) { return { activeUser: "", users: {} }; } }
-    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) { showToast("Gagal simpan data."); } }
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
+    function loadExplCache() { try { return JSON.parse(localStorage.getItem(EXPL_CACHE_KEY)) || {}; } catch(e) { return {}; } }
+    function saveExplCache() { try { localStorage.setItem(EXPL_CACHE_KEY, JSON.stringify(explCache)); } catch(e) {} }
 
-    function getUser() {
-      if (!store.activeUser) return null;
-      if (!store.users[store.activeUser]) {
-        store.users[store.activeUser] = { name: store.activeUser, streak: 0, bestStreak: 0, freezes: 0, lastPlayedDate: null, totalAnswered: 0, totalCorrect: 0, sessions: 0, srMap: {}, topicStats: {} };
-      }
-      const u = store.users[store.activeUser];
-      if (!u.topicStats) u.topicStats = {};
-      return u;
+    function mapCloudProfileToUser(p) {
+      if (!p) return null;
+      return {
+        name: p.display_name || "Pemain",
+        streak: Number(p.streak || 0),
+        bestStreak: Number(p.best_streak || 0),
+        freezes: Number(p.freezes || 0),
+        lastPlayedDate: p.last_played_date || null,
+        totalAnswered: Number(p.total_answered || 0),
+        totalCorrect: Number(p.total_correct || 0),
+        sessions: Number(p.sessions || 0),
+        srMap: cloudSrMap
+      };
     }
 
-    const isValidQuestion = q => q && typeof q.id_soal === "string" && q.id_soal.trim() && typeof q.vignette_soal === "string" && q.vignette_soal.trim() && Array.isArray(q.opsi) && q.opsi.length === 5 && Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4;
+    function getUser() {
+      if (mode === "cloud" && authUser && cloudProfile) {
+        return mapCloudProfileToUser(cloudProfile);
+      }
+      if (!store.activeUser) return null;
+      if (!store.users[store.activeUser]) {
+        store.users[store.activeUser] = {
+          name: store.activeUser, streak: 0, bestStreak: 0, freezes: 0,
+          lastPlayedDate: null, totalAnswered: 0, totalCorrect: 0, sessions: 0, srMap: {}, topicStats: {}
+        };
+      }
+      return store.users[store.activeUser];
+    }
 
-    async function loadQuestions() {
+    function isValidPublicQ(q) {
+      return q && typeof q.id_soal === "string" && q.id_soal.trim() !== "" &&
+        typeof q.vignette_soal === "string" && q.vignette_soal.trim() !== "" &&
+        Array.isArray(q.opsi) && q.opsi.length === 5;
+    }
+
+    function isValidLocalQ(q) {
+      return isValidPublicQ(q) && Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4;
+    }
+
+    async function fetchAllPublicQuestions() {
+      const all = [];
+      const pageSize = 1000;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await sb
+          .from("questions_public")
+          .select("id_soal,sistem_organ,tingkat_kesulitan,vignette_soal,opsi,status")
+          .eq("status", "Approved")
+          .order("id_soal", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        if (Array.isArray(data) && data.length) all.push(...data);
+        if (!data || data.length < pageSize) break;
+      }
+      return all.filter(isValidPublicQ);
+    }
+
+    async function fetchAllUserSr(userId) {
+      const map = {};
+      const pageSize = 1000;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await sb
+          .from("user_sr")
+          .select("id_soal,next_due_date,last_outcome,confidence,last_correct,wrong_count,right_count")
+          .eq("user_id", userId)
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        (data || []).forEach(r => {
+          map[r.id_soal] = {
+            nextDueDate: r.next_due_date,
+            lastOutcome: r.last_outcome,
+            confidence: r.confidence,
+            lastCorrect: Boolean(r.last_correct),
+            wrongCount: Number(r.wrong_count || 0),
+            rightCount: Number(r.right_count || 0)
+          };
+        });
+        if (!data || data.length < pageSize) break;
+      }
+      return map;
+    }
+
+    async function loadCloudUserData(user) {
+      const defaultName = String(user.user_metadata?.display_name || "").trim() ||
+        (user.email ? user.email.split("@")[0] : "Pemain");
+
+      let { data: prof, error: profErr } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (profErr) throw profErr;
+      if (!prof) {
+        const { data: ins, error: insErr } = await sb
+          .from("profiles")
+          .insert({ user_id: user.id, display_name: defaultName })
+          .select("*")
+          .single();
+        if (insErr) throw insErr;
+        prof = ins;
+      }
+
+      cloudProfile = prof;
+      cloudSrMap = await fetchAllUserSr(user.id);
+    }
+
+    async function loadQuestionsForCloud() {
+      try {
+        const list = await fetchAllPublicQuestions();
+        if (!list.length) throw new Error("Bank soal Supabase masih kosong.");
+        QUESTIONS = list;
+        questionsSource = "supabase";
+        try { localStorage.setItem(PUB_CACHE_KEY, JSON.stringify(list)); } catch(e) {}
+        return { ok: true };
+      } catch (err) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(PUB_CACHE_KEY) || "null");
+          if (Array.isArray(cached) && cached.length) {
+            QUESTIONS = cached.filter(isValidPublicQ);
+            questionsSource = "cache";
+            return { ok: true };
+          }
+        } catch(e) {}
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      }
+    }
+
+    async function loadQuestionsForLocal() {
       try {
         const res = await fetch("./questions.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const valid = Array.isArray(data) ? data.filter(isValidQuestion) : [];
-        if (!valid.length) throw new Error("Tidak ada soal valid.");
+        const valid = Array.isArray(data) ? data.filter(isValidLocalQ) : [];
+        if (!valid.length) throw new Error("Tidak ada soal valid di questions.json.");
         QUESTIONS = valid; questionsSource = "live";
         try { localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid)); } catch(e) {}
         return { ok: true };
       } catch (err) {
         try {
           const cached = JSON.parse(localStorage.getItem(QUESTIONS_CACHE_KEY) || "null");
-          const valid = Array.isArray(cached) ? cached.filter(isValidQuestion) : [];
+          const valid = Array.isArray(cached) ? cached.filter(isValidLocalQ) : [];
           if (valid.length) { QUESTIONS = valid; questionsSource = "cache"; return { ok: true }; }
         } catch(e) {}
         return { ok: false, error: err.message };
       }
+    }
+
+    async function callGradeEdge(bodyObj) {
+      if (!sb || !authUser) throw new Error("Belum login ke akun Circle.");
+      const { data: sessData } = await sb.auth.getSession();
+      const token = sessData?.session?.access_token || authSession?.access_token;
+      if (!token) throw new Error("Sesi login habis. Silakan login ulang.");
+      authSession = sessData?.session || authSession;
+
+      const res = await fetch(GRADE_FN_URL, {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + token,
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bodyObj)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || data.message || ("HTTP " + res.status));
+      }
+      return data;
     }
 
     function parseChallengeParam() {
@@ -428,12 +656,12 @@
 
     function getStreakState(u) {
       const today = getDateStr(0);
-      if (!u.lastPlayedDate) return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini." };
+      if (!u.lastPlayedDate) return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini untuk menyalakan Api 🔥" };
       const gap = diffDays(u.lastPlayedDate, today);
-      if (gap === 0) return { displayStreak: u.streak, status: "done", msg: `Api hari ini aman! 🔥 (${u.streak} hari)` };
-      if (gap === 1) return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) agar Api ${u.streak} harimu tetap nyala.` };
-      if (gap === 2 && u.freezes > 0) return { displayStreak: u.streak, status: "freeze", msg: `1 Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu.` };
-      return { displayStreak: 0, status: "broken", msg: `Api padam (jeda ${gap} hari). Mulai lagi dari 1.` };
+      if (gap <= 0) return { displayStreak: u.streak, status: "done", msg: `Api hari ini sudah aman! 🔥 (${u.streak} hari beruntun)` };
+      if (gap === 1) return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) hari ini agar Api ${u.streak} harimu tetap menyala!` };
+      if (gap === 2 && u.freezes > 0) return { displayStreak: u.streak, status: "freeze", msg: `1 Streak Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu.` };
+      return { displayStreak: 0, status: "broken", msg: `Api padam (jeda ${gap} hari). Selesaikan 1 sesi hari ini untuk mulai lagi dari 1.` };
     }
 
     function updateHeader() {
@@ -457,7 +685,23 @@
 
     function renderTopicAnalytics(u) {
       const wrap = document.getElementById("topicAnalytics");
-      const entries = Object.entries(u.topicStats || {}).filter(([, s]) => s.n > 0);
+      const bySys = {};
+      if (mode === "cloud") {
+        QUESTIONS.forEach(q => {
+          const rec = u.srMap[q.id_soal];
+          if (!rec) return;
+          const ok = Number(rec.rightCount || 0);
+          const n = ok + Number(rec.wrongCount || 0);
+          if (!n) return;
+          const sys = q.sistem_organ || "Umum";
+          if (!bySys[sys]) bySys[sys] = { ok: 0, n: 0 };
+          bySys[sys].ok += ok;
+          bySys[sys].n += n;
+        });
+      } else {
+        Object.entries(u.topicStats || {}).forEach(([k, v]) => { if (v && v.n > 0) bySys[k] = v; });
+      }
+      const entries = Object.entries(bySys).filter(([, s]) => s.n > 0);
       if (!entries.length) { wrap.innerHTML = `<p class="muted">Belum ada data per sistem organ.</p>`; return; }
       entries.sort((a, b) => (a[1].ok / a[1].n) - (b[1].ok / b[1].n));
       wrap.innerHTML = entries.slice(0, 8).map(([name, s]) => {
@@ -466,15 +710,35 @@
       }).join("");
     }
 
+    function showOnboardView() {
+      clearInterval(cbtTimerId);
+      hideAllViews();
+      document.getElementById("viewOnboard").classList.remove("hidden");
+      document.getElementById("cloudAuthWrap").classList.toggle("hidden", !sb);
+      setNavVisible(false);
+      updateHeader();
+    }
+
     function renderHome() {
       clearInterval(cbtTimerId);
       const u = getUser();
-      if (!u) { hideAllViews(); document.getElementById("viewOnboard").classList.remove("hidden"); setNavVisible(false); updateHeader(); return; }
-      activeTab = "home"; hideAllViews(); document.getElementById("viewHome").classList.remove("hidden"); setNavVisible(true); updateHeader(); updateInstallUI();
+      if (!u) { showOnboardView(); return; }
+      activeTab = "home";
+      hideAllViews();
+      document.getElementById("viewHome").classList.remove("hidden");
+      setNavVisible(true);
+      updateHeader();
+      updateInstallUI();
+
+      const badge = document.getElementById("modeBadge");
+      badge.textContent = mode === "cloud" ? "Cloud Circle" : "Lokal";
+      badge.className = "mode-badge " + (mode === "cloud" ? "mode-cloud" : "mode-local");
+      document.getElementById("btnSwitchUser").textContent = mode === "cloud" ? "Keluar Akun" : "Ganti";
 
       const counts = {};
       QUESTIONS.forEach(q => { const s = q.sistem_organ || "Umum"; counts[s] = (counts[s] || 0) + 1; });
-      document.getElementById("selectSystem").innerHTML = Object.keys(counts).sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join("");
+      const sel = document.getElementById("selectSystem");
+      sel.innerHTML = Object.keys(counts).sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join("");
 
       document.getElementById("homeName").textContent = u.name;
       const st = getStreakState(u), banner = document.getElementById("streakBanner");
@@ -496,9 +760,12 @@
       document.getElementById("btnStartDaily").disabled = !QUESTIONS.length;
       document.getElementById("btnStartCbt20").disabled = !QUESTIONS.length;
       document.getElementById("btnStartCbt50").disabled = !QUESTIONS.length;
+      document.getElementById("btnStartTopic").disabled = !QUESTIONS.length;
       const rev = document.getElementById("btnStartReview");
       rev.textContent = `Ulang Jawaban Salah (${wrongs})`; rev.disabled = !wrongs;
-      document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal${questionsSource === "cache" ? " (cache offline)" : ""}`;
+
+      const srcTxt = questionsSource === "supabase" ? "Supabase live" : questionsSource === "cache" ? "cache offline" : "questions.json";
+      document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal (${srcTxt})`;
       renderTopicAnalytics(u);
     }
 
@@ -521,22 +788,26 @@
       return scored.slice(0, Math.min(count, scored.length)).map(x => x.q);
     }
 
-    function startSession(mode, opts = {}) {
+    function startSession(sessMode, opts = {}) {
       const u = getUser();
+      if (!u) { showOnboardView(); return; }
       let queue = [], label = "HARIAN", isCbt = false, secondsLeft = 0;
 
-      if (mode === "challenge" && Array.isArray(opts.ids)) {
+      if (sessMode === "challenge" && Array.isArray(opts.ids)) {
         const map = Object.fromEntries(QUESTIONS.map(q => [q.id_soal, q]));
         queue = opts.ids.map(id => map[id]).filter(Boolean);
         label = "TANTANGAN";
-        if (!queue.length) { queue = buildQueue(u, 10); mode = "daily"; }
-      } else if (mode === "cbt") {
+        if (!queue.length) {
+          showToast("Paket tantangan tidak cocok dengan bank soal saat ini.");
+          queue = buildQueue(u, 10); sessMode = "daily"; label = "HARIAN";
+        }
+      } else if (sessMode === "cbt") {
         const n = opts.count || 20;
         queue = buildQueue(u, n);
         label = `CBT ${queue.length}`; isCbt = true; secondsLeft = queue.length * 60;
-      } else if (mode === "topic") {
+      } else if (sessMode === "topic") {
         queue = buildQueue(u, 10, opts.system); label = (opts.system || "TOPIK").toUpperCase();
-      } else if (mode === "review") {
+      } else if (sessMode === "review") {
         queue = QUESTIONS.filter(q => u.srMap[q.id_soal] && !u.srMap[q.id_soal].lastCorrect);
         label = "REVIEW SALAH";
       } else {
@@ -545,9 +816,9 @@
       if (!queue.length) return;
 
       session = {
-        mode, isCbt, label, queue, index: 0,
+        mode: sessMode, isCbt, label, queue, index: 0,
         drafts: queue.map(() => ({ opt: null, conf: null, flag: false })),
-        answered: false, answers: [], secondsLeft, shareText: "", shareMeta: null
+        answered: false, answers: [], secondsLeft, shareText: "", shareMeta: null, busy: false
       };
 
       hideAllViews(); document.getElementById("viewQuiz").classList.remove("hidden"); setNavVisible(false);
@@ -595,15 +866,15 @@
       document.getElementById("qText").textContent = q.vignette_soal;
 
       const optWrap = document.getElementById("qOptions");
-      const draft = session.isCbt ? session.drafts[session.index] : { opt: null, conf: null, flag: false };
+      const draft = session.drafts[session.index];
 
       optWrap.innerHTML = "";
       q.opsi.forEach((txt, i) => {
         const btn = document.createElement("button");
-        btn.className = "opt-btn" + (session.isCbt && draft.opt === i ? " selected" : "");
+        btn.className = "opt-btn" + (draft.opt === i ? " selected" : "");
         btn.innerHTML = `<span class="opt-key">${KEYS[i]}</span><span>${escapeHtml(txt)}</span>`;
         btn.addEventListener("click", () => {
-          if (!session.isCbt && session.answered) return;
+          if (session.busy || (!session.isCbt && session.answered)) return;
           draft.opt = i;
           optWrap.querySelectorAll(".opt-btn").forEach((el, j) => el.classList.toggle("selected", j === i));
           if (session.isCbt) renderCbtGrid();
@@ -614,20 +885,23 @@
 
       document.getElementById("confWrap").classList.toggle("hidden", session.isCbt);
       document.querySelectorAll(".conf-btn").forEach(b => { b.classList.remove("selected"); b.disabled = false; });
-
       document.getElementById("qFeedback").classList.add("hidden");
+
       const subBtn = document.getElementById("btnSubmitAnswer");
       const nextBtn = document.getElementById("btnNextQuestion");
+      subBtn.textContent = "Cek Jawaban";
 
       if (session.isCbt) {
         renderCbtGrid();
         subBtn.classList.add("hidden");
         nextBtn.classList.remove("hidden");
+        nextBtn.disabled = false;
         nextBtn.textContent = session.index + 1 === total ? "Kumpulkan CBT" : "Simpan & Lanjut →";
       } else {
         session.answered = false;
         subBtn.classList.remove("hidden"); subBtn.disabled = true;
         nextBtn.classList.add("hidden");
+        nextBtn.disabled = false;
         nextBtn.textContent = session.index + 1 === total ? "Lihat Hasil →" : "Lanjut →";
       }
     }
@@ -637,14 +911,21 @@
       document.getElementById("btnSubmitAnswer").disabled = !(d.opt !== null && d.conf !== null);
     }
 
-    function recordAnswer(u, q, opt, conf) {
+    function outcomeBadge(outcome, conf) {
+      if (outcome === "right_confident") return { label: "✅ Benar & Yakin — dijadwalkan ulang H+7", cls: "badge-ok" };
+      if (outcome === "right_unsure") return { label: `🟡 Benar tapi ${cap(conf)} — diulang lebih cepat (H+2)`, cls: "badge-warn" };
+      if (outcome === "wrong_confident") return { label: "⚠️ Miskonsepsi (Salah & Yakin) — prioritas H+1", cls: "badge-bad" };
+      return { label: `❌ Salah & ${cap(conf)} — masuk review H+1`, cls: "badge-bad" };
+    }
+
+    function recordLocalAnswer(u, q, opt, conf) {
       const isCorrect = opt === q.kunci;
       const c = conf || "ragu";
-      let outcome, days, label, cls;
-      if (isCorrect && c === "yakin") { outcome="right_confident"; days=7; label="✅ Benar & Yakin (H+7)"; cls="badge-ok"; }
-      else if (isCorrect) { outcome="right_unsure"; days=2; label=`🟡 Benar tapi ${cap(c)} (H+2)`; cls="badge-warn"; }
-      else if (c === "yakin") { outcome="wrong_confident"; days=1; label="⚠️ Miskonsepsi — Salah & Yakin (H+1)"; cls="badge-bad"; }
-      else { outcome="wrong_unsure"; days=1; label=`❌ Salah & ${cap(c)} (H+1)`; cls="badge-bad"; }
+      let outcome, days;
+      if (isCorrect && c === "yakin") { outcome = "right_confident"; days = 7; }
+      else if (isCorrect) { outcome = "right_unsure"; days = 2; }
+      else if (c === "yakin") { outcome = "wrong_confident"; days = 1; }
+      else { outcome = "wrong_unsure"; days = 1; }
 
       const prev = u.srMap[q.id_soal] || { wrongCount: 0, rightCount: 0 };
       u.srMap[q.id_soal] = {
@@ -652,74 +933,166 @@
         wrongCount: prev.wrongCount + (isCorrect ? 0 : 1), rightCount: prev.rightCount + (isCorrect ? 1 : 0)
       };
       const sys = q.sistem_organ || "Umum";
+      if (!u.topicStats) u.topicStats = {};
       if (!u.topicStats[sys]) u.topicStats[sys] = { ok: 0, n: 0 };
       u.topicStats[sys].n += 1; if (isCorrect) u.topicStats[sys].ok += 1;
       u.totalAnswered += 1; if (isCorrect) u.totalCorrect += 1;
-      return { q, selectedOpt: opt, isCorrect, conf: c, outcome, label, cls };
+
+      const b = outcomeBadge(outcome, c);
+      return { q, selectedOpt: opt, isCorrect, kunci: q.kunci, pembahasan: q.pembahasan || "-", ref: q.referensi_klinis || "-", conf: c, outcome, label: b.label, cls: b.cls };
     }
 
-    function submitAnswer() {
+    async function submitAnswer() {
       const d = session.drafts[session.index];
-      if (session.answered || d.opt === null || !d.conf) return;
+      if (session.busy || session.answered || d.opt === null || !d.conf) return;
+
+      const q = session.queue[session.index];
+      const subBtn = document.getElementById("btnSubmitAnswer");
+      let ans;
+
+      if (mode === "cloud") {
+        if (!navigator.onLine) { showToast("Perlu internet untuk koreksi di mode Cloud."); return; }
+        session.busy = true;
+        subBtn.disabled = true;
+        subBtn.textContent = "Mengecek di server...";
+        try {
+          const resp = await callGradeEdge({ action: "grade", id_soal: q.id_soal, selected_opt: d.opt, confidence: d.conf });
+          cloudProfile = resp.profile;
+          cloudSrMap[q.id_soal] = resp.sr;
+          explCache[q.id_soal] = { kunci: resp.kunci, pembahasan: resp.pembahasan || "-", referensi_klinis: resp.referensi_klinis || "-" };
+          saveExplCache();
+          const b = outcomeBadge(resp.outcome, resp.confidence);
+          ans = { q, selectedOpt: d.opt, isCorrect: resp.is_correct, kunci: resp.kunci, pembahasan: resp.pembahasan || "-", ref: resp.referensi_klinis || "-", conf: resp.confidence, outcome: resp.outcome, label: b.label, cls: b.cls };
+        } catch (err) {
+          session.busy = false;
+          subBtn.disabled = false;
+          subBtn.textContent = "Cek Jawaban";
+          showToast("Gagal koreksi: " + (err.message || "Error server"));
+          return;
+        }
+        session.busy = false;
+      } else {
+        const u = getUser();
+        ans = recordLocalAnswer(u, q, d.opt, d.conf);
+        saveStore();
+      }
+
       session.answered = true;
-      const u = getUser(), q = session.queue[session.index];
-      const ans = recordAnswer(u, q, d.opt, d.conf);
-      saveStore(); updateHeader();
+      updateHeader();
       session.answers.push(ans);
 
       document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
-        if (i === q.kunci) el.classList.add("correct");
+        if (i === ans.kunci) el.classList.add("correct");
         else if (i === d.opt && !ans.isCorrect) el.classList.add("wrong");
       });
       document.querySelectorAll(".conf-btn").forEach(b => b.disabled = true);
+
       const fb = document.getElementById("qFeedback");
       fb.className = `feedback ${ans.cls}`;
-      fb.innerHTML = `<strong>${escapeHtml(ans.label)}</strong><p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p>`;
+      fb.innerHTML = `<strong>${escapeHtml(ans.label)}</strong><p><strong>Kunci ${KEYS[ans.kunci]}:</strong> ${escapeHtml(ans.pembahasan)}</p><div class="ref-line">Sumber: ${escapeHtml(ans.ref)}</div>`;
       fb.classList.remove("hidden");
-      document.getElementById("btnSubmitAnswer").classList.add("hidden");
+
+      subBtn.classList.add("hidden");
       document.getElementById("btnNextQuestion").classList.remove("hidden");
     }
 
-    function finalizeCbtSession() {
+    async function finalizeCbtSession() {
+      if (session.busy) return;
       clearInterval(cbtTimerId);
-      const u = getUser();
-      session.answers = session.queue.map((q, i) => {
-        const d = session.drafts[i];
-        return recordAnswer(u, q, d.opt ?? -1, d.flag ? "ragu" : "yakin");
-      });
-      saveStore(); updateHeader();
-      renderResult(u, "Simulasi CBT selesai! Analitik per sistem organ & jadwal review sudah diperbarui.");
+
+      if (mode === "cloud") {
+        if (!navigator.onLine) { showToast("Sambungkan internet dulu untuk mengumpulkan CBT."); return; }
+        session.busy = true;
+        const submitBtn = document.getElementById("btnSubmitCbt");
+        const nextBtn = document.getElementById("btnNextQuestion");
+        submitBtn.disabled = true; nextBtn.disabled = true; nextBtn.textContent = "Mengoreksi di server...";
+        try {
+          const payloadAnswers = session.queue.map((q, i) => {
+            const d = session.drafts[i];
+            return { id_soal: q.id_soal, selected_opt: d.opt === null ? -1 : d.opt, confidence: d.flag ? "ragu" : "yakin" };
+          });
+          const resp = await callGradeEdge({ action: "grade_batch", answers: payloadAnswers });
+          cloudProfile = resp.profile;
+          const qMap = Object.fromEntries(session.queue.map(q => [q.id_soal, q]));
+          session.answers = (resp.results || []).map(r => {
+            cloudSrMap[r.id_soal] = r.sr;
+            explCache[r.id_soal] = { kunci: r.kunci, pembahasan: r.pembahasan || "-", referensi_klinis: r.referensi_klinis || "-" };
+            const b = outcomeBadge(r.outcome, r.confidence);
+            return {
+              q: qMap[r.id_soal], selectedOpt: r.selected_opt, isCorrect: r.is_correct,
+              kunci: r.kunci, pembahasan: r.pembahasan || "-", ref: r.referensi_klinis || "-",
+              conf: r.confidence, outcome: r.outcome, label: b.label, cls: b.cls
+            };
+          });
+          saveExplCache();
+        } catch (err) {
+          session.busy = false;
+          submitBtn.disabled = false; nextBtn.disabled = false; nextBtn.textContent = "Kumpulkan CBT";
+          showToast("Gagal koreksi CBT: " + (err.message || "Error server"));
+          return;
+        }
+        session.busy = false;
+        submitBtn.disabled = false;
+      } else {
+        const u = getUser();
+        session.answers = session.queue.map((q, i) => {
+          const d = session.drafts[i];
+          return recordLocalAnswer(u, q, d.opt === null ? -1 : d.opt, d.flag ? "ragu" : "yakin");
+        });
+        saveStore();
+      }
+
+      updateHeader();
+      renderResult(getUser(), "Simulasi CBT selesai! Analitik per sistem organ & jadwal review sudah diperbarui.");
     }
 
-    function finishSession() {
-      const u = getUser(), today = getDateStr(0);
-      let note = "Sesi selesai!";
+    async function finishSession() {
+      if (session.busy) return;
+      let note = "Sesi selesai! Jadwal review sudah diperbarui.";
+
       if (session.mode === "daily") {
-        u.sessions += 1;
-        let inc = false;
-        if (!u.lastPlayedDate) { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "🔥 Api hari ke-1 menyala!"; }
-        else {
-          const gap = diffDays(u.lastPlayedDate, today);
-          if (gap === 0) note = "Sesi tambahan selesai.";
-          else if (gap === 1) { u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🔥 Api lanjut ke ${u.streak} hari!`; }
-          else if (gap === 2 && u.freezes > 0) { u.freezes -= 1; u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🧊 1 Freeze dipakai! Api ${u.streak} hari.`; }
-          else { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "Api mulai ulang dari 1."; }
+        if (mode === "cloud") {
+          session.busy = true;
+          const nextBtn = document.getElementById("btnNextQuestion");
+          nextBtn.disabled = true; nextBtn.textContent = "Menyimpan Api...";
+          try {
+            const resp = await callGradeEdge({ action: "finish_daily" });
+            cloudProfile = resp.profile;
+            note = resp.streak_note || "Api harian berhasil disimpan di server!";
+          } catch (err) {
+            note = "Sesi selesai, tapi update Api ke server gagal: " + (err.message || "cek koneksi");
+          }
+          session.busy = false;
+          nextBtn.disabled = false;
+        } else {
+          const u = getUser(), today = getDateStr(0);
+          u.sessions += 1;
+          let inc = false;
+          if (!u.lastPlayedDate) { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "🔥 Api hari ke-1 menyala!"; }
+          else {
+            const gap = diffDays(u.lastPlayedDate, today);
+            if (gap <= 0) note = "Sesi tambahan selesai! Api hari ini sudah tercatat.";
+            else if (gap === 1) { u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🔥 Api lanjut ke ${u.streak} hari beruntun!`; }
+            else if (gap === 2 && u.freezes > 0) { u.freezes -= 1; u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🧊 1 Freeze dipakai! Api ${u.streak} hari terselamatkan.`; }
+            else { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "Api dimulai ulang dari hari ke-1."; }
+          }
+          if (inc && u.streak % 7 === 0) { u.freezes += 1; note += " Bonus +1 Freeze 🧊!"; }
+          if (u.streak > u.bestStreak) u.bestStreak = u.streak;
+          saveStore();
         }
-        if (inc && u.streak % 7 === 0) { u.freezes += 1; note += " Bonus +1 Freeze 🧊!"; }
-        if (u.streak > u.bestStreak) u.bestStreak = u.streak;
-        saveStore();
       } else if (session.mode === "challenge") {
-        note = "Tantangan selesai! Api harian tidak berubah.";
+        note = "Sesi tantangan selesai! Api harian tidak berubah.";
       }
+
       updateHeader();
-      renderResult(u, note);
+      renderResult(getUser(), note);
     }
 
     function renderResult(u, note) {
       hideAllViews(); document.getElementById("viewResult").classList.remove("hidden"); setNavVisible(false);
       const total = session.answers.length, correct = session.answers.filter(a => a.isCorrect).length, lv = calcLevel(u.totalCorrect);
       const byTopic = {};
-      session.answers.forEach(a => { const t = a.q.sistem_organ || "Umum"; if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 }; byTopic[t].n++; if (a.isCorrect) byTopic[t].ok++; });
+      session.answers.forEach(a => { const t = a.q?.sistem_organ || "Umum"; if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 }; byTopic[t].n++; if (a.isCorrect) byTopic[t].ok++; });
       const arr = Object.entries(byTopic).map(([name, s]) => ({ name, ok: s.ok, n: s.n, pct: s.ok / s.n })).sort((a,b) => b.pct - a.pct || b.ok - a.ok);
       const strongest = arr[0] ? `${arr[0].name} (${arr[0].ok}/${arr[0].n})` : "-";
       const weak = arr.filter(t => t.pct < 1);
@@ -739,15 +1112,21 @@
       document.getElementById("resQuad").textContent = `Yakin Benar: ${qC.rc} | Ragu/Nebak Benar: ${qC.ru} | Miskonsepsi: ${qC.wc} | Salah: ${qC.wu}`;
       const noteEl = document.getElementById("resNote"); noteEl.textContent = note; noteEl.classList.remove("hidden");
 
-      const wrong = session.answers.filter(a => !a.isCorrect);
+      const wrong = session.answers.filter(a => !a.isCorrect && a.q);
       const wc = document.getElementById("resWrongCard"), wl = document.getElementById("resWrongList");
       if (wrong.length) {
         wc.classList.remove("hidden");
-        wl.innerHTML = wrong.map(a => `<div class="feedback badge-bad" style="margin:0;"><div style="font-size:0.75rem;font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ||"Umum")}</div><p>${escapeHtml(a.q.vignette_soal)}</p><p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan||"-")}</p></div>`).join("");
+        wl.innerHTML = wrong.map(a => `<div class="feedback badge-bad" style="margin:0;"><div style="font-size:0.75rem;font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ||"Umum")}${a.outcome==="wrong_confident"?" • MISKONSEPSI":""}</div><p>${escapeHtml(a.q.vignette_soal)}</p><p><strong>Kunci ${KEYS[a.kunci]}:</strong> ${escapeHtml(a.pembahasan||"-")}</p></div>`).join("");
       } else wc.classList.add("hidden");
 
       session.shareMeta = { dateStr, label: session.label, name: u.name, correct, total, streak: u.streak, level: lv.level, freezes: u.freezes, strongest, weakest, wc: qC.wc };
-      session.shareText = `MedStreak (${session.label}) • ${dateStr}\n${u.name}: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari\nKuat: ${strongest} | Review: ${weakest}`;
+      session.shareText = [
+        `MedStreak (${session.label}) • ${dateStr}`,
+        `Nama: ${u.name}`,
+        `Skor: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari`,
+        `Kuat: ${strongest} | Review: ${weakest}`,
+        `Miskonsepsi: ${qC.wc}`
+      ].join("\n");
     }
 
     function downloadResultPng() {
@@ -756,13 +1135,17 @@
       const ctx = canvas.getContext("2d");
       const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,"#172554"); g.addColorStop(0.55,"#0b0f19"); g.addColorStop(1,"#431407");
       ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+      ctx.strokeStyle = "rgba(249, 115, 22, 0.5)"; ctx.lineWidth = 4; ctx.strokeRect(48,48,984,1254);
       ctx.fillStyle = "#fdba74"; ctx.font = "800 32px sans-serif"; ctx.fillText(`MEDSTREAK • ${m.label}`, 96, 140);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "600 30px sans-serif"; ctx.fillText(m.dateStr, 780, 140);
       ctx.fillStyle = "#eef2ff"; ctx.font = "700 54px sans-serif"; ctx.fillText(m.name, 96, 260);
       ctx.fillStyle = "#ffffff"; ctx.font = "900 180px sans-serif"; ctx.fillText(`${m.correct}/${m.total}`, 96, 480);
-      ctx.fillStyle = "#e2e8f0"; ctx.font = "600 34px sans-serif";
-      ctx.fillText(`Streak: ${m.streak} hari • Lv ${m.level} • Freeze: ${m.freezes}`, 96, 620);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 38px sans-serif"; ctx.fillText(`Streak: ${m.streak} hari  •  Lv ${m.level}  •  Freeze: ${m.freezes}`, 96, 610);
+      ctx.font = "600 34px sans-serif";
       ctx.fillText(`Kuat: ${m.strongest}`, 96, 760); ctx.fillText(`Review: ${m.weakest}`, 96, 830);
-      canvas.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href=u; a.download=`medstreak-${m.dateStr}.png`; a.click(); URL.revokeObjectURL(u); showToast("PNG diunduh!"); });
+      ctx.fillText(`Miskonsepsi (Salah + Yakin): ${m.wc}`, 96, 900);
+      ctx.fillStyle = "#64748b"; ctx.font = "600 28px sans-serif"; ctx.fillText("kafikh.github.io/medstreak", 96, 1220);
+      canvas.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href=u; a.download=`medstreak-${m.dateStr}.png`; a.click(); URL.revokeObjectURL(u); showToast("Kartu PNG diunduh!"); });
     }
 
     function copyChallengeLink() {
@@ -777,32 +1160,198 @@
       try { document.execCommand("copy"); showToast(ok); } catch(e) {} document.body.removeChild(ta);
     }
 
-    function renderLeaderboard() {
+    async function renderLeaderboard() {
       activeTab = "leaderboard"; hideAllViews(); document.getElementById("viewLeaderboard").classList.remove("hidden"); setNavVisible(true); updateHeader();
+      const wrap = document.getElementById("lbList");
+      const title = document.getElementById("lbTitle");
+      const sub = document.getElementById("lbSub");
+      const refBtn = document.getElementById("btnRefreshLb");
+
+      if (mode === "cloud" && sb) {
+        title.textContent = "Peringkat Circle";
+        sub.textContent = "Sinkron lintas HP via Supabase.";
+        refBtn.classList.remove("hidden");
+        wrap.innerHTML = `<p class="muted">Memuat peringkat...</p>`;
+        try {
+          const { data, error } = await sb
+            .from("profiles")
+            .select("user_id,display_name,streak,best_streak,total_correct,sessions,last_played_date")
+            .order("total_correct", { ascending: false })
+            .order("streak", { ascending: false })
+            .limit(100);
+          if (error) throw error;
+          const myId = authUser ? authUser.id : "";
+          wrap.innerHTML = (data && data.length) ? data.map((p, i) => {
+            const st = getStreakState({ lastPlayedDate: p.last_played_date, streak: Number(p.streak || 0), freezes: 0 });
+            return `<div class="lb-row ${p.user_id===myId?"me":""}"><div class="row"><div class="lb-rank">#${i+1}</div><div><div style="font-weight:800;">${escapeHtml(p.display_name || "Pemain")}</div><div style="font-size:0.76rem;color:var(--muted);">Lv ${calcLevel(Number(p.total_correct||0)).level} • ${Number(p.sessions||0)} sesi • Best ${Number(p.best_streak||0)}🔥</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${Number(p.total_correct||0)} benar</div><div style="font-size:0.76rem;color:#fdba74;">🔥 ${st.displayStreak}</div></div></div>`;
+          }).join("") : `<p class="muted">Belum ada pemain di Circle.</p>`;
+        } catch (err) {
+          wrap.innerHTML = `<div class="feedback badge-bad">Gagal memuat peringkat: ${escapeHtml(err.message || err)}</div>`;
+        }
+        return;
+      }
+
+      title.textContent = "Peringkat Lokal";
+      sub.textContent = "Mode tanpa akun — tersimpan di perangkat ini saja.";
+      refBtn.classList.add("hidden");
       const me = store.activeUser, list = Object.values(store.users).sort((a,b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
-      document.getElementById("lbList").innerHTML = list.length ? list.map((u,i) => `<div class="lb-row ${u.name===me?"me":""}"><div class="row"><div class="lb-rank">#${i+1}</div><div><div style="font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:0.76rem;color:var(--muted);">Lv ${calcLevel(u.totalCorrect).level} • ${u.sessions} sesi</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${u.totalCorrect} benar</div><div style="font-size:0.76rem;color:#fdba74;">🔥 ${getStreakState(u).displayStreak}</div></div></div>`).join("") : `<p class="muted">Belum ada pemain.</p>`;
+      wrap.innerHTML = list.length ? list.map((u,i) => `<div class="lb-row ${u.name===me?"me":""}"><div class="row"><div class="lb-rank">#${i+1}</div><div><div style="font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:0.76rem;color:var(--muted);">Lv ${calcLevel(u.totalCorrect).level} • ${u.sessions} sesi</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${u.totalCorrect} benar</div><div style="font-size:0.76rem;color:#fdba74;">🔥 ${getStreakState(u).displayStreak}</div></div></div>`).join("") : `<p class="muted">Belum ada pemain.</p>`;
     }
 
     function renderReview() {
       activeTab = "review"; hideAllViews(); document.getElementById("viewReview").classList.remove("hidden"); setNavVisible(true); updateHeader();
       const u = getUser(), today = getDateStr(0);
       document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === reviewFilter));
-      const items = QUESTIONS.filter(q => { const r = u.srMap[q.id_soal]; if (!r) return false; if (reviewFilter==="miskonsepsi") return r.lastOutcome==="wrong_confident"; if (reviewFilter==="due") return r.nextDueDate<=today; return !r.lastCorrect; });
-      document.getElementById("reviewList").innerHTML = items.length ? items.map(q => `<div class="card"><div class="meta-tags"><span class="tag tag-id">${escapeHtml(q.id_soal)}</span><span class="tag">${escapeHtml(q.sistem_organ||"Umum")}</span></div><p class="vignette">${escapeHtml(q.vignette_soal)}</p><div style="font-size:0.86rem;color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div></div>`).join("") : `<div class="card"><p class="muted" style="text-align:center;">Kosong.</p></div>`;
+      const items = QUESTIONS.filter(q => {
+        const r = u.srMap[q.id_soal]; if (!r) return false;
+        if (reviewFilter === "miskonsepsi") return r.lastOutcome === "wrong_confident";
+        if (reviewFilter === "due") return r.nextDueDate <= today;
+        return !r.lastCorrect;
+      });
+      document.getElementById("reviewList").innerHTML = items.length ? items.map(q => {
+        const r = u.srMap[q.id_soal];
+        const tag = r.lastOutcome === "wrong_confident" ? "MISKONSEPSI" : r.lastCorrect ? "Jadwal Ulang" : `Salah & ${cap(r.confidence)}`;
+        const ex = mode === "cloud" ? explCache[q.id_soal] : { kunci: q.kunci, pembahasan: q.pembahasan };
+        const ansHtml = ex
+          ? `<div style="font-size:0.86rem;color:#bbf7d0;"><strong>Kunci ${KEYS[ex.kunci]}:</strong> ${escapeHtml(q.opsi[ex.kunci] || "")}</div><p class="muted" style="margin-top:6px;">${escapeHtml(ex.pembahasan || "-")}</p>`
+          : `<p class="muted" style="margin-top:6px;">Jawab ulang soal ini untuk membuka pembahasan terbaru dari server.</p>`;
+        return `<div class="card"><div class="meta-tags"><span class="tag tag-id">${escapeHtml(q.id_soal)}</span><span class="tag">${escapeHtml(q.sistem_organ||"Umum")}</span><span class="tag badge-bad">${escapeHtml(tag)}</span></div><p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p>${ansHtml}<div class="ref-line">Jadwal ulang: ${escapeHtml(r.nextDueDate)}</div></div>`;
+      }).join("") : `<div class="card"><p class="muted" style="text-align:center;">Belum ada soal di kategori ini.</p></div>`;
     }
 
-    async function bootstrapApp() {
-      hideAllViews(); document.getElementById("viewLoading").classList.remove("hidden"); setNavVisible(false); updateOnlineUI();
-      const res = await loadQuestions();
-      if (!res.ok) { hideAllViews(); document.getElementById("errorMsg").textContent = res.error; document.getElementById("viewError").classList.remove("hidden"); return; }
+    function setAuthTab(tab) {
+      authTab = tab;
+      document.getElementById("tabLogin").classList.toggle("active", tab === "login");
+      document.getElementById("tabSignup").classList.toggle("active", tab === "signup");
+      document.getElementById("authName").classList.toggle("hidden", tab !== "signup");
+      document.getElementById("btnAuthSubmit").textContent = tab === "signup" ? "Daftar & Mulai" : "Masuk Akun Circle";
+      document.getElementById("authErr").classList.add("hidden");
+    }
+
+    async function handleCloudAuth() {
+      if (!sb) return;
+      const errBox = document.getElementById("authErr");
+      const btn = document.getElementById("btnAuthSubmit");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const displayName = document.getElementById("authName").value.trim();
+      errBox.classList.add("hidden");
+
+      if (!email || !email.includes("@")) { errBox.textContent = "Masukkan email yang valid."; errBox.classList.remove("hidden"); return; }
+      if (!password || password.length < 6) { errBox.textContent = "Password minimal 6 karakter."; errBox.classList.remove("hidden"); return; }
+      if (authTab === "signup" && !displayName) { errBox.textContent = "Isi nama panggilan untuk leaderboard."; errBox.classList.remove("hidden"); return; }
+
+      btn.disabled = true; btn.textContent = "Memproses...";
+      try {
+        let data, error;
+        if (authTab === "signup") {
+          ({ data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: displayName } } }));
+        } else {
+          ({ data, error } = await sb.auth.signInWithPassword({ email, password }));
+        }
+        if (error) throw error;
+        if (!data.session || !data.user) {
+          throw new Error("Akun dibuat, namun sesi belum aktif. Pastikan Confirm email di Supabase sudah OFF.");
+        }
+        authUser = data.user;
+        authSession = data.session;
+        mode = "cloud";
+        await enterCloudApp();
+      } catch (err) {
+        const msg = String(err.message || err);
+        errBox.textContent = msg.includes("Invalid login credentials") ? "Email atau password salah." :
+          msg.includes("already registered") ? "Email sudah terdaftar — pindah ke tab Masuk." : msg;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authTab === "signup" ? "Daftar & Mulai" : "Masuk Akun Circle";
+      }
+    }
+
+    async function enterCloudApp() {
+      hideAllViews(); document.getElementById("loadingMsg").textContent = "Mengambil soal & progres Cloud..."; document.getElementById("viewLoading").classList.remove("hidden");
+      try {
+        await loadCloudUserData(authUser);
+      } catch (err) {
+        hideAllViews();
+        document.getElementById("errorMsg").textContent = "Gagal terhubung ke akun Cloud (" + (err.message || err) + "). Cek koneksi internet lalu coba lagi.";
+        document.getElementById("viewError").classList.remove("hidden");
+        return;
+      }
+      const qRes = await loadQuestionsForCloud();
+      if (!qRes.ok) {
+        hideAllViews();
+        document.getElementById("errorMsg").textContent = "Gagal memuat soal dari Supabase: " + qRes.error;
+        document.getElementById("viewError").classList.remove("hidden");
+        return;
+      }
+      renderHome();
+      if (pendingChallengeIds) { const ids = pendingChallengeIds; pendingChallengeIds = null; startSession("challenge", { ids }); }
+    }
+
+    async function enterLocalApp() {
+      mode = "local";
+      hideAllViews(); document.getElementById("loadingMsg").textContent = "Memuat questions.json..."; document.getElementById("viewLoading").classList.remove("hidden");
+      const qRes = await loadQuestionsForLocal();
+      if (!qRes.ok) {
+        hideAllViews();
+        document.getElementById("errorMsg").textContent = "Gagal memuat questions.json: " + qRes.error;
+        document.getElementById("viewError").classList.remove("hidden");
+        return;
+      }
       renderHome();
       if (pendingChallengeIds && getUser()) { const ids = pendingChallengeIds; pendingChallengeIds = null; startSession("challenge", { ids }); }
     }
 
+    async function bootstrapApp() {
+      hideAllViews(); document.getElementById("viewLoading").classList.remove("hidden"); setNavVisible(false); updateOnlineUI();
+
+      if (sb) {
+        try {
+          const { data } = await sb.auth.getSession();
+          if (data && data.session && data.session.user) {
+            authUser = data.session.user;
+            authSession = data.session;
+            mode = "cloud";
+            await enterCloudApp();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      if (store.activeUser && !sb) {
+        await enterLocalApp();
+        return;
+      }
+
+      showOnboardView();
+    }
+
     pendingChallengeIds = parseChallengeParam();
+
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthTab("login"));
+    document.getElementById("tabSignup").addEventListener("click", () => setAuthTab("signup"));
+    document.getElementById("btnAuthSubmit").addEventListener("click", handleCloudAuth);
+    document.getElementById("authPassword").addEventListener("keydown", e => { if (e.key === "Enter") handleCloudAuth(); });
+
     document.getElementById("btnRetryLoad").addEventListener("click", bootstrapApp);
-    document.getElementById("btnSaveName").addEventListener("click", () => { const v = document.getElementById("inputName").value.trim(); if (!v) return; store.activeUser = v; getUser(); saveStore(); document.getElementById("inputName").value = ""; renderHome(); if (pendingChallengeIds) { const ids = pendingChallengeIds; pendingChallengeIds = null; startSession("challenge", { ids }); } });
-    document.getElementById("btnSwitchUser").addEventListener("click", () => { hideAllViews(); document.getElementById("viewOnboard").classList.remove("hidden"); setNavVisible(false); });
+    document.getElementById("btnSaveName").addEventListener("click", async () => {
+      const v = document.getElementById("inputName").value.trim();
+      if (!v) { showToast("Isi nama panggilan lokal dulu."); return; }
+      store.activeUser = v; getUser(); saveStore();
+      document.getElementById("inputName").value = "";
+      await enterLocalApp();
+    });
+    document.getElementById("inputName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnSaveName").click(); });
+
+    document.getElementById("btnSwitchUser").addEventListener("click", async () => {
+      if (mode === "cloud" && sb) {
+        try { await sb.auth.signOut(); } catch(e) {}
+        authUser = null; authSession = null; cloudProfile = null; cloudSrMap = {}; mode = "local";
+      }
+      showOnboardView();
+    });
+
     document.getElementById("btnStartDaily").addEventListener("click", () => startSession("daily"));
     document.getElementById("btnStartCbt20").addEventListener("click", () => startSession("cbt", { count: 20 }));
     document.getElementById("btnStartCbt50").addEventListener("click", () => startSession("cbt", { count: 50 }));
@@ -811,23 +1360,50 @@
     document.getElementById("btnQuitQuiz").addEventListener("click", () => { if (confirm("Keluar dari sesi?")) renderHome(); });
     document.getElementById("btnFlagQuestion").addEventListener("click", () => { session.drafts[session.index].flag = !session.drafts[session.index].flag; renderCbtGrid(); });
     document.getElementById("btnSubmitCbt").addEventListener("click", () => { if (confirm("Kumpulkan jawaban CBT sekarang?")) finalizeCbtSession(); });
-    document.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => { if (!session || session.answered) return; session.drafts[session.index].conf = b.dataset.conf; document.querySelectorAll(".conf-btn").forEach(x => x.classList.toggle("selected", x===b)); syncSubmitBtn(); }));
+
+    document.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => {
+      if (!session || session.answered || session.busy) return;
+      session.drafts[session.index].conf = b.dataset.conf;
+      document.querySelectorAll(".conf-btn").forEach(x => x.classList.toggle("selected", x === b));
+      syncSubmitBtn();
+    }));
+
     document.getElementById("btnSubmitAnswer").addEventListener("click", submitAnswer);
     document.getElementById("btnNextQuestion").addEventListener("click", () => {
-      if (session.isCbt) { if (session.index+1 >= session.queue.length) finalizeCbtSession(); else { session.index++; renderQuestion(); } }
-      else { if (session.index+1 >= session.queue.length) finishSession(); else { session.index++; renderQuestion(); } }
+      if (session.busy) return;
+      if (session.isCbt) {
+        if (session.index + 1 >= session.queue.length) finalizeCbtSession();
+        else { session.index++; renderQuestion(); }
+      } else {
+        if (session.index + 1 >= session.queue.length) finishSession();
+        else { session.index++; renderQuestion(); }
+      }
     });
+
     document.getElementById("btnCopyShare").addEventListener("click", () => session && copyText(session.shareText, "Teks hasil disalin!"));
     document.getElementById("btnDownloadPng").addEventListener("click", downloadResultPng);
     document.getElementById("btnCopyChallenge").addEventListener("click", copyChallengeLink);
     document.getElementById("btnBackHome").addEventListener("click", renderHome);
+    document.getElementById("btnRefreshLb").addEventListener("click", renderLeaderboard);
+
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => b.dataset.tab==="home"?renderHome():b.dataset.tab==="review"?renderReview():renderLeaderboard()));
     document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { reviewFilter = c.dataset.filter; renderReview(); }));
-    document.getElementById("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); try { await deferredInstallPrompt.userChoice; } catch(e){} deferredInstallPrompt=null; updateInstallUI(); });
+
+    document.getElementById("btnInstallPwa").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch(e) {}
+      deferredInstallPrompt = null; updateInstallUI();
+    });
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallUI(); });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallUI(); showToast("Berhasil dipasang!"); });
     window.addEventListener("online", () => { updateOnlineUI(); showToast("Kembali online!"); });
     window.addEventListener("offline", updateOnlineUI);
-    if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(()=>{})); }
+
+    if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {}));
+    }
+
     bootstrapApp();
   </script>
 </body>
