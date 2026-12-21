@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStreak — MVP 1</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --fire: #f97316;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #eab308;
+      --warn-bg: rgba(234, 179, 8, 0.14);
+      --bad: #f43f5e;
+      --bad-bg: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 92px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .brand span { color: var(--fire); }
+
+    .status-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-fire { color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
+    .pill-ice { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    h3 { margin: 0 0 6px; font-size: 0.95rem; }
+    p.muted { color: var(--muted); margin: 4px 0 0; font-size: 0.86rem; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+    }
+
+    .btn-fire {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Inputs */
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    /* Stats & Progress */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 1.15rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    .bar-wrap {
+      background: var(--bg);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      background: linear-gradient(90deg, var(--accent), #22c55e);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz */
+    .meta-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+
+    .tag-id { color: var(--accent); }
+
+    .vignette {
+      font-size: 0.96rem;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .opt-key {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--ok);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--bad);
+      color: #fff;
+    }
+
+    .conf-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .conf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .conf-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .conf-btn.selected {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+    }
+
+    .badge-ok { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .badge-warn { background: var(--warn-bg); border-color: rgba(234, 179, 8, 0.45); color: #fef08a; }
+    .badge-bad { background: var(--bad-bg); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+
+    .feedback p { margin: 6px 0 0; color: var(--text); }
+    .ref-line { font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
+
+    /* Share Card */
+    .share-card {
+      background: linear-gradient(145deg, #172554, #0f172a 55%, #431407);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .share-score {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    /* Lists & Tabs */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .lb-row.me { border-color: var(--accent); }
+    .lb-rank { font-weight: 900; width: 26px; text-align: center; color: var(--fire); }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">Med<span>Streak</span></div>
+      <div id="headerPills" class="status-pills hidden">
+        <div class="pill pill-fire" id="pillStreak">🔥 0</div>
+        <div class="pill pill-ice" id="pillFreeze">🧊 0</div>
+        <div class="pill" id="pillLevel">Lv 1</div>
+      </div>
+    </div>
+
+    <!-- Onboarding / Name Setup -->
+    <section id="viewOnboard" class="card hidden">
+      <h2>Selamat datang di MedStreak (MVP 1)</h2>
+      <p class="muted">Masukkan nama panggilanmu untuk menyimpan Api, jadwal review, dan peringkat lokal di perangkat ini.</p>
+      <div class="stack" style="margin-top: 12px;">
+        <input id="inputName" type="text" maxlength="24" placeholder="Contoh: Kafi" />
+        <button id="btnSaveName" class="btn btn-primary">Mulai Belajar</button>
+      </div>
+    </section>
+
+    <!-- View: Home -->
+    <section id="viewHome" class="hidden">
+      <div class="disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis. 10 soal di MVP 1 adalah <em>contoh uji coba UI</em> yang belum melalui review dua arah klinis.
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted);">Pemain aktif</div>
+            <h2 id="homeName" style="margin:0;">-</h2>
+          </div>
+          <button id="btnSwitchUser" class="btn btn-secondary btn-sm">Ganti Pemain</button>
+        </div>
+
+        <div id="streakBanner" class="feedback badge-warn" style="margin-top:12px;"></div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statAnswered">0</div>
+            <div class="stat-lbl">Total Jawab</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAcc">0%</div>
+            <div class="stat-lbl">Akurasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statDue">0</div>
+            <div class="stat-lbl">Perlu Ulang</div>
+          </div>
+        </div>
+
+        <div class="row-between" style="font-size:0.78rem; color:var(--muted);">
+          <span id="levelLabel">Level 1</span>
+          <span id="levelProgText">0 / 10 benar</span>
+        </div>
+        <div class="bar-wrap"><div id="levelBar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="card stack">
+        <button id="btnStartDaily" class="btn btn-fire">🔥 Mulai Sesi 10 Soal</button>
+        <button id="btnStartReview" class="btn btn-secondary">Ulang Jawaban Salah (0)</button>
+        <p class="muted" style="text-align:center;">Aturan Api: selesaikan 1 sesi (10 soal) per hari. Bonus <strong>+1 Freeze 🧊</strong> setiap kelipatan 7 hari Api.</p>
+      </div>
+    </section>
+
+    <!-- View: Quiz -->
+    <section id="viewQuiz" class="hidden">
+      <div class="row-between" style="margin-bottom:10px;">
+        <button id="btnQuitQuiz" class="btn btn-secondary btn-sm">← Keluar</button>
+        <div style="font-weight:800; font-size:0.9rem;" id="quizProgress">1 / 10</div>
+      </div>
+      <div class="bar-wrap" style="margin-bottom:12px;"><div id="quizBar" class="bar-fill" style="width:10%"></div></div>
+
+      <div class="card">
+        <div class="meta-tags">
+          <span class="tag tag-id" id="qId">KARD-0001</span>
+          <span class="tag" id="qSystem">Kardiologi</span>
+          <span class="tag" id="qDiff">Easy</span>
+        </div>
+
+        <p class="vignette" id="qText"></p>
+        <div id="qOptions" class="stack"></div>
+
+        <div class="conf-wrap" id="confWrap">
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">Seberapa yakin kamu?</div>
+          <div class="conf-grid">
+            <button class="conf-btn" data-conf="yakin">Yakin</button>
+            <button class="conf-btn" data-conf="ragu">Ragu</button>
+            <button class="conf-btn" data-conf="nebak">Nebak</button>
+          </div>
+        </div>
+
+        <div id="qFeedback" class="feedback hidden"></div>
+
+        <div style="margin-top:12px;">
+          <button id="btnSubmitAnswer" class="btn btn-primary" disabled>Cek Jawaban</button>
+          <button id="btnNextQuestion" class="btn btn-primary hidden">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Result -->
+    <section id="viewResult" class="hidden">
+      <div class="share-card">
+        <div class="row-between">
+          <span style="font-size:0.78rem; font-weight:800; letter-spacing:0.06em; color:#fdba74;">MEDSTREAK • UKMPPD</span>
+          <span style="font-size:0.78rem; color:#cbd5e1;" id="resDate"></span>
+        </div>
+        <div style="margin-top:10px; font-size:0.95rem; font-weight:700;" id="resName">-</div>
+        <div class="share-score" id="resScore">0/10</div>
+        <div class="meta-tags" style="margin:8px 0;">
+          <span class="tag" id="resStreak">🔥 0 hari</span>
+          <span class="tag" id="resLevel">Lv 1</span>
+          <span class="tag" id="resFreeze">🧊 0 freeze</span>
+        </div>
+        <div id="resTopics" style="font-size:0.82rem; color:#e2e8f0; margin-top:8px;"></div>
+        <div id="resQuad" style="font-size:0.76rem; color:#cbd5e1; margin-top:6px;"></div>
+      </div>
+
+      <div id="resNote" class="feedback badge-ok hidden" style="margin-bottom:12px;"></div>
+
+      <div class="stack" style="margin-bottom:12px;">
+        <button id="btnCopyShare" class="btn btn-fire">📋 Salin Teks Hasil ke WA</button>
+        <button id="btnBackHome" class="btn btn-primary">Kembali ke Beranda</button>
+      </div>
+
+      <div id="resWrongCard" class="card hidden">
+        <h3>Ringkasan Jawaban Salah Sesi Ini</h3>
+        <div id="resWrongList" class="stack" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- View: Leaderboard -->
+    <section id="viewLeaderboard" class="hidden">
+      <div class="card">
+        <h2>Peringkat Lokal</h2>
+        <p class="muted" style="margin-bottom:12px;">Tersimpan di browser perangkat ini (<code>localStorage</code>). Untuk ranking global lintas HP nanti pindah ke Supabase di MVP 2.</p>
+        <div id="lbList"></div>
+      </div>
+    </section>
+
+    <!-- View: Review -->
+    <section id="viewReview" class="hidden">
+      <div class="card">
+        <h2>Antrean Review & Miskonsepsi</h2>
+        <p class="muted">Fokus nomor satu: soal <strong>Salah + Yakin</strong> (bahaya miskonsepsi klinis).</p>
+      </div>
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">Semua Salah</button>
+        <button class="chip" data-filter="miskonsepsi">Miskonsepsi</button>
+        <button class="chip" data-filter="due">Jadwal Hari Ini</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav id="bottomNav" class="nav hidden">
+    <button class="nav-btn active" data-tab="home">Beranda</button>
+    <button class="nav-btn" data-tab="review">Review Salah</button>
+    <button class="nav-btn" data-tab="leaderboard">Peringkat</button>
+  </nav>
+
+  <script>
+    // Skema data identik dengan kolom Google Sheets masa depan:
+    // id_soal, sistem_organ, tingkat_kesulitan, vignette_soal, opsi, kunci (0-4), pembahasan, referensi_klinis, status
+    const QUESTIONS = [
+      {
+        id_soal: "KARD-0001",
+        sistem_organ: "Kardiologi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang laki-laki 58 tahun datang dengan nyeri dada kiri menjalar ke lengan sejak 2 jam lalu disertai keringat dingin. EKG menunjukkan elevasi segmen ST pada sadapan II, III, dan aVF. Pembuluh darah koroner yang paling mungkin mengalami oklusi adalah...",
+        opsi: [
+          "Arteri koronaria dekstra (RCA)",
+          "Arteri desenden anterior kiri (LAD)",
+          "Arteri koroner utama kiri (LMCA)",
+          "Cabang marginal obtus",
+          "Cabang septal anterior"
+        ],
+        kunci: 0,
+        pembahasan: "Elevasi segmen ST di sadapan II, III, dan aVF menunjukkan infark miokard dinding inferior. Pada mayoritas individu (dominansi kanan), area ini diperdarahi oleh arteri koronaria dekstra (RCA).",
+        referensi_klinis: "Contoh uji coba UI — anatomi koroner & EKG dasar",
+        status: "Draft"
+      },
+      {
+        id_soal: "RESP-0001",
+        sistem_organ: "Respirasi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Pasien trauma tumpul dada datang dengan sesak napas berat, hipotensi, vena leher distensi, trakea terdorong ke kiri, perkusi hemitoraks kanan hipersonor, dan suara napas kanan menghilang. Langkah penyelamatan nyawa paling awal adalah...",
+        opsi: [
+          "Foto toraks PA di ruang radiologi",
+          "Pemberian bronkodilator nebulisasi",
+          "Dekompresi jarum segera",
+          "Pemberian antibiotik intravena",
+          "Pemasangan kateter urin terlebih dahulu"
+        ],
+        kunci: 2,
+        pembahasan: "Gambaran klinis mengarah ke tension pneumothorax (syok obstruktif). Diagnosis ditegakkan secara klinis tanpa menunggu pencitraan, dan tata laksana darurat pertama adalah dekompresi jarum segera.",
+        referensi_klinis: "Contoh uji coba UI — kegawatdaruratan trauma toraks",
+        status: "Draft"
+      },
+      {
+        id_soal: "NEUR-0001",
+        sistem_organ: "Neurologi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang perempuan 29 tahun bangun tidur dengan wajah asimetris: sudut mulut kiri turun, tidak mampu memejamkan mata kiri rapat, dan dahi kiri tidak bisa dikerutkan. Kekuatan motorik ekstremitas normal. Struktur saraf yang paling mungkin mengalami gangguan adalah...",
+        opsi: [
+          "Nervus trigeminus (CN V)",
+          "Nervus fasialis (CN VII) perifer",
+          "Nervus okulomotorius (CN III)",
+          "Jaras kortikobulbar unilateral (lesi sentral)",
+          "Nervus hipoglosus (CN XII)"
+        ],
+        kunci: 1,
+        pembahasan: "Kelemahan otot ekspresi wajah ipsilateral yang melibatkan dahi (otot frontalis) sekaligus wajah bagian bawah menandakan lesi Lower Motor Neuron (perifer) nervus fasialis (CN VII), klasik pada Bell's palsy.",
+        referensi_klinis: "Contoh uji coba UI — neurologi saraf kranial",
+        status: "Draft"
+      },
+      {
+        id_soal: "GAST-0001",
+        sistem_organ: "Gastroenterologi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang perempuan 44 tahun mengeluh nyeri perut kanan atas yang menetap beberapa jam setelah makan makanan berlemak, disertai mual dan demam ringan. Pemeriksaan fisik menemukan tanda Murphy positif. Diagnosis paling mungkin adalah...",
+        opsi: [
+          "Tukak duodenum perforasi",
+          "Apendisitis retrosekal",
+          "Sindrom iritasi usus",
+          "Kolesistitis akut",
+          "Pielonefritis sinistra"
+        ],
+        kunci: 3,
+        pembahasan: "Nyeri kuadran kanan atas pasca makan berlemak, demam ringan, dan terhentinya inspirasi dalam saat palpasi area kandung empedu (tanda Murphy positif) sangat khas untuk kolesistitis akut.",
+        referensi_klinis: "Contoh uji coba UI — hepatobilier dasar",
+        status: "Draft"
+      },
+      {
+        id_soal: "ENDO-0001",
+        sistem_organ: "Endokrinologi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang perempuan 31 tahun datang dengan keluhan berdebar-debar, tangan gemetar halus, tidak tahan panas, berat badan turun meski nafsu makan meningkat, dan mata tampak menonjol (eksoftalmus). Hasil lab menunjukkan TSH sangat rendah dan FT4 meningkat. Diagnosis paling sesuai adalah...",
+        opsi: [
+          "Penyakit Graves",
+          "Tiroiditis Hashimoto fase hipotiroid",
+          "Kretinisme kongenital",
+          "Hipoparatiroidisme primer",
+          "Insufisiensi adrenal primer"
+        ],
+        kunci: 0,
+        pembahasan: "Trias hipertiroidisme autoimun (penyakit Graves) ditandai oleh gejala tirotoksikosis, pembesaran tiroid difus, dan oftalmopati (eksoftalmus) dengan profil lab TSH tersupresi dan FT4 meningkat.",
+        referensi_klinis: "Contoh uji coba UI — gangguan tiroid",
+        status: "Draft"
+      },
+      {
+        id_soal: "NEFR-0001",
+        sistem_organ: "Nefrologi",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang anak laki-laki 6 tahun dibawa karena kelopak mata bengkak saat bangun tidur dan urin tampak berbusa. Lab menunjukkan proteinuria masif, hipoalbuminemia, serta hiperkolesterolemia. Kondisi ini paling sesuai dengan...",
+        opsi: [
+          "Infeksi saluran kemih bawah",
+          "Batu ureter distal",
+          "Gagal ginjal akut prerenal",
+          "Hiperplasia prostat jinak",
+          "Sindrom nefrotik"
+        ],
+        kunci: 4,
+        pembahasan: "Kriteria klasik sindrom nefrotik meliputi proteinuria masif, hipoalbuminemia, edema (sering mulai dari periorbita pada anak), dan hiperlipidemia/hiperkolesterolemia.",
+        referensi_klinis: "Contoh uji coba UI — nefrologi pediatrik dasar",
+        status: "Draft"
+      },
+      {
+        id_soal: "INFE-0001",
+        sistem_organ: "Infeksi Tropis",
+        tingkat_kesulitan: "Medium",
+        vignette_soal: "Seorang remaja mengalami demam mendadak sejak 4 hari lalu, nyeri retro-orbital, trombosit 68.000/µL, dan peningkatan hematokrit lebih dari 20% dari nilai dasar. Mekanisme patofisiologi utama yang membedakan DBD (kebocoran plasma) dari demam dengue biasa adalah...",
+        opsi: [
+          "Destruksi mekanis eritrosit oleh parasit",
+          "Produksi eksotoksin bakteri penghancur epitel",
+          "Peningkatan permeabilitas kapiler (kebocoran plasma)",
+          "Obstruksi limfatik kronis ekstremitas",
+          "Defisiensi faktor VIII kongenital"
+        ],
+        kunci: 2,
+        pembahasan: "Pada Demam Berdarah Dengue (DBD), respons imun memicu peningkatan permeabilitas kapiler sehingga cairan plasma bocor ke ruang ekstravaskular, tampak secara lab sebagai hemokonsentrasi (peningkatan hematokrit).",
+        referensi_klinis: "Contoh uji coba UI — infeksi dengue",
+        status: "Draft"
+      },
+      {
+        id_soal: "OBSG-0001",
+        sistem_organ: "Obstetri",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Ibu hamil usia kehamilan 32 minggu datang dengan tekanan darah 160/110 mmHg, proteinuria +2, nyeri kepala hebat, dan pandangan kabur. Terapi lini pertama untuk mencegah terjadinya kejang (eklamsia) adalah...",
+        opsi: [
+          "Fenitoin oral dosis rumatan",
+          "Magnesium sulfat (MgSO4)",
+          "Karbamazepin oral",
+          "Asam folat dosis tinggi",
+          "Deksametason intramuskular"
+        ],
+        kunci: 1,
+        pembahasan: "Pasien mengalami preeklamsia dengan gambaran berat. Obat pilihan utama (first-line) untuk profilaksis maupun penghentian kejang pada preeklamsia berat/eklamsia adalah Magnesium sulfat (MgSO4).",
+        referensi_klinis: "Contoh uji coba UI — hipertensi dalam kehamilan",
+        status: "Draft"
+      },
+      {
+        id_soal: "PSIK-0001",
+        sistem_organ: "Psikiatri",
+        tingkat_kesulitan: "Easy",
+        vignette_soal: "Seorang mahasiswa 22 tahun merasa sedih hampir setiap hari, kehilangan minat pada aktivitas yang dulu disukai, mudah lelah, sulit tidur, dan merasa tidak berharga selama 3 minggu berturut-turut tanpa riwayat episode mania atau hipomania. Diagnosis yang paling tepat adalah...",
+        opsi: [
+          "Episode depresif mayor",
+          "Gangguan bipolar tipe I",
+          "Fobia sosial spesifik",
+          "Skizofrenia paranoid",
+          "Gangguan panik murni"
+        ],
+        kunci: 0,
+        pembahasan: "Gejala inti berupa suasana hati depresif, anhedonia, dan penurunan energi disertai gejala penyerta yang berlangsung minimal 2 minggu tanpa riwayat mania/hipomania memenuhi kriteria episode depresif mayor.",
+        referensi_klinis: "Contoh uji coba UI — psikiatri gangguan mood",
+        status: "Draft"
+      },
+      {
+        id_soal: "MATA-0001",
+        sistem_organ: "Oftalmologi",
+        tingkat_kesulitan: "Medium",
+        vignette_soal: "Laki-laki 60 tahun datang dengan mata kanan merah, nyeri hebat, penglihatan kabur dengan melihat lingkaran pelangi (halo) di sekitar lampu, serta mual muntah. Pemeriksaan tampak bilik mata depan dangkal, pupil mid-dilatasi non-reaktif, dan tekanan intraokular sangat meningkat. Diagnosis paling mungkin adalah...",
+        opsi: [
+          "Konjungtivitis alergi musiman",
+          "Hordeolum eksterna",
+          "Katarak senilis matur tanpa komplikasi",
+          "Glaukoma sudut tertutup akut",
+          "Pterigium derajat II"
+        ],
+        kunci: 3,
+        pembahasan: "Nyeri mata berat, halo di sekitar cahaya, mual muntah, COA dangkal, pupil mid-dilatasi menetap, dan lonjakan tekanan intraokular adalah tanda klasik kegawatdaruratan glaukoma sudut tertutup akut.",
+        referensi_klinis: "Contoh uji coba UI — kegawatdaruratan oftalmologi",
+        status: "Draft"
+      }
+    ];
+
+    const STORE_KEY = "medstreak_mvp1_v1";
+    const KEYS = ["A", "B", "C", "D", "E"];
+
+    let store = loadStore();
+    let activeTab = "home";
+    let reviewFilter = "all";
+    let session = null;
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function getDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function diffDays(aStr, bStr) {
+      const a = new Date(aStr + "T00:00:00");
+      const b = new Date(bStr + "T00:00:00");
+      return Math.round((b - a) / 86400000);
+    }
+
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { activeUser: "", users: {} };
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      } catch (e) {
+        showToast("Gagal menyimpan data ke browser.");
+      }
+    }
+
+    function getUser() {
+      if (!store.activeUser) return null;
+      if (!store.users[store.activeUser]) {
+        store.users[store.activeUser] = {
+          name: store.activeUser,
+          streak: 0,
+          bestStreak: 0,
+          freezes: 0,
+          lastPlayedDate: null,
+          totalAnswered: 0,
+          totalCorrect: 0,
+          sessions: 0,
+          srMap: {}
+        };
+      }
+      return store.users[store.activeUser];
+    }
+
+    function calcLevel(totalCorrect) {
+      const level = Math.floor(totalCorrect / 10) + 1;
+      const prog = totalCorrect % 10;
+      return { level, prog };
+    }
+
+    function getStreakState(u) {
+      const today = getDateStr(0);
+      if (!u.lastPlayedDate) {
+        return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini untuk menyalakan Api 🔥" };
+      }
+      const gap = diffDays(u.lastPlayedDate, today);
+      if (gap === 0) {
+        return { displayStreak: u.streak, status: "done", msg: `Api hari ini sudah aman! 🔥 (${u.streak} hari beruntun)` };
+      }
+      if (gap === 1) {
+        return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) hari ini agar Api ${u.streak} harimu terus menyala!` };
+      }
+      if (gap === 2 && u.freezes > 0) {
+        return { displayStreak: u.streak, status: "freeze", msg: `Kamu terlewat 1 hari, tapi 1 Streak Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu saat selesai sesi ini.` };
+      }
+      return { displayStreak: 0, status: "broken", msg: `Api sebelumnya padam karena jeda ${gap} hari. Selesaikan 1 sesi hari ini untuk mulai lagi dari 1.` };
+    }
+
+    function getDueItems(u) {
+      const today = getDateStr(0);
+      return QUESTIONS.filter(q => {
+        const rec = u.srMap[q.id_soal];
+        return rec && rec.nextDueDate <= today;
+      });
+    }
+
+    function getWrongItems(u) {
+      return QUESTIONS.filter(q => {
+        const rec = u.srMap[q.id_soal];
+        return rec && !rec.lastCorrect;
+      });
+    }
+
+    function updateHeader() {
+      const u = getUser();
+      const pills = document.getElementById("headerPills");
+      if (!u) { pills.classList.add("hidden"); return; }
+      pills.classList.remove("hidden");
+      const st = getStreakState(u);
+      const lv = calcLevel(u.totalCorrect);
+      document.getElementById("pillStreak").textContent = `🔥 ${st.displayStreak}`;
+      document.getElementById("pillFreeze").textContent = `🧊 ${u.freezes}`;
+      document.getElementById("pillLevel").textContent = `Lv ${lv.level}`;
+    }
+
+    function hideAllViews() {
+      ["viewOnboard", "viewHome", "viewQuiz", "viewResult", "viewLeaderboard", "viewReview"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function setNavVisible(visible) {
+      document.getElementById("bottomNav").classList.toggle("hidden", !visible);
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+    }
+
+    function renderHome() {
+      const u = getUser();
+      if (!u) {
+        hideAllViews();
+        document.getElementById("viewOnboard").classList.remove("hidden");
+        setNavVisible(false);
+        updateHeader();
+        return;
+      }
+
+      activeTab = "home";
+      hideAllViews();
+      document.getElementById("viewHome").classList.remove("hidden");
+      setNavVisible(true);
+      updateHeader();
+
+      document.getElementById("homeName").textContent = u.name;
+      const st = getStreakState(u);
+      const banner = document.getElementById("streakBanner");
+      banner.textContent = st.msg;
+      banner.className = "feedback " + (st.status === "done" ? "badge-ok" : st.status === "broken" ? "badge-bad" : "badge-warn");
+
+      const acc = u.totalAnswered ? Math.round((u.totalCorrect / u.totalAnswered) * 100) : 0;
+      const due = getDueItems(u);
+      const wrongs = getWrongItems(u);
+      const lv = calcLevel(u.totalCorrect);
+
+      document.getElementById("statAnswered").textContent = u.totalAnswered;
+      document.getElementById("statAcc").textContent = acc + "%";
+      document.getElementById("statDue").textContent = due.length;
+      document.getElementById("levelLabel").textContent = `Level ${lv.level}`;
+      document.getElementById("levelProgText").textContent = `${lv.prog} / 10 benar ke Lv ${lv.level + 1}`;
+      document.getElementById("levelBar").style.width = `${lv.prog * 10}%`;
+
+      const revBtn = document.getElementById("btnStartReview");
+      revBtn.textContent = `Ulang Jawaban Salah (${wrongs.length})`;
+      revBtn.disabled = wrongs.length === 0;
+    }
+
+    function buildDailyQueue(u) {
+      const today = getDateStr(0);
+      const scored = QUESTIONS.map((q, idx) => {
+        const rec = u.srMap[q.id_soal];
+        let priority = 3; // never attempted
+        if (rec) {
+          const isDue = rec.nextDueDate <= today;
+          if (isDue && rec.lastOutcome === "wrong_confident") priority = 0; // miskonsepsi
+          else if (isDue && !rec.lastCorrect) priority = 1;
+          else if (isDue && rec.lastOutcome === "right_unsure") priority = 2;
+          else if (isDue) priority = 4;
+          else priority = 5;
+        }
+        return { q, priority, dueDate: rec ? rec.nextDueDate : "0000-00-00", rand: Math.random(), idx };
+      });
+      scored.sort((a, b) => a.priority - b.priority || a.dueDate.localeCompare(b.dueDate) || a.rand - b.rand);
+      return scored.slice(0, 10).map(x => x.q);
+    }
+
+    function startSession(mode) {
+      const u = getUser();
+      const queue = mode === "review" ? getWrongItems(u) : buildDailyQueue(u);
+      if (queue.length === 0) return;
+      session = {
+        mode,
+        queue,
+        index: 0,
+        selectedOpt: null,
+        selectedConf: null,
+        answered: false,
+        answers: [],
+        streakMsg: ""
+      };
+      hideAllViews();
+      document.getElementById("viewQuiz").classList.remove("hidden");
+      setNavVisible(false);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = session.queue[session.index];
+      const total = session.queue.length;
+      document.getElementById("quizProgress").textContent = `${session.index + 1} / ${total}`;
+      document.getElementById("quizBar").style.width = `${((session.index + 1) / total) * 100}%`;
+      document.getElementById("qId").textContent = q.id_soal;
+      document.getElementById("qSystem").textContent = q.sistem_organ;
+      document.getElementById("qDiff").textContent = q.tingkat_kesulitan;
+      document.getElementById("qText").textContent = q.vignette_soal;
+
+      const optWrap = document.getElementById("qOptions");
+      optWrap.innerHTML = "";
+      q.opsi.forEach((txt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-key">${KEYS[i]}</span><span>${escapeHtml(txt)}</span>`;
+        btn.addEventListener("click", () => {
+          if (session.answered) return;
+          session.selectedOpt = i;
+          optWrap.querySelectorAll(".opt-btn").forEach((el, j) => el.classList.toggle("selected", j === i));
+          syncSubmitBtn();
+        });
+        optWrap.appendChild(btn);
+      });
+
+      document.querySelectorAll(".conf-btn").forEach(btn => {
+        btn.classList.remove("selected");
+        btn.disabled = false;
+      });
+      document.getElementById("confWrap").classList.remove("hidden");
+
+      const fb = document.getElementById("qFeedback");
+      fb.classList.add("hidden");
+      fb.innerHTML = "";
+
+      const subBtn = document.getElementById("btnSubmitAnswer");
+      subBtn.classList.remove("hidden");
+      subBtn.disabled = true;
+
+      const nextBtn = document.getElementById("btnNextQuestion");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = session.index + 1 === total ? "Lihat Hasil →" : "Lanjut →";
+    }
+
+    function syncSubmitBtn() {
+      const btn = document.getElementById("btnSubmitAnswer");
+      btn.disabled = !(session.selectedOpt !== null && session.selectedConf !== null);
+    }
+
+    function submitAnswer() {
+      if (session.answered || session.selectedOpt === null || !session.selectedConf) return;
+      session.answered = true;
+      const u = getUser();
+      const q = session.queue[session.index];
+      const isCorrect = session.selectedOpt === q.kunci;
+      const conf = session.selectedConf;
+
+      let outcome, days, label, cls;
+      if (isCorrect && conf === "yakin") {
+        outcome = "right_confident"; days = 7;
+        label = "✅ Benar & Yakin — dijadwalkan ulang H+7"; cls = "badge-ok";
+      } else if (isCorrect) {
+        outcome = "right_unsure"; days = 2;
+        label = `🟡 Benar tapi ${cap(conf)} — diulang lebih cepat (H+2)`; cls = "badge-warn";
+      } else if (conf === "yakin") {
+        outcome = "wrong_confident"; days = 1;
+        label = "⚠️ Miskonsepsi (Salah & Yakin) — prioritas wajib H+1"; cls = "badge-bad";
+      } else {
+        outcome = "wrong_unsure"; days = 1;
+        label = `❌ Salah & ${cap(conf)} — masuk antrean review H+1`; cls = "badge-bad";
+      }
+
+      // Highlight options
+      document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
+        if (i === q.kunci) el.classList.add("correct");
+        else if (i === session.selectedOpt && !isCorrect) el.classList.add("wrong");
+      });
+      document.querySelectorAll(".conf-btn").forEach(b => b.disabled = true);
+
+      // Update SR & stats
+      const prev = u.srMap[q.id_soal] || { wrongCount: 0, rightCount: 0 };
+      u.srMap[q.id_soal] = {
+        nextDueDate: getDateStr(days),
+        lastOutcome: outcome,
+        confidence: conf,
+        lastCorrect: isCorrect,
+        wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+        rightCount: prev.rightCount + (isCorrect ? 1 : 0)
+      };
+      u.totalAnswered += 1;
+      if (isCorrect) u.totalCorrect += 1;
+      saveStore();
+      updateHeader();
+
+      session.answers.push({ q, selectedOpt: session.selectedOpt, isCorrect, conf, outcome, label });
+
+      const fb = document.getElementById("qFeedback");
+      fb.className = `feedback ${cls}`;
+      fb.innerHTML = `
+        <strong>${escapeHtml(label)}</strong>
+        <p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan)}</p>
+        <div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis)}</div>
+      `;
+      fb.classList.remove("hidden");
+
+      document.getElementById("btnSubmitAnswer").classList.add("hidden");
+      document.getElementById("btnNextQuestion").classList.remove("hidden");
+    }
+
+    function finishSession() {
+      const u = getUser();
+      const today = getDateStr(0);
+      let streakNote = "";
+
+      if (session.mode === "daily") {
+        u.sessions += 1;
+        let incremented = false;
+        if (!u.lastPlayedDate) {
+          u.streak = 1;
+          u.lastPlayedDate = today;
+          incremented = true;
+          streakNote = "🔥 Api hari ke-1 resmi menyala!";
+        } else {
+          const gap = diffDays(u.lastPlayedDate, today);
+          if (gap === 0) {
+            streakNote = "Sesi tambahan selesai! Api hari ini sudah tercatat.";
+          } else if (gap === 1) {
+            u.streak += 1;
+            u.lastPlayedDate = today;
+            incremented = true;
+            streakNote = `🔥 Mantap! Api lanjut ke ${u.streak} hari beruntun.`;
+          } else if (gap === 2 && u.freezes > 0) {
+            u.freezes -= 1;
+            u.streak += 1;
+            u.lastPlayedDate = today;
+            incremented = true;
+            streakNote = `🧊 1 Streak Freeze dipakai! Api ${u.streak} harimu terselamatkan.`;
+          } else {
+            u.streak = 1;
+            u.lastPlayedDate = today;
+            incremented = true;
+            streakNote = "Api dimulai ulang dari hari ke-1. Gas konsisten lagi!";
+          }
+        }
+        if (incremented && u.streak % 7 === 0) {
+          u.freezes += 1;
+          streakNote += ` Bonus +1 Streak Freeze 🧊 tercapai!`;
+        }
+        if (u.streak > u.bestStreak) u.bestStreak = u.streak;
+        saveStore();
+      } else {
+        streakNote = "Sesi ulang jawaban salah selesai! Jadwal review sudah diperbarui.";
+      }
+
+      updateHeader();
+      renderResult(u, streakNote);
+    }
+
+    function renderResult(u, streakNote) {
+      hideAllViews();
+      document.getElementById("viewResult").classList.remove("hidden");
+      setNavVisible(false);
+
+      const total = session.answers.length;
+      const correct = session.answers.filter(a => a.isCorrect).length;
+      const lv = calcLevel(u.totalCorrect);
+
+      // Topic breakdown
+      const byTopic = {};
+      session.answers.forEach(a => {
+        const t = a.q.sistem_organ;
+        if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 };
+        byTopic[t].n += 1;
+        if (a.isCorrect) byTopic[t].ok += 1;
+      });
+      const topicArr = Object.entries(byTopic).map(([name, s]) => ({ name, ok: s.ok, n: s.n, pct: s.ok / s.n }));
+      topicArr.sort((a, b) => b.pct - a.pct || b.ok - a.ok);
+      const strongest = topicArr[0] ? `${topicArr[0].name} (${topicArr[0].ok}/${topicArr[0].n})` : "-";
+      const weakCandidates = topicArr.filter(t => t.pct < 1);
+      const weakest = weakCandidates.length ? weakCandidates[weakCandidates.length - 1].name : "Tidak ada (bersih!)";
+
+      const qCount = { rc: 0, ru: 0, wc: 0, wu: 0 };
+      session.answers.forEach(a => {
+        if (a.outcome === "right_confident") qCount.rc++;
+        else if (a.outcome === "right_unsure") qCount.ru++;
+        else if (a.outcome === "wrong_confident") qCount.wc++;
+        else qCount.wu++;
+      });
+
+      document.getElementById("resDate").textContent = getDateStr(0);
+      document.getElementById("resName").textContent = u.name;
+      document.getElementById("resScore").textContent = `${correct}/${total}`;
+      document.getElementById("resStreak").textContent = `🔥 ${u.streak} hari`;
+      document.getElementById("resLevel").textContent = `Lv ${lv.level}`;
+      document.getElementById("resFreeze").textContent = `🧊 ${u.freezes} freeze`;
+      document.getElementById("resTopics").innerHTML = `Kuat: <strong>${escapeHtml(strongest)}</strong> • Review: <strong>${escapeHtml(weakest)}</strong>`;
+      document.getElementById("resQuad").textContent = `Benar Yakin: ${qCount.rc} | Benar Ragu/Nebak: ${qCount.ru} | Miskonsepsi: ${qCount.wc} | Salah Biasa: ${qCount.wu}`;
+
+      const noteEl = document.getElementById("resNote");
+      noteEl.textContent = streakNote;
+      noteEl.classList.remove("hidden");
+
+      const wrongList = session.answers.filter(a => !a.isCorrect);
+      const wrongCard = document.getElementById("resWrongCard");
+      const wrongWrap = document.getElementById("resWrongList");
+      if (wrongList.length) {
+        wrongCard.classList.remove("hidden");
+        wrongWrap.innerHTML = wrongList.map(a => `
+          <div class="feedback badge-bad" style="margin:0;">
+            <div style="font-size:0.75rem; font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ)} ${a.outcome === "wrong_confident" ? "• MISKONSEPSI" : ""}</div>
+            <p>${escapeHtml(a.q.vignette_soal)}</p>
+            <p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan)}</p>
+          </div>
+        `).join("");
+      } else {
+        wrongCard.classList.add("hidden");
+        wrongWrap.innerHTML = "";
+      }
+
+      session.shareText = [
+        `MedStreak • ${getDateStr(0)}`,
+        `Nama: ${u.name}`,
+        `Skor: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari`,
+        `Kuat: ${strongest}`,
+        `Perlu Review: ${weakest}`,
+        qCount.wc > 0 ? `Miskonsepsi (Salah+Yakin): ${qCount.wc} soal` : `Miskonsepsi: 0`
+      ].join("\n");
+    }
+
+    function renderLeaderboard() {
+      activeTab = "leaderboard";
+      hideAllViews();
+      document.getElementById("viewLeaderboard").classList.remove("hidden");
+      setNavVisible(true);
+      updateHeader();
+
+      const me = store.activeUser;
+      const list = Object.values(store.users).sort((a, b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
+      const wrap = document.getElementById("lbList");
+      if (!list.length) {
+        wrap.innerHTML = `<p class="muted">Belum ada pemain.</p>`;
+        return;
+      }
+      wrap.innerHTML = list.map((u, i) => {
+        const lv = calcLevel(u.totalCorrect);
+        const st = getStreakState(u);
+        return `
+          <div class="lb-row ${u.name === me ? "me" : ""}">
+            <div class="row">
+              <div class="lb-rank">#${i + 1}</div>
+              <div>
+                <div style="font-weight:800;">${escapeHtml(u.name)} ${u.name === me ? "<span style='color:var(--accent);font-size:0.75rem;'>(Kamu)</span>" : ""}</div>
+                <div style="font-size:0.76rem; color:var(--muted);">Lv ${lv.level} • ${u.sessions} sesi • Best ${u.bestStreak}🔥</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;">${u.totalCorrect} benar</div>
+              <div style="font-size:0.76rem; color:#fdba74;">🔥 ${st.displayStreak}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReview() {
+      activeTab = "review";
+      hideAllViews();
+      document.getElementById("viewReview").classList.remove("hidden");
+      setNavVisible(true);
+      updateHeader();
+
+      const u = getUser();
+      const today = getDateStr(0);
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === reviewFilter));
+
+      const items = QUESTIONS.filter(q => {
+        const rec = u.srMap[q.id_soal];
+        if (!rec) return false;
+        if (reviewFilter === "miskonsepsi") return rec.lastOutcome === "wrong_confident";
+        if (reviewFilter === "due") return rec.nextDueDate <= today;
+        return !rec.lastCorrect;
+      });
+
+      const wrap = document.getElementById("reviewList");
+      if (!items.length) {
+        wrap.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Belum ada soal di kategori ini. Gas kerjakan sesi dulu!</p></div>`;
+        return;
+      }
+
+      wrap.innerHTML = items.map(q => {
+        const rec = u.srMap[q.id_soal];
+        const tag = rec.lastOutcome === "wrong_confident" ? "MISKONSEPSI (Salah & Yakin)" : rec.lastCorrect ? "Jadwal Ulang" : `Salah & ${cap(rec.confidence)}`;
+        const cls = rec.lastOutcome === "wrong_confident" ? "badge-bad" : rec.lastCorrect ? "badge-warn" : "badge-bad";
+        return `
+          <div class="card">
+            <div class="meta-tags">
+              <span class="tag tag-id">${escapeHtml(q.id_soal)}</span>
+              <span class="tag">${escapeHtml(q.sistem_organ)}</span>
+              <span class="tag ${cls}">${escapeHtml(tag)}</span>
+            </div>
+            <p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p>
+            <div style="font-size:0.86rem; color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div>
+            <p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan)}</p>
+            <div class="ref-line">Jadwal ulang berikutnya: ${escapeHtml(rec.nextDueDate)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("Teks hasil disalin! Siap paste ke WA."));
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Teks hasil disalin! Siap paste ke WA.");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Screenshot kartu di atas ya.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Events
+    document.getElementById("btnSaveName").addEventListener("click", () => {
+      const val = document.getElementById("inputName").value.trim();
+      if (!val) { showToast("Isi nama panggilan dulu ya."); return; }
+      store.activeUser = val;
+      getUser();
+      saveStore();
+      document.getElementById("inputName").value = "";
+      renderHome();
+    });
+
+    document.getElementById("inputName").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnSaveName").click();
+    });
+
+    document.getElementById("btnSwitchUser").addEventListener("click", () => {
+      hideAllViews();
+      document.getElementById("viewOnboard").classList.remove("hidden");
+      setNavVisible(false);
+    });
+
+    document.getElementById("btnStartDaily").addEventListener("click", () => startSession("daily"));
+    document.getElementById("btnStartReview").addEventListener("click", () => startSession("review"));
+
+    document.getElementById("btnQuitQuiz").addEventListener("click", () => {
+      if (confirm("Keluar dari sesi? Progres soal yang sudah dijawab tetap tersimpan.")) renderHome();
+    });
+
+    document.querySelectorAll(".conf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!session || session.answered) return;
+        session.selectedConf = btn.dataset.conf;
+        document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("selected", b === btn));
+        syncSubmitBtn();
+      });
+    });
+
+    document.getElementById("btnSubmitAnswer").addEventListener("click", submitAnswer);
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (session.index + 1 >= session.queue.length) {
+        finishSession();
+      } else {
+        session.index += 1;
+        session.selectedOpt = null;
+        session.selectedConf = null;
+        session.answered = false;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("btnCopyShare").addEventListener("click", () => {
+      if (session && session.shareText) copyText(session.shareText);
+    });
+
+    document.getElementById("btnBackHome").addEventListener("click", renderHome);
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        if (tab === "home") renderHome();
+        else if (tab === "review") renderReview();
+        else if (tab === "leaderboard") renderLeaderboard();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        reviewFilter = chip.dataset.filter;
+        renderReview();
+      });
+    });
+
+    // Init
+    renderHome();
+  </script>
+</body>
+</html>
