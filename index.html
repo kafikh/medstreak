@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MedStreak</title>
-  <meta name="description" content="Latihan harian & streak UKMPPD dengan confidence rating dan spaced repetition." />
+  <meta name="description" content="Latihan harian & streak UKMPPD dengan confidence rating, spaced repetition, dan simulasi CBT." />
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -32,7 +32,6 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -47,95 +46,33 @@
       margin: 0 auto;
       padding: calc(16px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
     }
-
     .hidden { display: none !important; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-logo { width: 28px; height: 28px; border-radius: 7px; display: block; object-fit: cover; }
-    .brand-text strong { color: var(--fire); font-weight: 800; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+    .brand-text strong { color: var(--fire); }
 
     .status-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .pill { background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
     .pill-fire { color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
     .pill-ice { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
 
     .offline-banner {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fde68a;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      text-align: center;
+      font-size: 0.78rem; font-weight: 700; color: #fde68a;
+      background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(234, 179, 8, 0.4);
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; text-align: center;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .install-card {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .disclaimer {
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .install-card { background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.14)); border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+    .disclaimer { font-size: 0.75rem; color: var(--muted); background: rgba(148, 163, 184, 0.08); border: 1px dashed var(--border); border-radius: 12px; padding: 9px 12px; margin-bottom: 12px; }
 
     h2 { margin: 0 0 8px; font-size: 1.05rem; }
     h3 { margin: 0 0 6px; font-size: 0.95rem; }
     p.muted { color: var(--muted); margin: 4px 0 0; font-size: 0.86rem; }
 
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.985); }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
     .btn-fire { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
@@ -148,24 +85,17 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     input[type="text"], select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      outline: none;
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; outline: none;
     }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
     .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
     .stat-val { font-size: 1.15rem; font-weight: 800; }
     .stat-lbl { font-size: 0.72rem; color: var(--muted); }
 
-    .bar-wrap { background: var(--bg); border-radius: 999px; height: 8px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { background: linear-gradient(90deg, var(--accent), #22c55e); height: 100%; transition: width 0.3s ease; }
+    .bar-wrap { background: var(--bg); border-radius: 999px; height: 8px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { background: linear-gradient(90deg, var(--accent), #22c55e); height: 100%; transition: width 0.25s ease; }
 
     .meta-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border); }
@@ -181,9 +111,7 @@
     .opt-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
     .opt-btn.selected .opt-key { background: var(--accent); color: #082f49; }
     .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
-    .opt-btn.correct .opt-key { background: var(--ok); color: #052e16; }
     .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); }
-    .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
 
     .conf-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
     .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
@@ -194,16 +122,23 @@
     .badge-ok { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
     .badge-warn { background: var(--warn-bg); border-color: rgba(234, 179, 8, 0.45); color: #fef08a; }
     .badge-bad { background: var(--bad-bg); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
-    .feedback p { margin: 6px 0 0; color: var(--text); }
-    .ref-line { font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
 
-    .share-card {
-      background: linear-gradient(145deg, #172554, #0f172a 55%, #431407);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 12px;
+    .cbt-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 10px; }
+    .cbt-num {
+      padding: 6px 0; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 0.75rem; font-weight: 800; cursor: pointer;
     }
+    .cbt-num.done { border-color: rgba(56, 189, 248, 0.6); color: var(--text); }
+    .cbt-num.flag { border-color: var(--warn); color: #fde047; }
+    .cbt-num.cur { background: var(--accent); color: #082f49; border-color: var(--accent); }
+
+    .timer-pill { font-variant-numeric: tabular-nums; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.84rem; }
+    .timer-pill.urgent { border-color: var(--bad); color: #fda4af; }
+
+    .topic-row { margin-bottom: 10px; }
+    .topic-row:last-child { margin-bottom: 0; }
+
+    .share-card { background: linear-gradient(145deg, #172554, #0f172a 55%, #431407); border: 1px solid rgba(249, 115, 22, 0.4); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
     .share-score { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 6px 0; }
 
     .filter-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
@@ -216,10 +151,8 @@
 
     .nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 480px;
-      background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      width: 100%; max-width: 480px; background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr);
       padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); gap: 6px;
     }
     .nav-btn { background: transparent; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; padding: 8px 4px; border-radius: 10px; cursor: pointer; }
@@ -228,8 +161,7 @@
     .toast {
       position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
       background: #1e293b; color: #fff; border: 1px solid var(--accent);
-      padding: 9px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.45); max-width: 90vw; text-align: center;
+      padding: 9px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 99; max-width: 90vw; text-align: center;
     }
   </style>
 </head>
@@ -249,27 +181,15 @@
       </div>
     </div>
 
-    <div id="offlineBanner" class="offline-banner hidden">
-      Mode offline — memakai bank soal tersimpan di perangkat.
-    </div>
+    <div id="offlineBanner" class="offline-banner hidden">Mode offline — memakai bank soal tersimpan di perangkat.</div>
 
-    <section id="viewLoading" class="card">
-      <h2>Memuat MedStreak...</h2>
-      <p class="muted">Mengambil bank soal dari <code>questions.json</code>.</p>
-    </section>
-
-    <section id="viewError" class="card hidden">
-      <h2>Bank soal gagal dimuat</h2>
-      <p class="muted" id="errorMsg"></p>
-      <div class="stack" style="margin-top: 12px;">
-        <button id="btnRetryLoad" class="btn btn-primary">Coba Lagi</button>
-      </div>
-    </section>
+    <section id="viewLoading" class="card"><h2>Memuat MedStreak...</h2></section>
+    <section id="viewError" class="card hidden"><h2>Gagal memuat soal</h2><p class="muted" id="errorMsg"></p><button id="btnRetryLoad" class="btn btn-primary" style="margin-top:12px;">Coba Lagi</button></section>
 
     <section id="viewOnboard" class="card hidden">
       <h2>Selamat datang di MedStreak</h2>
-      <p class="muted">Masukkan nama panggilanmu untuk menyimpan Api, jadwal review, dan peringkat lokal di perangkat ini.</p>
-      <div class="stack" style="margin-top: 12px;">
+      <p class="muted">Masukkan nama panggilanmu.</p>
+      <div class="stack" style="margin-top:12px;">
         <input id="inputName" type="text" maxlength="24" placeholder="Contoh: Kafi" />
         <button id="btnSaveName" class="btn btn-primary">Mulai Belajar</button>
       </div>
@@ -278,66 +198,68 @@
     <section id="viewHome" class="hidden">
       <div id="installCard" class="install-card hidden">
         <div class="row-between">
-          <div>
-            <div style="font-size:0.86rem; font-weight:800;">Pasang MedStreak di HP</div>
-            <div style="font-size:0.75rem; color:#cbd5e1;">Buka langsung dari layar utama & bisa dipakai offline.</div>
-          </div>
+          <div><div style="font-size:0.86rem;font-weight:800;">Pasang MedStreak di HP</div><div style="font-size:0.75rem;color:#cbd5e1;">Buka dari layar utama & offline.</div></div>
           <button id="btnInstallPwa" class="btn btn-primary btn-sm">Pasang</button>
         </div>
       </div>
-
-      <div id="iosInstallTip" class="disclaimer hidden" style="border-style:solid; border-color:rgba(56,189,248,0.35); color:#bae6fd;">
-        📱 <strong>iPhone:</strong> ketuk ikon <strong>Bagikan (Share)</strong> di Safari → <strong>Tambahkan ke Layar Utama</strong> agar jadi ikon aplikasi.
+      <div id="iosInstallTip" class="disclaimer hidden" style="border-style:solid;border-color:rgba(56,189,248,0.35);color:#bae6fd;">
+        📱 <strong>iPhone:</strong> Bagikan (Share) → <strong>Tambahkan ke Layar Utama</strong>.
       </div>
-
-      <div class="disclaimer">
-        ⚠️ <strong>Disclaimer:</strong> MedStreak hanya untuk latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis.
-      </div>
+      <div class="disclaimer">⚠️ Latihan belajar UKMPPD, bukan alat diagnosis/terapi klinis.</div>
 
       <div class="card">
         <div class="row-between">
-          <div>
-            <div style="font-size:0.78rem; color:var(--muted);">Pemain aktif</div>
-            <h2 id="homeName" style="margin:0;">-</h2>
-          </div>
-          <button id="btnSwitchUser" class="btn btn-secondary btn-sm">Ganti Pemain</button>
+          <div><div style="font-size:0.78rem;color:var(--muted);">Pemain aktif</div><h2 id="homeName" style="margin:0;">-</h2></div>
+          <button id="btnSwitchUser" class="btn btn-secondary btn-sm">Ganti</button>
         </div>
-
         <div id="streakBanner" class="feedback badge-warn" style="margin-top:12px;"></div>
-
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-val" id="statAnswered">0</div><div class="stat-lbl">Total Jawab</div></div>
           <div class="stat-box"><div class="stat-val" id="statAcc">0%</div><div class="stat-lbl">Akurasi</div></div>
           <div class="stat-box"><div class="stat-val" id="statDue">0</div><div class="stat-lbl">Perlu Ulang</div></div>
         </div>
-
-        <div class="row-between" style="font-size:0.78rem; color:var(--muted);">
-          <span id="levelLabel">Level 1</span>
-          <span id="levelProgText">0 / 10 benar</span>
+        <div class="row-between" style="font-size:0.78rem;color:var(--muted);">
+          <span id="levelLabel">Level 1</span><span id="levelProgText">0 / 10 benar</span>
         </div>
         <div class="bar-wrap"><div id="levelBar" class="bar-fill" style="width:0%"></div></div>
       </div>
 
       <div class="card stack">
         <button id="btnStartDaily" class="btn btn-fire">🔥 Mulai Sesi 10 Soal</button>
+        <div class="grid-2">
+          <button id="btnStartCbt20" class="btn btn-primary">⏱️ CBT 20 Soal (20m)</button>
+          <button id="btnStartCbt50" class="btn btn-secondary">⏱️ CBT 50 Soal (50m)</button>
+        </div>
         <button id="btnStartReview" class="btn btn-secondary">Ulang Jawaban Salah (0)</button>
-
-        <div style="padding-top:6px; border-top:1px solid var(--border); margin-top:4px;">
-          <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:6px;">Latihan per Sistem Organ</div>
+        <div style="padding-top:6px;border-top:1px solid var(--border);margin-top:4px;">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;">Latihan per Sistem Organ</div>
           <div class="row">
             <select id="selectSystem"></select>
             <button id="btnStartTopic" class="btn btn-primary btn-sm" style="white-space:nowrap;">Gas 10</button>
           </div>
         </div>
-
         <p class="muted" id="bankInfo" style="text-align:center;"></p>
+      </div>
+
+      <div class="card">
+        <h3>Analitik Sistem Organ</h3>
+        <p class="muted" style="margin-bottom:10px;">Akurasi kumulatif dari jawaban yang sudah tercatat.</p>
+        <div id="topicAnalytics"></div>
       </div>
     </section>
 
     <section id="viewQuiz" class="hidden">
       <div class="row-between" style="margin-bottom:10px;">
         <button id="btnQuitQuiz" class="btn btn-secondary btn-sm">← Keluar</button>
-        <div style="font-weight:800; font-size:0.9rem;" id="quizProgress">1 / 10</div>
+        <div style="font-weight:800;font-size:0.9rem;" id="quizProgress">1 / 10</div>
+        <div id="cbtTimer" class="timer-pill hidden">20:00</div>
+      </div>
+      <div id="cbtNavWrap" class="hidden">
+        <div id="cbtGrid" class="cbt-grid"></div>
+        <div class="row-between" style="margin-bottom:10px;">
+          <button id="btnFlagQuestion" class="btn btn-secondary btn-sm">🚩 Tandai Ragu</button>
+          <button id="btnSubmitCbt" class="btn btn-fire btn-sm">Kumpulkan CBT</button>
+        </div>
       </div>
       <div class="bar-wrap" style="margin-bottom:12px;"><div id="quizBar" class="bar-fill" style="width:10%"></div></div>
 
@@ -347,12 +269,11 @@
           <span class="tag" id="qSystem">-</span>
           <span class="tag" id="qDiff">-</span>
         </div>
-
         <p class="vignette" id="qText"></p>
         <div id="qOptions" class="stack"></div>
 
         <div class="conf-wrap" id="confWrap">
-          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">Seberapa yakin kamu?</div>
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:700;">Seberapa yakin kamu?</div>
           <div class="conf-grid">
             <button class="conf-btn" data-conf="yakin">Yakin</button>
             <button class="conf-btn" data-conf="ragu">Ragu</button>
@@ -361,7 +282,6 @@
         </div>
 
         <div id="qFeedback" class="feedback hidden"></div>
-
         <div style="margin-top:12px;">
           <button id="btnSubmitAnswer" class="btn btn-primary" disabled>Cek Jawaban</button>
           <button id="btnNextQuestion" class="btn btn-primary hidden">Lanjut →</button>
@@ -372,22 +292,20 @@
     <section id="viewResult" class="hidden">
       <div class="share-card">
         <div class="row-between">
-          <span style="font-size:0.78rem; font-weight:800; letter-spacing:0.06em; color:#fdba74;" id="resBadge">MEDSTREAK • UKMPPD</span>
-          <span style="font-size:0.78rem; color:#cbd5e1;" id="resDate"></span>
+          <span style="font-size:0.78rem;font-weight:800;letter-spacing:0.06em;color:#fdba74;" id="resBadge">MEDSTREAK</span>
+          <span style="font-size:0.78rem;color:#cbd5e1;" id="resDate"></span>
         </div>
-        <div style="margin-top:10px; font-size:0.95rem; font-weight:700;" id="resName">-</div>
+        <div style="margin-top:10px;font-size:0.95rem;font-weight:700;" id="resName">-</div>
         <div class="share-score" id="resScore">0/10</div>
         <div class="meta-tags" style="margin:8px 0;">
           <span class="tag" id="resStreak">🔥 0 hari</span>
           <span class="tag" id="resLevel">Lv 1</span>
           <span class="tag" id="resFreeze">🧊 0 freeze</span>
         </div>
-        <div id="resTopics" style="font-size:0.82rem; color:#e2e8f0; margin-top:8px;"></div>
-        <div id="resQuad" style="font-size:0.76rem; color:#cbd5e1; margin-top:6px;"></div>
+        <div id="resTopics" style="font-size:0.82rem;color:#e2e8f0;margin-top:8px;"></div>
+        <div id="resQuad" style="font-size:0.76rem;color:#cbd5e1;margin-top:6px;"></div>
       </div>
-
       <div id="resNote" class="feedback badge-ok hidden" style="margin-bottom:12px;"></div>
-
       <div class="stack" style="margin-bottom:12px;">
         <div class="grid-2">
           <button id="btnCopyShare" class="btn btn-fire">📋 Salin Teks WA</button>
@@ -396,7 +314,6 @@
         <button id="btnCopyChallenge" class="btn btn-secondary">⚔️ Salin Link Tantangan Paket Ini</button>
         <button id="btnBackHome" class="btn btn-primary">Kembali ke Beranda</button>
       </div>
-
       <div id="resWrongCard" class="card hidden">
         <h3>Ringkasan Jawaban Salah Sesi Ini</h3>
         <div id="resWrongList" class="stack" style="margin-top:8px;"></div>
@@ -412,10 +329,7 @@
     </section>
 
     <section id="viewReview" class="hidden">
-      <div class="card">
-        <h2>Antrean Review & Miskonsepsi</h2>
-        <p class="muted">Fokus nomor satu: soal <strong>Salah + Yakin</strong>.</p>
-      </div>
+      <div class="card"><h2>Antrean Review & Miskonsepsi</h2><p class="muted">Fokus: <strong>Salah + Yakin</strong>.</p></div>
       <div class="filter-row">
         <button class="chip active" data-filter="all">Semua Salah</button>
         <button class="chip" data-filter="miskonsepsi">Miskonsepsi</button>
@@ -436,154 +350,90 @@
     const QUESTIONS_CACHE_KEY = "medstreak_questions_cache_v1";
     const KEYS = ["A", "B", "C", "D", "E"];
 
-    let QUESTIONS = [];
-    let questionsSource = "";
-    let store = loadStore();
-    let activeTab = "home";
-    let reviewFilter = "all";
-    let session = null;
-    let deferredInstallPrompt = null;
-    let pendingChallengeIds = null;
+    let QUESTIONS = [], questionsSource = "", store = loadStore(), activeTab = "home", reviewFilter = "all";
+    let session = null, deferredInstallPrompt = null, pendingChallengeIds = null, cbtTimerId = null;
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
-    }
+    const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 
     function getDateStr(offsetDays = 0) {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() + offsetDays);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     }
-
-    function diffDays(aStr, bStr) {
-      return Math.round((new Date(bStr + "T00:00:00") - new Date(aStr + "T00:00:00")) / 86400000);
-    }
-
-    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; }
+    const diffDays = (a, b) => Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00")) / 86400000);
 
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
-    function isStandalone() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    }
-
-    function isIosSafari() {
+    const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIosSafari = () => {
       const ua = navigator.userAgent || "";
-      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      return isIos && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-    }
+      return (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
+        /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    };
 
     function updateOnlineUI() { document.getElementById("offlineBanner").classList.toggle("hidden", navigator.onLine); }
     function updateInstallUI() {
-      const installed = isStandalone();
-      document.getElementById("installCard").classList.toggle("hidden", installed || !deferredInstallPrompt);
-      document.getElementById("iosInstallTip").classList.toggle("hidden", installed || !isIosSafari());
+      const inst = isStandalone();
+      document.getElementById("installCard").classList.toggle("hidden", inst || !deferredInstallPrompt);
+      document.getElementById("iosInstallTip").classList.toggle("hidden", inst || !isIosSafari());
     }
 
-    function loadStore() {
-      try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
-      return { activeUser: "", users: {} };
-    }
-
-    function saveStore() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { showToast("Gagal menyimpan data."); }
-    }
+    function loadStore() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { activeUser: "", users: {} }; } catch(e) { return { activeUser: "", users: {} }; } }
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) { showToast("Gagal simpan data."); } }
 
     function getUser() {
       if (!store.activeUser) return null;
       if (!store.users[store.activeUser]) {
-        store.users[store.activeUser] = {
-          name: store.activeUser, streak: 0, bestStreak: 0, freezes: 0,
-          lastPlayedDate: null, totalAnswered: 0, totalCorrect: 0, sessions: 0, srMap: {}
-        };
+        store.users[store.activeUser] = { name: store.activeUser, streak: 0, bestStreak: 0, freezes: 0, lastPlayedDate: null, totalAnswered: 0, totalCorrect: 0, sessions: 0, srMap: {}, topicStats: {} };
       }
-      return store.users[store.activeUser];
+      const u = store.users[store.activeUser];
+      if (!u.topicStats) u.topicStats = {};
+      return u;
     }
 
-    function isValidQuestion(q) {
-      return q && typeof q.id_soal === "string" && q.id_soal.trim() !== "" &&
-        typeof q.vignette_soal === "string" && q.vignette_soal.trim() !== "" &&
-        Array.isArray(q.opsi) && q.opsi.length === 5 &&
-        Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4;
-    }
+    const isValidQuestion = q => q && typeof q.id_soal === "string" && q.id_soal.trim() && typeof q.vignette_soal === "string" && q.vignette_soal.trim() && Array.isArray(q.opsi) && q.opsi.length === 5 && Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci <= 4;
 
     async function loadQuestions() {
       try {
         const res = await fetch("./questions.json", { cache: "no-cache" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Format questions.json harus berupa array.");
-        const valid = data.filter(isValidQuestion);
+        const valid = Array.isArray(data) ? data.filter(isValidQuestion) : [];
         if (!valid.length) throw new Error("Tidak ada soal valid.");
-        QUESTIONS = valid;
-        questionsSource = "live";
-        try { localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid)); } catch (e) {}
-        return { ok: true, count: valid.length, skipped: data.length - valid.length };
+        QUESTIONS = valid; questionsSource = "live";
+        try { localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(valid)); } catch(e) {}
+        return { ok: true };
       } catch (err) {
         try {
           const cached = JSON.parse(localStorage.getItem(QUESTIONS_CACHE_KEY) || "null");
-          if (Array.isArray(cached) && cached.length) {
-            const validCached = cached.filter(isValidQuestion);
-            if (validCached.length) {
-              QUESTIONS = validCached;
-              questionsSource = "cache";
-              return { ok: true, count: validCached.length, offlineFallback: true };
-            }
-          }
-        } catch (e) {}
-        return { ok: false, error: err && err.message ? err.message : String(err) };
+          const valid = Array.isArray(cached) ? cached.filter(isValidQuestion) : [];
+          if (valid.length) { QUESTIONS = valid; questionsSource = "cache"; return { ok: true }; }
+        } catch(e) {}
+        return { ok: false, error: err.message };
       }
     }
 
     function parseChallengeParam() {
-      const params = new URLSearchParams(location.search);
-      const raw = params.get("paket");
+      const raw = new URLSearchParams(location.search).get("paket");
       if (!raw) return null;
       const ids = raw.split(",").map(s => s.trim()).filter(Boolean).slice(0, 20);
       return ids.length ? ids : null;
     }
 
-    function calcLevel(totalCorrect) {
-      return { level: Math.floor(totalCorrect / 10) + 1, prog: totalCorrect % 10 };
-    }
+    const calcLevel = c => ({ level: Math.floor(c / 10) + 1, prog: c % 10 });
 
     function getStreakState(u) {
       const today = getDateStr(0);
-      if (!u.lastPlayedDate) return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini untuk menyalakan Api 🔥" };
+      if (!u.lastPlayedDate) return { displayStreak: 0, status: "new", msg: "Belum ada Api. Selesaikan 1 sesi 10 soal hari ini." };
       const gap = diffDays(u.lastPlayedDate, today);
-      if (gap === 0) return { displayStreak: u.streak, status: "done", msg: `Api hari ini sudah aman! 🔥 (${u.streak} hari beruntun)` };
-      if (gap === 1) return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) hari ini agar Api ${u.streak} harimu terus menyala!` };
-      if (gap === 2 && u.freezes > 0) return { displayStreak: u.streak, status: "freeze", msg: `1 Streak Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu saat selesai sesi ini.` };
-      return { displayStreak: 0, status: "broken", msg: `Api sebelumnya padam karena jeda ${gap} hari. Selesaikan 1 sesi hari ini untuk mulai lagi dari 1.` };
-    }
-
-    function getDueItems(u) {
-      const today = getDateStr(0);
-      return QUESTIONS.filter(q => u.srMap[q.id_soal] && u.srMap[q.id_soal].nextDueDate <= today);
-    }
-
-    function getWrongItems(u) {
-      return QUESTIONS.filter(q => u.srMap[q.id_soal] && !u.srMap[q.id_soal].lastCorrect);
-    }
-
-    function populateSystemSelect() {
-      const sel = document.getElementById("selectSystem");
-      const counts = {};
-      QUESTIONS.forEach(q => {
-        const s = q.sistem_organ || "Umum";
-        counts[s] = (counts[s] || 0) + 1;
-      });
-      const systems = Object.keys(counts).sort();
-      sel.innerHTML = systems.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join("");
+      if (gap === 0) return { displayStreak: u.streak, status: "done", msg: `Api hari ini aman! 🔥 (${u.streak} hari)` };
+      if (gap === 1) return { displayStreak: u.streak, status: "pending", msg: `Main 1 sesi (10 soal) agar Api ${u.streak} harimu tetap nyala.` };
+      if (gap === 2 && u.freezes > 0) return { displayStreak: u.streak, status: "freeze", msg: `1 Freeze 🧊 siap menyelamatkan Api ${u.streak} harimu.` };
+      return { displayStreak: 0, status: "broken", msg: `Api padam (jeda ${gap} hari). Mulai lagi dari 1.` };
     }
 
     function updateHeader() {
@@ -591,132 +441,152 @@
       const pills = document.getElementById("headerPills");
       if (!u) { pills.classList.add("hidden"); return; }
       pills.classList.remove("hidden");
-      const st = getStreakState(u);
-      const lv = calcLevel(u.totalCorrect);
+      const st = getStreakState(u), lv = calcLevel(u.totalCorrect);
       document.getElementById("pillStreak").textContent = `🔥 ${st.displayStreak}`;
       document.getElementById("pillFreeze").textContent = `🧊 ${u.freezes}`;
       document.getElementById("pillLevel").textContent = `Lv ${lv.level}`;
     }
 
     function hideAllViews() {
-      ["viewLoading", "viewError", "viewOnboard", "viewHome", "viewQuiz", "viewResult", "viewLeaderboard", "viewReview"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
+      ["viewLoading","viewError","viewOnboard","viewHome","viewQuiz","viewResult","viewLeaderboard","viewReview"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    }
+    function setNavVisible(vis) {
+      document.getElementById("bottomNav").classList.toggle("hidden", !vis);
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
     }
 
-    function setNavVisible(visible) {
-      document.getElementById("bottomNav").classList.toggle("hidden", !visible);
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+    function renderTopicAnalytics(u) {
+      const wrap = document.getElementById("topicAnalytics");
+      const entries = Object.entries(u.topicStats || {}).filter(([, s]) => s.n > 0);
+      if (!entries.length) { wrap.innerHTML = `<p class="muted">Belum ada data per sistem organ.</p>`; return; }
+      entries.sort((a, b) => (a[1].ok / a[1].n) - (b[1].ok / b[1].n));
+      wrap.innerHTML = entries.slice(0, 8).map(([name, s]) => {
+        const pct = Math.round((s.ok / s.n) * 100);
+        return `<div class="topic-row"><div class="row-between" style="font-size:0.8rem;"><span>${escapeHtml(name)}</span><strong>${pct}% (${s.ok}/${s.n})</strong></div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join("");
     }
 
     function renderHome() {
+      clearInterval(cbtTimerId);
       const u = getUser();
-      if (!u) {
-        hideAllViews();
-        document.getElementById("viewOnboard").classList.remove("hidden");
-        setNavVisible(false);
-        updateHeader();
-        return;
-      }
+      if (!u) { hideAllViews(); document.getElementById("viewOnboard").classList.remove("hidden"); setNavVisible(false); updateHeader(); return; }
+      activeTab = "home"; hideAllViews(); document.getElementById("viewHome").classList.remove("hidden"); setNavVisible(true); updateHeader(); updateInstallUI();
 
-      activeTab = "home";
-      hideAllViews();
-      document.getElementById("viewHome").classList.remove("hidden");
-      setNavVisible(true);
-      updateHeader();
-      updateInstallUI();
-      populateSystemSelect();
+      const counts = {};
+      QUESTIONS.forEach(q => { const s = q.sistem_organ || "Umum"; counts[s] = (counts[s] || 0) + 1; });
+      document.getElementById("selectSystem").innerHTML = Object.keys(counts).sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join("");
 
       document.getElementById("homeName").textContent = u.name;
-      const st = getStreakState(u);
-      const banner = document.getElementById("streakBanner");
+      const st = getStreakState(u), banner = document.getElementById("streakBanner");
       banner.textContent = st.msg;
       banner.className = "feedback " + (st.status === "done" ? "badge-ok" : st.status === "broken" ? "badge-bad" : "badge-warn");
 
-      const acc = u.totalAnswered ? Math.round((u.totalCorrect / u.totalAnswered) * 100) : 0;
-      const due = getDueItems(u);
-      const wrongs = getWrongItems(u);
+      const today = getDateStr(0);
+      const due = QUESTIONS.filter(q => u.srMap[q.id_soal] && u.srMap[q.id_soal].nextDueDate <= today).length;
+      const wrongs = QUESTIONS.filter(q => u.srMap[q.id_soal] && !u.srMap[q.id_soal].lastCorrect).length;
       const lv = calcLevel(u.totalCorrect);
 
       document.getElementById("statAnswered").textContent = u.totalAnswered;
-      document.getElementById("statAcc").textContent = acc + "%";
-      document.getElementById("statDue").textContent = due.length;
+      document.getElementById("statAcc").textContent = (u.totalAnswered ? Math.round((u.totalCorrect / u.totalAnswered) * 100) : 0) + "%";
+      document.getElementById("statDue").textContent = due;
       document.getElementById("levelLabel").textContent = `Level ${lv.level}`;
       document.getElementById("levelProgText").textContent = `${lv.prog} / 10 benar ke Lv ${lv.level + 1}`;
       document.getElementById("levelBar").style.width = `${lv.prog * 10}%`;
 
-      document.getElementById("btnStartDaily").disabled = QUESTIONS.length === 0;
-      const revBtn = document.getElementById("btnStartReview");
-      revBtn.textContent = `Ulang Jawaban Salah (${wrongs.length})`;
-      revBtn.disabled = wrongs.length === 0;
-      document.getElementById("btnStartTopic").disabled = QUESTIONS.length === 0;
-
-      const srcLabel = questionsSource === "cache" ? " (cache offline)" : "";
-      document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal${srcLabel}`;
+      document.getElementById("btnStartDaily").disabled = !QUESTIONS.length;
+      document.getElementById("btnStartCbt20").disabled = !QUESTIONS.length;
+      document.getElementById("btnStartCbt50").disabled = !QUESTIONS.length;
+      const rev = document.getElementById("btnStartReview");
+      rev.textContent = `Ulang Jawaban Salah (${wrongs})`; rev.disabled = !wrongs;
+      document.getElementById("bankInfo").textContent = `Bank soal aktif: ${QUESTIONS.length} soal${questionsSource === "cache" ? " (cache offline)" : ""}`;
+      renderTopicAnalytics(u);
     }
 
-    function buildDailyQueue(u) {
+    function buildQueue(u, count, systemFilter = null) {
+      const pool = systemFilter ? QUESTIONS.filter(q => (q.sistem_organ || "Umum") === systemFilter) : QUESTIONS;
       const today = getDateStr(0);
-      const scored = QUESTIONS.map((q, idx) => {
+      const scored = pool.map(q => {
         const rec = u.srMap[q.id_soal];
-        let priority = 3;
+        let p = 3;
         if (rec) {
-          const isDue = rec.nextDueDate <= today;
-          if (isDue && rec.lastOutcome === "wrong_confident") priority = 0;
-          else if (isDue && !rec.lastCorrect) priority = 1;
-          else if (isDue && rec.lastOutcome === "right_unsure") priority = 2;
-          else if (isDue) priority = 4;
-          else priority = 5;
+          const due = rec.nextDueDate <= today;
+          if (due && rec.lastOutcome === "wrong_confident") p = 0;
+          else if (due && !rec.lastCorrect) p = 1;
+          else if (due && rec.lastOutcome === "right_unsure") p = 2;
+          else if (due) p = 4; else p = 5;
         }
-        return { q, priority, dueDate: rec ? rec.nextDueDate : "0000-00-00", rand: Math.random(), idx };
+        return { q, p, r: Math.random() };
       });
-      scored.sort((a, b) => a.priority - b.priority || a.dueDate.localeCompare(b.dueDate) || a.rand - b.rand);
-      return scored.slice(0, 10).map(x => x.q);
+      scored.sort((a, b) => a.p - b.p || a.r - b.r);
+      return scored.slice(0, Math.min(count, scored.length)).map(x => x.q);
     }
 
     function startSession(mode, opts = {}) {
       const u = getUser();
-      let queue = [];
-      let label = "HARIAN";
+      let queue = [], label = "HARIAN", isCbt = false, secondsLeft = 0;
 
       if (mode === "challenge" && Array.isArray(opts.ids)) {
         const map = Object.fromEntries(QUESTIONS.map(q => [q.id_soal, q]));
         queue = opts.ids.map(id => map[id]).filter(Boolean);
         label = "TANTANGAN";
-        if (!queue.length) {
-          showToast("Paket tantangan tidak cocok dengan bank soal saat ini.");
-          queue = buildDailyQueue(u);
-          mode = "daily";
-          label = "HARIAN";
-        }
-      } else if (mode === "topic" && opts.system) {
-        const pool = QUESTIONS.filter(q => (q.sistem_organ || "Umum") === opts.system).slice();
-        pool.sort(() => Math.random() - 0.5);
-        queue = pool.slice(0, 10);
-        label = opts.system.toUpperCase();
+        if (!queue.length) { queue = buildQueue(u, 10); mode = "daily"; }
+      } else if (mode === "cbt") {
+        const n = opts.count || 20;
+        queue = buildQueue(u, n);
+        label = `CBT ${queue.length}`; isCbt = true; secondsLeft = queue.length * 60;
+      } else if (mode === "topic") {
+        queue = buildQueue(u, 10, opts.system); label = (opts.system || "TOPIK").toUpperCase();
       } else if (mode === "review") {
-        queue = getWrongItems(u);
+        queue = QUESTIONS.filter(q => u.srMap[q.id_soal] && !u.srMap[q.id_soal].lastCorrect);
         label = "REVIEW SALAH";
       } else {
-        queue = buildDailyQueue(u);
-        label = "HARIAN";
+        queue = buildQueue(u, 10);
       }
-
       if (!queue.length) return;
+
       session = {
-        mode, label, queue, index: 0,
-        selectedOpt: null, selectedConf: null, answered: false,
-        answers: [], shareText: "", shareMeta: null
+        mode, isCbt, label, queue, index: 0,
+        drafts: queue.map(() => ({ opt: null, conf: null, flag: false })),
+        answered: false, answers: [], secondsLeft, shareText: "", shareMeta: null
       };
-      hideAllViews();
-      document.getElementById("viewQuiz").classList.remove("hidden");
-      setNavVisible(false);
+
+      hideAllViews(); document.getElementById("viewQuiz").classList.remove("hidden"); setNavVisible(false);
+      document.getElementById("cbtNavWrap").classList.toggle("hidden", !isCbt);
+      document.getElementById("cbtTimer").classList.toggle("hidden", !isCbt);
+
+      clearInterval(cbtTimerId);
+      if (isCbt) {
+        updateTimerText();
+        cbtTimerId = setInterval(() => {
+          session.secondsLeft -= 1;
+          updateTimerText();
+          if (session.secondsLeft <= 0) { clearInterval(cbtTimerId); showToast("Waktu CBT habis!"); finalizeCbtSession(); }
+        }, 1000);
+      }
       renderQuestion();
     }
 
+    function updateTimerText() {
+      const el = document.getElementById("cbtTimer");
+      const s = Math.max(0, session.secondsLeft);
+      el.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+      el.classList.toggle("urgent", s <= 60);
+    }
+
+    function renderCbtGrid() {
+      const g = document.getElementById("cbtGrid");
+      g.innerHTML = session.drafts.map((d, i) => {
+        const cls = ["cbt-num"];
+        if (d.opt !== null) cls.push("done");
+        if (d.flag) cls.push("flag");
+        if (i === session.index) cls.push("cur");
+        return `<button class="${cls.join(" ")}" data-idx="${i}">${i+1}</button>`;
+      }).join("");
+      g.querySelectorAll(".cbt-num").forEach(b => b.addEventListener("click", () => { session.index = Number(b.dataset.idx); renderQuestion(); }));
+    }
+
     function renderQuestion() {
-      const q = session.queue[session.index];
-      const total = session.queue.length;
+      const q = session.queue[session.index], total = session.queue.length;
       document.getElementById("quizProgress").textContent = `${session.index + 1} / ${total}`;
       document.getElementById("quizBar").style.width = `${((session.index + 1) / total) * 100}%`;
       document.getElementById("qId").textContent = q.id_soal;
@@ -725,133 +595,137 @@
       document.getElementById("qText").textContent = q.vignette_soal;
 
       const optWrap = document.getElementById("qOptions");
+      const draft = session.isCbt ? session.drafts[session.index] : { opt: null, conf: null, flag: false };
+
       optWrap.innerHTML = "";
       q.opsi.forEach((txt, i) => {
         const btn = document.createElement("button");
-        btn.className = "opt-btn";
+        btn.className = "opt-btn" + (session.isCbt && draft.opt === i ? " selected" : "");
         btn.innerHTML = `<span class="opt-key">${KEYS[i]}</span><span>${escapeHtml(txt)}</span>`;
         btn.addEventListener("click", () => {
-          if (session.answered) return;
-          session.selectedOpt = i;
+          if (!session.isCbt && session.answered) return;
+          draft.opt = i;
           optWrap.querySelectorAll(".opt-btn").forEach((el, j) => el.classList.toggle("selected", j === i));
-          syncSubmitBtn();
+          if (session.isCbt) renderCbtGrid();
+          else syncSubmitBtn();
         });
         optWrap.appendChild(btn);
       });
 
-      document.querySelectorAll(".conf-btn").forEach(btn => { btn.classList.remove("selected"); btn.disabled = false; });
-      document.getElementById("confWrap").classList.remove("hidden");
+      document.getElementById("confWrap").classList.toggle("hidden", session.isCbt);
+      document.querySelectorAll(".conf-btn").forEach(b => { b.classList.remove("selected"); b.disabled = false; });
+
       document.getElementById("qFeedback").classList.add("hidden");
-      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
-      document.getElementById("btnSubmitAnswer").disabled = true;
+      const subBtn = document.getElementById("btnSubmitAnswer");
       const nextBtn = document.getElementById("btnNextQuestion");
-      nextBtn.classList.add("hidden");
-      nextBtn.textContent = session.index + 1 === total ? "Lihat Hasil →" : "Lanjut →";
+
+      if (session.isCbt) {
+        renderCbtGrid();
+        subBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = session.index + 1 === total ? "Kumpulkan CBT" : "Simpan & Lanjut →";
+      } else {
+        session.answered = false;
+        subBtn.classList.remove("hidden"); subBtn.disabled = true;
+        nextBtn.classList.add("hidden");
+        nextBtn.textContent = session.index + 1 === total ? "Lihat Hasil →" : "Lanjut →";
+      }
     }
 
     function syncSubmitBtn() {
-      document.getElementById("btnSubmitAnswer").disabled = !(session.selectedOpt !== null && session.selectedConf !== null);
+      const d = session.drafts[session.index];
+      document.getElementById("btnSubmitAnswer").disabled = !(d.opt !== null && d.conf !== null);
     }
 
-    function submitAnswer() {
-      if (session.answered || session.selectedOpt === null || !session.selectedConf) return;
-      session.answered = true;
-      const u = getUser();
-      const q = session.queue[session.index];
-      const isCorrect = session.selectedOpt === q.kunci;
-      const conf = session.selectedConf;
-
+    function recordAnswer(u, q, opt, conf) {
+      const isCorrect = opt === q.kunci;
+      const c = conf || "ragu";
       let outcome, days, label, cls;
-      if (isCorrect && conf === "yakin") { outcome = "right_confident"; days = 7; label = "✅ Benar & Yakin — dijadwalkan ulang H+7"; cls = "badge-ok"; }
-      else if (isCorrect) { outcome = "right_unsure"; days = 2; label = `🟡 Benar tapi ${cap(conf)} — diulang lebih cepat (H+2)`; cls = "badge-warn"; }
-      else if (conf === "yakin") { outcome = "wrong_confident"; days = 1; label = "⚠️ Miskonsepsi (Salah & Yakin) — prioritas wajib H+1"; cls = "badge-bad"; }
-      else { outcome = "wrong_unsure"; days = 1; label = `❌ Salah & ${cap(conf)} — masuk antrean review H+1`; cls = "badge-bad"; }
-
-      document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
-        if (i === q.kunci) el.classList.add("correct");
-        else if (i === session.selectedOpt && !isCorrect) el.classList.add("wrong");
-      });
-      document.querySelectorAll(".conf-btn").forEach(b => b.disabled = true);
+      if (isCorrect && c === "yakin") { outcome="right_confident"; days=7; label="✅ Benar & Yakin (H+7)"; cls="badge-ok"; }
+      else if (isCorrect) { outcome="right_unsure"; days=2; label=`🟡 Benar tapi ${cap(c)} (H+2)`; cls="badge-warn"; }
+      else if (c === "yakin") { outcome="wrong_confident"; days=1; label="⚠️ Miskonsepsi — Salah & Yakin (H+1)"; cls="badge-bad"; }
+      else { outcome="wrong_unsure"; days=1; label=`❌ Salah & ${cap(c)} (H+1)`; cls="badge-bad"; }
 
       const prev = u.srMap[q.id_soal] || { wrongCount: 0, rightCount: 0 };
       u.srMap[q.id_soal] = {
-        nextDueDate: getDateStr(days), lastOutcome: outcome, confidence: conf, lastCorrect: isCorrect,
+        nextDueDate: getDateStr(days), lastOutcome: outcome, confidence: c, lastCorrect: isCorrect,
         wrongCount: prev.wrongCount + (isCorrect ? 0 : 1), rightCount: prev.rightCount + (isCorrect ? 1 : 0)
       };
-      u.totalAnswered += 1;
-      if (isCorrect) u.totalCorrect += 1;
-      saveStore();
-      updateHeader();
+      const sys = q.sistem_organ || "Umum";
+      if (!u.topicStats[sys]) u.topicStats[sys] = { ok: 0, n: 0 };
+      u.topicStats[sys].n += 1; if (isCorrect) u.topicStats[sys].ok += 1;
+      u.totalAnswered += 1; if (isCorrect) u.totalCorrect += 1;
+      return { q, selectedOpt: opt, isCorrect, conf: c, outcome, label, cls };
+    }
 
-      session.answers.push({ q, selectedOpt: session.selectedOpt, isCorrect, conf, outcome, label });
+    function submitAnswer() {
+      const d = session.drafts[session.index];
+      if (session.answered || d.opt === null || !d.conf) return;
+      session.answered = true;
+      const u = getUser(), q = session.queue[session.index];
+      const ans = recordAnswer(u, q, d.opt, d.conf);
+      saveStore(); updateHeader();
+      session.answers.push(ans);
 
+      document.querySelectorAll("#qOptions .opt-btn").forEach((el, i) => {
+        if (i === q.kunci) el.classList.add("correct");
+        else if (i === d.opt && !ans.isCorrect) el.classList.add("wrong");
+      });
+      document.querySelectorAll(".conf-btn").forEach(b => b.disabled = true);
       const fb = document.getElementById("qFeedback");
-      fb.className = `feedback ${cls}`;
-      fb.innerHTML = `<strong>${escapeHtml(label)}</strong><p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p><div class="ref-line">Sumber: ${escapeHtml(q.referensi_klinis || "-")}</div>`;
+      fb.className = `feedback ${ans.cls}`;
+      fb.innerHTML = `<strong>${escapeHtml(ans.label)}</strong><p><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.pembahasan || "-")}</p>`;
       fb.classList.remove("hidden");
-
       document.getElementById("btnSubmitAnswer").classList.add("hidden");
       document.getElementById("btnNextQuestion").classList.remove("hidden");
     }
 
-    function finishSession() {
+    function finalizeCbtSession() {
+      clearInterval(cbtTimerId);
       const u = getUser();
-      const today = getDateStr(0);
-      let streakNote = "";
+      session.answers = session.queue.map((q, i) => {
+        const d = session.drafts[i];
+        return recordAnswer(u, q, d.opt ?? -1, d.flag ? "ragu" : "yakin");
+      });
+      saveStore(); updateHeader();
+      renderResult(u, "Simulasi CBT selesai! Analitik per sistem organ & jadwal review sudah diperbarui.");
+    }
 
+    function finishSession() {
+      const u = getUser(), today = getDateStr(0);
+      let note = "Sesi selesai!";
       if (session.mode === "daily") {
         u.sessions += 1;
-        let incremented = false;
-        if (!u.lastPlayedDate) { u.streak = 1; u.lastPlayedDate = today; incremented = true; streakNote = "🔥 Api hari ke-1 resmi menyala!"; }
+        let inc = false;
+        if (!u.lastPlayedDate) { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "🔥 Api hari ke-1 menyala!"; }
         else {
           const gap = diffDays(u.lastPlayedDate, today);
-          if (gap === 0) streakNote = "Sesi tambahan selesai! Api hari ini sudah tercatat.";
-          else if (gap === 1) { u.streak += 1; u.lastPlayedDate = today; incremented = true; streakNote = `🔥 Mantap! Api lanjut ke ${u.streak} hari beruntun.`; }
-          else if (gap === 2 && u.freezes > 0) { u.freezes -= 1; u.streak += 1; u.lastPlayedDate = today; incremented = true; streakNote = `🧊 1 Streak Freeze dipakai! Api ${u.streak} harimu terselamatkan.`; }
-          else { u.streak = 1; u.lastPlayedDate = today; incremented = true; streakNote = "Api dimulai ulang dari hari ke-1."; }
+          if (gap === 0) note = "Sesi tambahan selesai.";
+          else if (gap === 1) { u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🔥 Api lanjut ke ${u.streak} hari!`; }
+          else if (gap === 2 && u.freezes > 0) { u.freezes -= 1; u.streak += 1; u.lastPlayedDate = today; inc = true; note = `🧊 1 Freeze dipakai! Api ${u.streak} hari.`; }
+          else { u.streak = 1; u.lastPlayedDate = today; inc = true; note = "Api mulai ulang dari 1."; }
         }
-        if (incremented && u.streak % 7 === 0) { u.freezes += 1; streakNote += " Bonus +1 Streak Freeze 🧊!"; }
+        if (inc && u.streak % 7 === 0) { u.freezes += 1; note += " Bonus +1 Freeze 🧊!"; }
         if (u.streak > u.bestStreak) u.bestStreak = u.streak;
         saveStore();
       } else if (session.mode === "challenge") {
-        streakNote = "Sesi tantangan selesai! Api harian tidak berubah.";
-      } else {
-        streakNote = "Sesi selesai! Jadwal review sudah diperbarui.";
+        note = "Tantangan selesai! Api harian tidak berubah.";
       }
-
       updateHeader();
-      renderResult(u, streakNote);
+      renderResult(u, note);
     }
 
-    function renderResult(u, streakNote) {
-      hideAllViews();
-      document.getElementById("viewResult").classList.remove("hidden");
-      setNavVisible(false);
-
-      const total = session.answers.length;
-      const correct = session.answers.filter(a => a.isCorrect).length;
-      const lv = calcLevel(u.totalCorrect);
-
+    function renderResult(u, note) {
+      hideAllViews(); document.getElementById("viewResult").classList.remove("hidden"); setNavVisible(false);
+      const total = session.answers.length, correct = session.answers.filter(a => a.isCorrect).length, lv = calcLevel(u.totalCorrect);
       const byTopic = {};
-      session.answers.forEach(a => {
-        const t = a.q.sistem_organ || "Umum";
-        if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 };
-        byTopic[t].n += 1;
-        if (a.isCorrect) byTopic[t].ok += 1;
-      });
-      const topicArr = Object.entries(byTopic).map(([name, s]) => ({ name, ok: s.ok, n: s.n, pct: s.ok / s.n }));
-      topicArr.sort((a, b) => b.pct - a.pct || b.ok - a.ok);
-      const strongest = topicArr[0] ? `${topicArr[0].name} (${topicArr[0].ok}/${topicArr[0].n})` : "-";
-      const weakCandidates = topicArr.filter(t => t.pct < 1);
-      const weakest = weakCandidates.length ? weakCandidates[weakCandidates.length - 1].name : "Bersih!";
-
-      const qCount = { rc: 0, ru: 0, wc: 0, wu: 0 };
-      session.answers.forEach(a => {
-        if (a.outcome === "right_confident") qCount.rc++;
-        else if (a.outcome === "right_unsure") qCount.ru++;
-        else if (a.outcome === "wrong_confident") qCount.wc++;
-        else qCount.wu++;
-      });
+      session.answers.forEach(a => { const t = a.q.sistem_organ || "Umum"; if (!byTopic[t]) byTopic[t] = { ok: 0, n: 0 }; byTopic[t].n++; if (a.isCorrect) byTopic[t].ok++; });
+      const arr = Object.entries(byTopic).map(([name, s]) => ({ name, ok: s.ok, n: s.n, pct: s.ok / s.n })).sort((a,b) => b.pct - a.pct || b.ok - a.ok);
+      const strongest = arr[0] ? `${arr[0].name} (${arr[0].ok}/${arr[0].n})` : "-";
+      const weak = arr.filter(t => t.pct < 1);
+      const weakest = weak.length ? weak[weak.length - 1].name : "Bersih!";
+      const qC = { rc: 0, ru: 0, wc: 0, wu: 0 };
+      session.answers.forEach(a => { if (a.outcome==="right_confident") qC.rc++; else if (a.outcome==="right_unsure") qC.ru++; else if (a.outcome==="wrong_confident") qC.wc++; else qC.wu++; });
 
       const dateStr = getDateStr(0);
       document.getElementById("resBadge").textContent = `MEDSTREAK • ${session.label}`;
@@ -862,256 +736,98 @@
       document.getElementById("resLevel").textContent = `Lv ${lv.level}`;
       document.getElementById("resFreeze").textContent = `🧊 ${u.freezes} freeze`;
       document.getElementById("resTopics").innerHTML = `Kuat: <strong>${escapeHtml(strongest)}</strong> • Review: <strong>${escapeHtml(weakest)}</strong>`;
-      document.getElementById("resQuad").textContent = `Yakin Benar: ${qCount.rc} | Ragu/Nebak Benar: ${qCount.ru} | Miskonsepsi: ${qCount.wc} | Salah Biasa: ${qCount.wu}`;
+      document.getElementById("resQuad").textContent = `Yakin Benar: ${qC.rc} | Ragu/Nebak Benar: ${qC.ru} | Miskonsepsi: ${qC.wc} | Salah: ${qC.wu}`;
+      const noteEl = document.getElementById("resNote"); noteEl.textContent = note; noteEl.classList.remove("hidden");
 
-      const noteEl = document.getElementById("resNote");
-      noteEl.textContent = streakNote;
-      noteEl.classList.remove("hidden");
+      const wrong = session.answers.filter(a => !a.isCorrect);
+      const wc = document.getElementById("resWrongCard"), wl = document.getElementById("resWrongList");
+      if (wrong.length) {
+        wc.classList.remove("hidden");
+        wl.innerHTML = wrong.map(a => `<div class="feedback badge-bad" style="margin:0;"><div style="font-size:0.75rem;font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ||"Umum")}</div><p>${escapeHtml(a.q.vignette_soal)}</p><p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan||"-")}</p></div>`).join("");
+      } else wc.classList.add("hidden");
 
-      const wrongList = session.answers.filter(a => !a.isCorrect);
-      const wrongCard = document.getElementById("resWrongCard");
-      const wrongWrap = document.getElementById("resWrongList");
-      if (wrongList.length) {
-        wrongCard.classList.remove("hidden");
-        wrongWrap.innerHTML = wrongList.map(a => `
-          <div class="feedback badge-bad" style="margin:0;">
-            <div style="font-size:0.75rem; font-weight:800;">${escapeHtml(a.q.id_soal)} • ${escapeHtml(a.q.sistem_organ || "Umum")} ${a.outcome === "wrong_confident" ? "• MISKONSEPSI" : ""}</div>
-            <p>${escapeHtml(a.q.vignette_soal)}</p>
-            <p><strong>Kunci ${KEYS[a.q.kunci]}:</strong> ${escapeHtml(a.q.pembahasan || "-")}</p>
-          </div>
-        `).join("");
-      } else {
-        wrongCard.classList.add("hidden");
-        wrongWrap.innerHTML = "";
-      }
-
-      session.shareMeta = { dateStr, label: session.label, name: u.name, correct, total, streak: u.streak, level: lv.level, freezes: u.freezes, strongest, weakest, wc: qCount.wc };
-      session.shareText = [
-        `MedStreak (${session.label}) • ${dateStr}`,
-        `Nama: ${u.name}`,
-        `Skor: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari`,
-        `Kuat: ${strongest} | Review: ${weakest}`,
-        `Miskonsepsi: ${qCount.wc}`
-      ].join("\n");
+      session.shareMeta = { dateStr, label: session.label, name: u.name, correct, total, streak: u.streak, level: lv.level, freezes: u.freezes, strongest, weakest, wc: qC.wc };
+      session.shareText = `MedStreak (${session.label}) • ${dateStr}\n${u.name}: ${correct}/${total} | Lv ${lv.level} | 🔥 ${u.streak} hari\nKuat: ${strongest} | Review: ${weakest}`;
     }
 
     function downloadResultPng() {
-      const m = session && session.shareMeta;
-      if (!m) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1350;
+      const m = session && session.shareMeta; if (!m) return;
+      const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1350;
       const ctx = canvas.getContext("2d");
-
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
-      grad.addColorStop(0, "#172554");
-      grad.addColorStop(0.55, "#0b0f19");
-      grad.addColorStop(1, "#431407");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      ctx.strokeStyle = "rgba(249, 115, 22, 0.5)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(48, 48, 984, 1254);
-
-      ctx.fillStyle = "#fdba74";
-      ctx.font = "800 32px sans-serif";
-      ctx.fillText(`MEDSTREAK • ${m.label}`, 96, 140);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "600 30px sans-serif";
-      ctx.fillText(m.dateStr, 800, 140);
-
-      ctx.fillStyle = "#eef2ff";
-      ctx.font = "700 54px sans-serif";
-      ctx.fillText(m.name, 96, 260);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 180px sans-serif";
-      ctx.fillText(`${m.correct}/${m.total}`, 96, 480);
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "700 38px sans-serif";
-      ctx.fillText(`Streak: ${m.streak} hari   •   Level ${m.level}   •   Freeze: ${m.freezes}`, 96, 610);
-
-      ctx.font = "600 34px sans-serif";
-      ctx.fillText(`Terkuat: ${m.strongest}`, 96, 760);
-      ctx.fillText(`Perlu Review: ${m.weakest}`, 96, 830);
-      ctx.fillText(`Miskonsepsi (Salah + Yakin): ${m.wc}`, 96, 900);
-
-      ctx.fillStyle = "#64748b";
-      ctx.font = "600 28px sans-serif";
-      ctx.fillText("kafikh.github.io/medstreak", 96, 1220);
-
-      canvas.toBlob(blob => {
-        if (!blob) { showToast("Gagal membuat PNG."); return; }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `medstreak-${m.dateStr}.png`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Kartu hasil PNG diunduh!");
-      }, "image/png");
+      const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,"#172554"); g.addColorStop(0.55,"#0b0f19"); g.addColorStop(1,"#431407");
+      ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+      ctx.fillStyle = "#fdba74"; ctx.font = "800 32px sans-serif"; ctx.fillText(`MEDSTREAK • ${m.label}`, 96, 140);
+      ctx.fillStyle = "#eef2ff"; ctx.font = "700 54px sans-serif"; ctx.fillText(m.name, 96, 260);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 180px sans-serif"; ctx.fillText(`${m.correct}/${m.total}`, 96, 480);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "600 34px sans-serif";
+      ctx.fillText(`Streak: ${m.streak} hari • Lv ${m.level} • Freeze: ${m.freezes}`, 96, 620);
+      ctx.fillText(`Kuat: ${m.strongest}`, 96, 760); ctx.fillText(`Review: ${m.weakest}`, 96, 830);
+      canvas.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href=u; a.download=`medstreak-${m.dateStr}.png`; a.click(); URL.revokeObjectURL(u); showToast("PNG diunduh!"); });
     }
 
     function copyChallengeLink() {
       if (!session || !session.queue.length) return;
-      const ids = session.queue.map(q => q.id_soal).join(",");
-      const url = `${location.origin}${location.pathname}?paket=${encodeURIComponent(ids)}`;
-      copyText(url, "Link tantangan disalin! Kirim ke circle.");
+      const url = `${location.origin}${location.pathname}?paket=${encodeURIComponent(session.queue.map(q=>q.id_soal).join(","))}`;
+      copyText(url, "Link tantangan disalin!");
+    }
+
+    function copyText(text, ok="Tersalin!") {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(()=>showToast(ok)); return; }
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(ok); } catch(e) {} document.body.removeChild(ta);
     }
 
     function renderLeaderboard() {
-      activeTab = "leaderboard";
-      hideAllViews();
-      document.getElementById("viewLeaderboard").classList.remove("hidden");
-      setNavVisible(true);
-      updateHeader();
-
-      const me = store.activeUser;
-      const list = Object.values(store.users).sort((a, b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
-      const wrap = document.getElementById("lbList");
-      wrap.innerHTML = list.length ? list.map((u, i) => {
-        const lv = calcLevel(u.totalCorrect);
-        const st = getStreakState(u);
-        return `<div class="lb-row ${u.name === me ? "me" : ""}"><div class="row"><div class="lb-rank">#${i + 1}</div><div><div style="font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:0.76rem; color:var(--muted);">Lv ${lv.level} • ${u.sessions} sesi • Best ${u.bestStreak}🔥</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${u.totalCorrect} benar</div><div style="font-size:0.76rem; color:#fdba74;">🔥 ${st.displayStreak}</div></div></div>`;
-      }).join("") : `<p class="muted">Belum ada pemain.</p>`;
+      activeTab = "leaderboard"; hideAllViews(); document.getElementById("viewLeaderboard").classList.remove("hidden"); setNavVisible(true); updateHeader();
+      const me = store.activeUser, list = Object.values(store.users).sort((a,b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
+      document.getElementById("lbList").innerHTML = list.length ? list.map((u,i) => `<div class="lb-row ${u.name===me?"me":""}"><div class="row"><div class="lb-rank">#${i+1}</div><div><div style="font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:0.76rem;color:var(--muted);">Lv ${calcLevel(u.totalCorrect).level} • ${u.sessions} sesi</div></div></div><div style="text-align:right;"><div style="font-weight:800;">${u.totalCorrect} benar</div><div style="font-size:0.76rem;color:#fdba74;">🔥 ${getStreakState(u).displayStreak}</div></div></div>`).join("") : `<p class="muted">Belum ada pemain.</p>`;
     }
 
     function renderReview() {
-      activeTab = "review";
-      hideAllViews();
-      document.getElementById("viewReview").classList.remove("hidden");
-      setNavVisible(true);
-      updateHeader();
-
-      const u = getUser();
-      const today = getDateStr(0);
+      activeTab = "review"; hideAllViews(); document.getElementById("viewReview").classList.remove("hidden"); setNavVisible(true); updateHeader();
+      const u = getUser(), today = getDateStr(0);
       document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === reviewFilter));
-
-      const items = QUESTIONS.filter(q => {
-        const rec = u.srMap[q.id_soal];
-        if (!rec) return false;
-        if (reviewFilter === "miskonsepsi") return rec.lastOutcome === "wrong_confident";
-        if (reviewFilter === "due") return rec.nextDueDate <= today;
-        return !rec.lastCorrect;
-      });
-
-      const wrap = document.getElementById("reviewList");
-      wrap.innerHTML = items.length ? items.map(q => {
-        const rec = u.srMap[q.id_soal];
-        const tag = rec.lastOutcome === "wrong_confident" ? "MISKONSEPSI" : rec.lastCorrect ? "Jadwal Ulang" : `Salah & ${cap(rec.confidence)}`;
-        return `<div class="card"><div class="meta-tags"><span class="tag tag-id">${escapeHtml(q.id_soal)}</span><span class="tag">${escapeHtml(q.sistem_organ || "Umum")}</span><span class="tag badge-bad">${escapeHtml(tag)}</span></div><p class="vignette" style="margin-bottom:8px;">${escapeHtml(q.vignette_soal)}</p><div style="font-size:0.86rem; color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div><p class="muted" style="margin-top:6px;">${escapeHtml(q.pembahasan || "-")}</p><div class="ref-line">Jadwal ulang: ${escapeHtml(rec.nextDueDate)}</div></div>`;
-      }).join("") : `<div class="card"><p class="muted" style="text-align:center;">Belum ada soal di kategori ini.</p></div>`;
-    }
-
-    function copyText(text, okMsg = "Teks hasil disalin!") {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(okMsg));
-        return;
-      }
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("Gagal menyalin."); }
-      document.body.removeChild(ta);
+      const items = QUESTIONS.filter(q => { const r = u.srMap[q.id_soal]; if (!r) return false; if (reviewFilter==="miskonsepsi") return r.lastOutcome==="wrong_confident"; if (reviewFilter==="due") return r.nextDueDate<=today; return !r.lastCorrect; });
+      document.getElementById("reviewList").innerHTML = items.length ? items.map(q => `<div class="card"><div class="meta-tags"><span class="tag tag-id">${escapeHtml(q.id_soal)}</span><span class="tag">${escapeHtml(q.sistem_organ||"Umum")}</span></div><p class="vignette">${escapeHtml(q.vignette_soal)}</p><div style="font-size:0.86rem;color:#bbf7d0;"><strong>Kunci ${KEYS[q.kunci]}:</strong> ${escapeHtml(q.opsi[q.kunci])}</div></div>`).join("") : `<div class="card"><p class="muted" style="text-align:center;">Kosong.</p></div>`;
     }
 
     async function bootstrapApp() {
-      hideAllViews();
-      document.getElementById("viewLoading").classList.remove("hidden");
-      setNavVisible(false);
-      updateOnlineUI();
-
+      hideAllViews(); document.getElementById("viewLoading").classList.remove("hidden"); setNavVisible(false); updateOnlineUI();
       const res = await loadQuestions();
-      if (!res.ok) {
-        hideAllViews();
-        document.getElementById("errorMsg").textContent = `Tidak bisa membaca questions.json (${res.error}).`;
-        document.getElementById("viewError").classList.remove("hidden");
-        return;
-      }
-
+      if (!res.ok) { hideAllViews(); document.getElementById("errorMsg").textContent = res.error; document.getElementById("viewError").classList.remove("hidden"); return; }
       renderHome();
-
-      if (pendingChallengeIds && getUser()) {
-        const ids = pendingChallengeIds;
-        pendingChallengeIds = null;
-        startSession("challenge", { ids });
-      }
+      if (pendingChallengeIds && getUser()) { const ids = pendingChallengeIds; pendingChallengeIds = null; startSession("challenge", { ids }); }
     }
 
     pendingChallengeIds = parseChallengeParam();
-
     document.getElementById("btnRetryLoad").addEventListener("click", bootstrapApp);
-    document.getElementById("btnSaveName").addEventListener("click", () => {
-      const val = document.getElementById("inputName").value.trim();
-      if (!val) { showToast("Isi nama panggilan dulu ya."); return; }
-      store.activeUser = val;
-      getUser();
-      saveStore();
-      document.getElementById("inputName").value = "";
-      renderHome();
-      if (pendingChallengeIds) {
-        const ids = pendingChallengeIds;
-        pendingChallengeIds = null;
-        startSession("challenge", { ids });
-      }
-    });
-    document.getElementById("inputName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnSaveName").click(); });
+    document.getElementById("btnSaveName").addEventListener("click", () => { const v = document.getElementById("inputName").value.trim(); if (!v) return; store.activeUser = v; getUser(); saveStore(); document.getElementById("inputName").value = ""; renderHome(); if (pendingChallengeIds) { const ids = pendingChallengeIds; pendingChallengeIds = null; startSession("challenge", { ids }); } });
     document.getElementById("btnSwitchUser").addEventListener("click", () => { hideAllViews(); document.getElementById("viewOnboard").classList.remove("hidden"); setNavVisible(false); });
     document.getElementById("btnStartDaily").addEventListener("click", () => startSession("daily"));
+    document.getElementById("btnStartCbt20").addEventListener("click", () => startSession("cbt", { count: 20 }));
+    document.getElementById("btnStartCbt50").addEventListener("click", () => startSession("cbt", { count: 50 }));
     document.getElementById("btnStartReview").addEventListener("click", () => startSession("review"));
     document.getElementById("btnStartTopic").addEventListener("click", () => startSession("topic", { system: document.getElementById("selectSystem").value }));
     document.getElementById("btnQuitQuiz").addEventListener("click", () => { if (confirm("Keluar dari sesi?")) renderHome(); });
-
-    document.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => {
-      if (!session || session.answered) return;
-      session.selectedConf = btn.dataset.conf;
-      document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("selected", b === btn));
-      syncSubmitBtn();
-    }));
-
+    document.getElementById("btnFlagQuestion").addEventListener("click", () => { session.drafts[session.index].flag = !session.drafts[session.index].flag; renderCbtGrid(); });
+    document.getElementById("btnSubmitCbt").addEventListener("click", () => { if (confirm("Kumpulkan jawaban CBT sekarang?")) finalizeCbtSession(); });
+    document.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => { if (!session || session.answered) return; session.drafts[session.index].conf = b.dataset.conf; document.querySelectorAll(".conf-btn").forEach(x => x.classList.toggle("selected", x===b)); syncSubmitBtn(); }));
     document.getElementById("btnSubmitAnswer").addEventListener("click", submitAnswer);
     document.getElementById("btnNextQuestion").addEventListener("click", () => {
-      if (session.index + 1 >= session.queue.length) finishSession();
-      else { session.index += 1; session.selectedOpt = null; session.selectedConf = null; session.answered = false; renderQuestion(); }
+      if (session.isCbt) { if (session.index+1 >= session.queue.length) finalizeCbtSession(); else { session.index++; renderQuestion(); } }
+      else { if (session.index+1 >= session.queue.length) finishSession(); else { session.index++; renderQuestion(); } }
     });
-
-    document.getElementById("btnCopyShare").addEventListener("click", () => { if (session && session.shareText) copyText(session.shareText, "Teks hasil disalin!"); });
+    document.getElementById("btnCopyShare").addEventListener("click", () => session && copyText(session.shareText, "Teks hasil disalin!"));
     document.getElementById("btnDownloadPng").addEventListener("click", downloadResultPng);
     document.getElementById("btnCopyChallenge").addEventListener("click", copyChallengeLink);
     document.getElementById("btnBackHome").addEventListener("click", renderHome);
-
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      if (tab === "home") renderHome();
-      else if (tab === "review") renderReview();
-      else if (tab === "leaderboard") renderLeaderboard();
-    }));
-
-    document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => { reviewFilter = chip.dataset.filter; renderReview(); }));
-
-    document.getElementById("btnInstallPwa").addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      try { await deferredInstallPrompt.userChoice; } catch (e) {}
-      deferredInstallPrompt = null;
-      updateInstallUI();
-    });
-
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => b.dataset.tab==="home"?renderHome():b.dataset.tab==="review"?renderReview():renderLeaderboard()));
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { reviewFilter = c.dataset.filter; renderReview(); }));
+    document.getElementById("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); try { await deferredInstallPrompt.userChoice; } catch(e){} deferredInstallPrompt=null; updateInstallUI(); });
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallUI(); });
-    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallUI(); showToast("Berhasil dipasang!"); });
     window.addEventListener("online", () => { updateOnlineUI(); showToast("Kembali online!"); });
     window.addEventListener("offline", updateOnlineUI);
-
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {}));
-    }
-
+    if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(()=>{})); }
     bootstrapApp();
   </script>
 </body>
