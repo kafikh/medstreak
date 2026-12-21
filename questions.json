@@ -1,0 +1,172 @@
+[
+  {
+    "id_soal": "KARD-0001",
+    "sistem_organ": "Kardiologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang laki-laki 58 tahun datang dengan nyeri dada kiri menjalar ke lengan sejak 2 jam lalu disertai keringat dingin. EKG menunjukkan elevasi segmen ST pada sadapan II, III, dan aVF. Pembuluh darah koroner yang paling mungkin mengalami oklusi adalah...",
+    "opsi": [
+      "Arteri koronaria dekstra (RCA)",
+      "Arteri desenden anterior kiri (LAD)",
+      "Arteri koroner utama kiri (LMCA)",
+      "Cabang marginal obtus",
+      "Cabang septal anterior"
+    ],
+    "kunci": 0,
+    "pembahasan": "Elevasi segmen ST di sadapan II, III, dan aVF menunjukkan infark miokard dinding inferior. Pada mayoritas individu (dominansi kanan), area ini diperdarahi oleh arteri koronaria dekstra (RCA).",
+    "referensi_klinis": "Contoh uji coba UI — anatomi koroner & EKG dasar",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "RESP-0001",
+    "sistem_organ": "Respirasi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Pasien trauma tumpul dada datang dengan sesak napas berat, hipotensi, vena leher distensi, trakea terdorong ke kiri, perkusi hemitoraks kanan hipersonor, dan suara napas kanan menghilang. Langkah penyelamatan nyawa paling awal adalah...",
+    "opsi": [
+      "Foto toraks PA di ruang radiologi",
+      "Pemberian bronkodilator nebulisasi",
+      "Dekompresi jarum segera",
+      "Pemberian antibiotik intravena",
+      "Pemasangan kateter urin terlebih dahulu"
+    ],
+    "kunci": 2,
+    "pembahasan": "Gambaran klinis mengarah ke tension pneumothorax (syok obstruktif). Diagnosis ditegakkan secara klinis tanpa menunggu pencitraan, dan tata laksana darurat pertama adalah dekompresi jarum segera.",
+    "referensi_klinis": "Contoh uji coba UI — kegawatdaruratan trauma toraks",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "NEUR-0001",
+    "sistem_organ": "Neurologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 29 tahun bangun tidur dengan wajah asimetris: sudut mulut kiri turun, tidak mampu memejamkan mata kiri rapat, dan dahi kiri tidak bisa dikerutkan. Kekuatan motorik ekstremitas normal. Struktur saraf yang paling mungkin mengalami gangguan adalah...",
+    "opsi": [
+      "Nervus trigeminus (CN V)",
+      "Nervus fasialis (CN VII) perifer",
+      "Nervus okulomotorius (CN III)",
+      "Jaras kortikobulbar unilateral (lesi sentral)",
+      "Nervus hipoglosus (CN XII)"
+    ],
+    "kunci": 1,
+    "pembahasan": "Kelemahan otot ekspresi wajah ipsilateral yang melibatkan dahi (otot frontalis) sekaligus wajah bagian bawah menandakan lesi Lower Motor Neuron (perifer) nervus fasialis (CN VII), klasik pada Bell's palsy.",
+    "referensi_klinis": "Contoh uji coba UI — neurologi saraf kranial",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "GAST-0001",
+    "sistem_organ": "Gastroenterologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 44 tahun mengeluh nyeri perut kanan atas yang menetap beberapa jam setelah makan makanan berlemak, disertai mual dan demam ringan. Pemeriksaan fisik menemukan tanda Murphy positif. Diagnosis paling mungkin adalah...",
+    "opsi": [
+      "Tukak duodenum perforasi",
+      "Apendisitis retrosekal",
+      "Sindrom iritasi usus",
+      "Kolesistitis akut",
+      "Pielonefritis sinistra"
+    ],
+    "kunci": 3,
+    "pembahasan": "Nyeri kuadran kanan atas pasca makan berlemak, demam ringan, dan terhentinya inspirasi dalam saat palpasi area kandung empedu (tanda Murphy positif) sangat khas untuk kolesistitis akut.",
+    "referensi_klinis": "Contoh uji coba UI — hepatobilier dasar",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "ENDO-0001",
+    "sistem_organ": "Endokrinologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang perempuan 31 tahun datang dengan keluhan berdebar-debar, tangan gemetar halus, tidak tahan panas, berat badan turun meski nafsu makan meningkat, dan mata tampak menonjol (eksoftalmus). Hasil lab menunjukkan TSH sangat rendah dan FT4 meningkat. Diagnosis paling sesuai adalah...",
+    "opsi": [
+      "Penyakit Graves",
+      "Tiroiditis Hashimoto fase hipotiroid",
+      "Kretinisme kongenital",
+      "Hipoparatiroidisme primer",
+      "Insufisiensi adrenal primer"
+    ],
+    "kunci": 0,
+    "pembahasan": "Trias hipertiroidisme autoimun (penyakit Graves) ditandai oleh gejala tirotoksikosis, pembesaran tiroid difus, dan oftalmopati (eksoftalmus) dengan profil lab TSH tersupresi dan FT4 meningkat.",
+    "referensi_klinis": "Contoh uji coba UI — gangguan tiroid",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "NEFR-0001",
+    "sistem_organ": "Nefrologi",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang anak laki-laki 6 tahun dibawa karena kelopak mata bengkak saat bangun tidur dan urin tampak berbusa. Lab menunjukkan proteinuria masif, hipoalbuminemia, serta hiperkolesterolemia. Kondisi ini paling sesuai dengan...",
+    "opsi": [
+      "Infeksi saluran kemih bawah",
+      "Batu ureter distal",
+      "Gagal ginjal akut prerenal",
+      "Hiperplasia prostat jinak",
+      "Sindrom nefrotik"
+    ],
+    "kunci": 4,
+    "pembahasan": "Kriteria klasik sindrom nefrotik meliputi proteinuria masif, hipoalbuminemia, edema (sering mulai dari periorbita pada anak), dan hiperlipidemia/hiperkolesterolemia.",
+    "referensi_klinis": "Contoh uji coba UI — nefrologi pediatrik dasar",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "INFE-0001",
+    "sistem_organ": "Infeksi Tropis",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Seorang remaja mengalami demam mendadak sejak 4 hari lalu, nyeri retro-orbital, trombosit 68.000/µL, dan peningkatan hematokrit lebih dari 20% dari nilai dasar. Mekanisme patofisiologi utama yang membedakan DBD (kebocoran plasma) dari demam dengue biasa adalah...",
+    "opsi": [
+      "Destruksi mekanis eritrosit oleh parasit",
+      "Produksi eksotoksin bakteri penghancur epitel",
+      "Peningkatan permeabilitas kapiler (kebocoran plasma)",
+      "Obstruksi limfatik kronis ekstremitas",
+      "Defisiensi faktor VIII kongenital"
+    ],
+    "kunci": 2,
+    "pembahasan": "Pada Demam Berdarah Dengue (DBD), respons imun memicu peningkatan permeabilitas kapiler sehingga cairan plasma bocor ke ruang ekstravaskular, tampak secara lab sebagai hemokonsentrasi (peningkatan hematokrit).",
+    "referensi_klinis": "Contoh uji coba UI — infeksi dengue",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "OBSG-0001",
+    "sistem_organ": "Obstetri",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Ibu hamil usia kehamilan 32 minggu datang dengan tekanan darah 160/110 mmHg, proteinuria +2, nyeri kepala hebat, dan pandangan kabur. Terapi lini pertama untuk mencegah terjadinya kejang (eklamsia) adalah...",
+    "opsi": [
+      "Fenitoin oral dosis rumatan",
+      "Magnesium sulfat (MgSO4)",
+      "Karbamazepin oral",
+      "Asam folat dosis tinggi",
+      "Deksametason intramuskular"
+    ],
+    "kunci": 1,
+    "pembahasan": "Pasien mengalami preeklamsia dengan gambaran berat. Obat pilihan utama (first-line) untuk profilaksis maupun penghentian kejang pada preeklamsia berat/eklamsia adalah Magnesium sulfat (MgSO4).",
+    "referensi_klinis": "Contoh uji coba UI — hipertensi dalam kehamilan",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "PSIK-0001",
+    "sistem_organ": "Psikiatri",
+    "tingkat_kesulitan": "Easy",
+    "vignette_soal": "Seorang mahasiswa 22 tahun merasa sedih hampir setiap hari, kehilangan minat pada aktivitas yang dulu disukai, mudah lelah, sulit tidur, dan merasa tidak berharga selama 3 minggu berturut-turut tanpa riwayat episode mania atau hipomania. Diagnosis yang paling tepat adalah...",
+    "opsi": [
+      "Episode depresif mayor",
+      "Gangguan bipolar tipe I",
+      "Fobia sosial spesifik",
+      "Skizofrenia paranoid",
+      "Gangguan panik murni"
+    ],
+    "kunci": 0,
+    "pembahasan": "Gejala inti berupa suasana hati depresif, anhedonia, dan penurunan energi disertai gejala penyerta yang berlangsung minimal 2 minggu tanpa riwayat mania/hipomania memenuhi kriteria episode depresif mayor.",
+    "referensi_klinis": "Contoh uji coba UI — psikiatri gangguan mood",
+    "status": "Draft"
+  },
+  {
+    "id_soal": "MATA-0001",
+    "sistem_organ": "Oftalmologi",
+    "tingkat_kesulitan": "Medium",
+    "vignette_soal": "Laki-laki 60 tahun datang dengan mata kanan merah, nyeri hebat, penglihatan kabur dengan melihat lingkaran pelangi (halo) di sekitar lampu, serta mual muntah. Pemeriksaan tampak bilik mata depan dangkal, pupil mid-dilatasi non-reaktif, dan tekanan intraokular sangat meningkat. Diagnosis paling mungkin adalah...",
+    "opsi": [
+      "Konjungtivitis alergi musiman",
+      "Hordeolum eksterna",
+      "Katarak senilis matur tanpa komplikasi",
+      "Glaukoma sudut tertutup akut",
+      "Pterigium derajat II"
+    ],
+    "kunci": 3,
+    "pembahasan": "Nyeri mata berat, halo di sekitar cahaya, mual muntah, COA dangkal, pupil mid-dilatasi menetap, dan lonjakan tekanan intraokular adalah tanda klasik kegawatdaruratan glaukoma sudut tertutup akut.",
+    "referensi_klinis": "Contoh uji coba UI — kegawatdaruratan oftalmologi",
+    "status": "Draft"
+  }
+]
